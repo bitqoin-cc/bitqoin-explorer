@@ -114,29 +114,29 @@
 
   .site-header {
     @apply relative bg-qrl-secondary/70 backdrop-blur-md border-b border-qrl-border/60 overflow-hidden;
-    background-image: radial-gradient(circle at 14% -220%, rgba(255, 167, 41, 0.08), transparent 62%), radial-gradient(circle at 86% -210%, rgba(74, 175, 255, 0.07), transparent 58%);
+    background-image: radial-gradient(circle at 14% -220%, rgba(0, 240, 255, 0.08), transparent 62%), radial-gradient(circle at 86% -210%, rgba(74, 175, 255, 0.07), transparent 58%);
   }
 
   .site-header::before {
     content: '';
     @apply absolute inset-x-0 top-0 h-px pointer-events-none;
-    background: linear-gradient(90deg, rgba(255, 167, 41, 0), rgba(255, 167, 41, 0.18), rgba(74, 175, 255, 0.16), rgba(74, 175, 255, 0));
+    background: linear-gradient(90deg, rgba(0, 240, 255, 0), rgba(0, 240, 255, 0.18), rgba(74, 175, 255, 0.16), rgba(74, 175, 255, 0));
   }
 
   .light-theme .site-header {
     @apply bg-white/80;
-    background-image: radial-gradient(circle at 14% -220%, rgba(255, 167, 41, 0.06), transparent 62%), radial-gradient(circle at 86% -210%, rgba(74, 175, 255, 0.05), transparent 58%);
+    background-image: radial-gradient(circle at 14% -220%, rgba(0, 240, 255, 0.06), transparent 62%), radial-gradient(circle at 86% -210%, rgba(74, 175, 255, 0.05), transparent 58%);
   }
 
   .site-footer {
     @apply relative bg-qrl-secondary border-t border-qrl-border overflow-hidden;
-    background-image: radial-gradient(circle at 12% -40%, rgba(255, 167, 41, 0.2), transparent 50%), radial-gradient(circle at 85% -25%, rgba(74, 175, 255, 0.18), transparent 45%);
+    background-image: radial-gradient(circle at 12% -40%, rgba(0, 240, 255, 0.2), transparent 50%), radial-gradient(circle at 85% -25%, rgba(74, 175, 255, 0.18), transparent 45%);
   }
 
   .site-footer::before {
     content: '';
     @apply absolute top-0 left-0 right-0 h-px pointer-events-none;
-    background: linear-gradient(90deg, rgba(255, 167, 41, 0), rgba(255, 167, 41, 0.8), rgba(74, 175, 255, 0.75), rgba(74, 175, 255, 0));
+    background: linear-gradient(90deg, rgba(0, 240, 255, 0), rgba(0, 240, 255, 0.8), rgba(74, 175, 255, 0.75), rgba(74, 175, 255, 0));
   }
 
   .site-footer-grid {
@@ -226,7 +226,7 @@
   .network-chart-card::before {
     content: '';
     @apply absolute top-0 left-0 right-0 h-px pointer-events-none;
-    background: linear-gradient(90deg, rgba(103, 184, 255, 0), rgba(103, 184, 255, 0.65), rgba(255, 179, 71, 0.72), rgba(255, 179, 71, 0));
+    background: linear-gradient(90deg, rgba(103, 184, 255, 0), rgba(103, 184, 255, 0.65), rgba(0, 240, 255, 0.72), rgba(0, 240, 255, 0));
   }
 
   .network-chart-header {
