@@ -14,16 +14,16 @@
   }
 
   :root {
-    --color-qrl-primary: #0B181E;
-    --color-qrl-secondary: #1a1a1a;
+    --color-qrl-primary: #000000;
+    --color-qrl-secondary: #0A0D14;
     --color-qrl-text: #ffffff;
     --color-qrl-text-secondary: #b3b3b3;
-    --color-qrl-border: #404040;
-    --network-chart-surface: radial-gradient(circle at 15% 12%, rgba(103, 184, 255, 0.2), transparent 52%), radial-gradient(circle at 88% 18%, rgba(255, 179, 71, 0.22), transparent 45%), linear-gradient(165deg, rgba(15, 22, 29, 0.95), rgba(7, 11, 15, 0.96));
+    --color-qrl-border: #1E293B;
+    --network-chart-surface: radial-gradient(circle at 15% 12%, rgba(0, 240, 255, 0.18), transparent 52%), radial-gradient(circle at 88% 18%, rgba(0, 240, 255, 0.14), transparent 45%), linear-gradient(165deg, rgba(10, 13, 20, 0.96), rgba(0, 0, 0, 0.98));
     --network-chart-border: rgba(120, 155, 184, 0.35);
     --network-chart-grid: rgba(149, 167, 184, 0.22);
-    --network-chart-tooltip-bg: rgba(10, 15, 20, 0.95);
-    --network-chart-tooltip-border: rgba(103, 184, 255, 0.34);
+    --network-chart-tooltip-bg: rgba(10, 13, 20, 0.96);
+    --network-chart-tooltip-border: rgba(0, 240, 255, 0.35);
   }
 
   .light-theme {
@@ -32,7 +32,7 @@
     --color-qrl-text: #0B181E;
     --color-qrl-text-secondary: #6b7280; /* Adjusted for better contrast */
     --color-qrl-border: #e5e7eb; /* Lighter border for light theme */
-    --network-chart-surface: radial-gradient(circle at 15% 12%, rgba(103, 184, 255, 0.22), transparent 52%), radial-gradient(circle at 88% 18%, rgba(255, 179, 71, 0.22), transparent 45%), linear-gradient(165deg, rgba(255, 255, 255, 0.98), rgba(244, 248, 252, 0.99));
+    --network-chart-surface: radial-gradient(circle at 15% 12%, rgba(103, 184, 255, 0.22), transparent 52%), radial-gradient(circle at 88% 18%, rgba(0, 240, 255, 0.14), transparent 45%), linear-gradient(165deg, rgba(255, 255, 255, 0.98), rgba(244, 248, 252, 0.99));
     --network-chart-border: rgba(148, 163, 184, 0.45);
     --network-chart-grid: rgba(71, 85, 105, 0.18);
     --network-chart-tooltip-bg: rgba(255, 255, 255, 0.98);
