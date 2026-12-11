@@ -1186,3 +1186,5 @@
 .jsonbox::-webkit-scrollbar-thumb:hover {
   @apply bg-qrl-accent;
 }
+
+html, body, .site-header, main { background-color: #000000 !important; }
