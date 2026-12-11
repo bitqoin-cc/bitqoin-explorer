@@ -87,7 +87,7 @@
   }
 
   .nav-underline-gradient {
-    background: linear-gradient(90deg, #FFA729, #4AAFFF);
+    background: linear-gradient(90deg, #00F0FF, #4AAFFF);
   }
 
   .sidebar-item.active {
@@ -179,7 +179,7 @@
   .site-footer-link::after {
     content: '';
     @apply absolute left-0 bottom-0 h-px w-0 transition-all duration-200;
-    background: linear-gradient(90deg, #FFA729, #4AAFFF);
+    background: linear-gradient(90deg, #00F0FF, #4AAFFF);
   }
 
   .site-footer-link:hover {
@@ -316,7 +316,7 @@
     width: 0.22rem;
     height: 0.9rem;
     border-radius: 9999px;
-    background: linear-gradient(180deg, #67b8ff, #ffb347);
+    background: linear-gradient(180deg, #67b8ff, #00F0FF);
     animation: networkBarWave 1.1s ease-in-out infinite;
     transform-origin: center bottom;
   }
@@ -473,7 +473,7 @@
 
 /* Card with accent top border */
 .card-accent {
-  border-top: 2px solid #FFA729;
+  border-top: 2px solid #00F0FF;
 }
 
 /* Hero number styling for large metrics */
@@ -499,10 +499,10 @@
 
 .border-type-transfer, .border-type-sent {
   @apply border-l-4 !important;
-  border-left-color: #FFA729 !important;
+  border-left-color: #00F0FF !important;
 }
 .border-type-transfer:hover, .border-type-sent:hover {
-  border-color: #FFA729 !important;
+  border-color: #00F0FF !important;
 }
 
 .border-type-received {
@@ -567,11 +567,11 @@
 }
 
 .tx-icon-transfer {
-  @apply border-[#FFA729]/35 bg-[#FFA729]/15 text-[#FFA729];
+  @apply border-[#00F0FF]/35 bg-[#00F0FF]/15 text-[#00F0FF];
 }
 
 .tx-icon-sent {
-  @apply border-[#FFA729]/35 bg-[#FFA729]/15 text-[#FFA729];
+  @apply border-[#00F0FF]/35 bg-[#00F0FF]/15 text-[#00F0FF];
 }
 
 .tx-icon-received {
@@ -583,7 +583,7 @@
 }
 
 .tx-icon-block {
-  @apply border-[#FFA729]/35 bg-[#FFA729]/15 text-[#FFA729];
+  @apply border-[#00F0FF]/35 bg-[#00F0FF]/15 text-[#00F0FF];
 }
 
 .tx-icon-token {
@@ -622,7 +622,7 @@
 /* Gradient text */
 .text-gradient {
   @apply bg-clip-text text-transparent font-bold;
-  background-image: linear-gradient(135deg, #FFA729, #4AAFFF);
+  background-image: linear-gradient(135deg, #00F0FF, #4AAFFF);
 }
 
 /* Rounded pill badge */
@@ -670,7 +670,7 @@
 .border-gradient-bottom::after {
   content: '';
   @apply absolute bottom-0 left-0 right-0 h-0.5;
-  background: linear-gradient(90deg, #FFA729, #4AAFFF, transparent);
+  background: linear-gradient(90deg, #00F0FF, #4AAFFF, transparent);
 }
 
 .border-gradient-top {
@@ -680,7 +680,7 @@
 .border-gradient-top::before {
   content: '';
   @apply absolute top-0 left-0 right-0 h-0.5;
-  background: linear-gradient(90deg, #FFA729, #4AAFFF, transparent);
+  background: linear-gradient(90deg, #00F0FF, #4AAFFF, transparent);
 }
 
 /* Monospace value styling */
@@ -937,7 +937,7 @@
 
 .json-formatter-dark.json-formatter-row .json-formatter-key {
   @apply text-qrl-accent font-semibold !important;
-  color: #FFA729 !important;
+  color: #00F0FF !important;
 }
 
 .json-formatter-dark.json-formatter-row .json-formatter-string,
@@ -1188,3 +1188,15 @@
 }
 
 html, body, .site-header, main { background-color: #000000 !important; }
+
+.site-footer,
+.site-footer .max-w-7xl,
+.site-footer-grid,
+.site-footer-bottom {
+  background-color: #000000 !important;
+}
+
+.border-gradient-top {
+  border-top: 1px solid #00F0FF !important;
+  background-image: none !important;
+}
