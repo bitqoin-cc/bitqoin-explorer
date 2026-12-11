@@ -60,7 +60,7 @@
   .card {
     @apply bg-qrl-secondary border border-qrl-border rounded-xl p-6 shadow-lg transition-all duration-200;
     border-top: 2px solid transparent;
-    background-image: linear-gradient(var(--color-qrl-secondary, #2d2d2d), var(--color-qrl-secondary, #2d2d2d)), linear-gradient(90deg, rgba(255, 167, 41, 0.3), rgba(74, 175, 255, 0.1));
+    background-image: linear-gradient(var(--color-qrl-secondary, #2d2d2d), var(--color-qrl-secondary, #2d2d2d)), linear-gradient(90deg, rgba(0, 240, 255, 0.35), rgba(74, 175, 255, 0.1));
     background-origin: border-box;
     background-clip: padding-box, border-box;
   }
@@ -284,7 +284,7 @@
   .network-chart-glow-right {
     top: -7.5rem;
     right: -5rem;
-    background: rgba(255, 179, 71, 0.26);
+    background: rgba(0, 240, 255, 0.26);
   }
 
   .network-chart-loading {
@@ -304,7 +304,7 @@
     border: 2px solid rgba(103, 184, 255, 0.35);
     border-top-color: #67b8ff;
     animation: spin 1s linear infinite;
-    box-shadow: 0 0 0 6px rgba(255, 179, 71, 0.08);
+    box-shadow: 0 0 0 6px rgba(0, 240, 255, 0.08);
   }
 
   .network-loader-bars {
