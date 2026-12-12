@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Bitqoin Explorer — QRL Mainnet</title>
   <meta name="description" content="Explore live Bitqoin (BTQ) addresses, blocks, and token transfers on QRL Mainnet." />
+  <link rel="icon" type="image/png" href="./logo.png" />
+  <link rel="apple-touch-icon" href="./logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -168,14 +170,10 @@
     .brand-logo-wrap {
       width: 32px;
       height: 32px;
-      border-radius: 8px;
-      overflow: hidden;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      border: 1px solid var(--border-strong);
-      background: var(--surface-elevated);
     }
 
     .brand-logo-img {
@@ -189,6 +187,8 @@
       display: none;
       width: 100%;
       height: 100%;
+      border-radius: 50%;
+      border: 1px solid var(--accent-cyan-border);
       align-items: center;
       justify-content: center;
       font-family: var(--font-mono);
@@ -900,6 +900,35 @@
       flex-wrap: wrap;
     }
 
+    .footer-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .footer-link {
+      color: var(--accent-cyan);
+      transition: opacity var(--transition);
+    }
+
+    .footer-link:hover {
+      opacity: 0.85;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .footer-eco-link {
+      color: var(--text-muted);
+      transition: color var(--transition);
+    }
+
+    .footer-eco-link:hover {
+      color: var(--text-primary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
     /* ==========================================================================
        Responsive
        ========================================================================== */
@@ -957,7 +986,6 @@
 
         <span class="live-badge" title="Live QRL Mainnet data via /api/qrl">
           <span class="live-dot" aria-hidden="true"></span>
-          <span class="live-tag">[LIVE]</span>
           <span>QRL Mainnet</span>
         </span>
       </div>
@@ -995,8 +1023,20 @@
   <!-- Quiet Footer -->
   <footer class="site-footer">
     <div class="footer-inner">
-      <span>Bitqoin Explorer · Live QRL Mainnet Token Explorer</span>
-      <span class="mono">Genesis Block #4461209 · 21,000,000 BTQ</span>
+      <span class="footer-meta">
+        <span>Bitqoin Explorer</span>
+        <span aria-hidden="true">·</span>
+        <a href="https://bitqoin.cc" target="_blank" rel="noopener noreferrer" class="footer-eco-link">bitqoin.cc</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://wallet.bitqoin.cc" target="_blank" rel="noopener noreferrer" class="footer-eco-link">Wallet</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://github.com/bitqoin-cc" target="_blank" rel="noopener noreferrer" class="footer-eco-link">GitHub</a>
+      </span>
+      <span class="footer-meta">
+        <span class="mono">Genesis Block #4461209 · 21,000,000 BTQ</span>
+        <span aria-hidden="true">·</span>
+        <span>Powered by <a href="https://quantascan.io" target="_blank" rel="noopener noreferrer" class="footer-link">Quantascan</a></span>
+      </span>
     </div>
   </footer>
 
@@ -2300,7 +2340,7 @@
               '<h1 class="page-title" id="mainnet-heading">QRL Mainnet</h1>' +
               '<p class="page-subtitle">Bitqoin (BTQ) lives on the Quantum Resistant Ledger (QRL), secured by XMSS post-quantum one-time signatures (OTS).</p>' +
             '</div>' +
-            '<span class="live-badge"><span class="live-dot" aria-hidden="true"></span><span class="live-tag">[LIVE]</span><span>QRL Mainnet</span></span>' +
+            '<span class="live-badge"><span class="live-dot" aria-hidden="true"></span><span>QRL Mainnet</span></span>' +
           '</div>' +
 
           '<div class="detail-list">' +
@@ -2322,7 +2362,7 @@
             '</div>' +
             '<div class="detail-row">' +
               '<div class="detail-key">API Bridge</div>' +
-              '<div class="detail-val mono">/api/qrl &rarr; explorer.theqrl.org/api</div>' +
+              '<div class="detail-val mono">/api/qrl &rarr; Quantascan (QRL Mainnet)</div>' +
             '</div>' +
             '<div class="detail-row">' +
               '<div class="detail-key">Address Format</div>' +

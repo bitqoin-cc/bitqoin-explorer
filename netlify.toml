@@ -2,9 +2,16 @@
   directory = "netlify/functions"
   node_bundler = "esbuild"
 
-# Rewrite /api/qrl to the Netlify Function transparently (preserves query parameters)
+# Rewrite /api/qrl to the Netlify Function transparently
 [[redirects]]
   from = "/api/qrl"
   to = "/.netlify/functions/qrl"
+  status = 200
+  force = true
+
+# Serve explorer.html at the root URL (/) so it never 404s
+[[redirects]]
+  from = "/"
+  to = "/explorer.html"
   status = 200
   force = true
