@@ -1,0 +1,2671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bitqoin Explorer — QRL Mainnet</title>
+  <meta name="description" content="Explore live Bitqoin (BTQ) addresses, blocks, and token transfers on QRL Mainnet." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    /* ==========================================================================
+       Bitqoin Explorer Design Tokens (bitqoin.cc dark design system)
+       ========================================================================== */
+    :root {
+      --bg: #000000;
+      --surface: rgba(255, 255, 255, 0.03);
+      --surface-hover: rgba(255, 255, 255, 0.055);
+      --surface-elevated: rgba(255, 255, 255, 0.045);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.14);
+
+      --text-primary: #ffffff;
+      --text-muted: #8a94a6;
+      --text-subtle: #5a6475;
+
+      --accent-cyan: #00f0ff;
+      --accent-cyan-soft: rgba(0, 240, 255, 0.1);
+      --accent-cyan-border: rgba(0, 240, 255, 0.28);
+
+      --accent-live: #10b981;
+      --accent-live-soft: rgba(16, 185, 129, 0.12);
+      --accent-live-border: rgba(16, 185, 129, 0.28);
+
+      --accent-out: #f59e0b;
+      --accent-out-soft: rgba(245, 158, 11, 0.12);
+      --accent-out-border: rgba(245, 158, 11, 0.28);
+
+      --accent-error: #f87171;
+      --accent-error-soft: rgba(248, 113, 113, 0.1);
+      --accent-error-border: rgba(248, 113, 113, 0.26);
+
+      --font-sans: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 6px;
+      --max-width: 1160px;
+      --transition: 160ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      min-height: 100vh;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      background-image:
+        radial-gradient(ellipse 70% 35% at 50% -12%, rgba(0, 240, 255, 0.065), transparent 70%);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: var(--font-sans);
+      cursor: pointer;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible {
+      outline: 2px solid var(--accent-cyan);
+      outline-offset: 2px;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .muted {
+      color: var(--text-muted);
+    }
+
+    .subtle {
+      color: var(--text-subtle);
+    }
+
+    .cyan {
+      color: var(--accent-cyan);
+    }
+
+    .live-color {
+      color: var(--accent-live);
+    }
+
+    /* ==========================================================================
+       Header & Navigation
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(0, 0, 0, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-primary);
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .brand-link:hover .brand-title {
+      color: var(--accent-cyan);
+    }
+
+    .brand-title {
+      transition: color var(--transition);
+    }
+
+    .brand-logo-wrap {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-elevated);
+    }
+
+    .brand-logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .brand-logo-fallback {
+      display: none;
+      width: 100%;
+      height: 100%;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--accent-cyan);
+      background: linear-gradient(145deg, rgba(0, 240, 255, 0.14), rgba(0, 240, 255, 0.03));
+    }
+
+    .brand-logo-wrap.is-fallback .brand-logo-img {
+      display: none;
+    }
+
+    .brand-logo-wrap.is-fallback .brand-logo-fallback {
+      display: flex;
+    }
+
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--accent-live);
+      background: var(--accent-live-soft);
+      border: 1px solid var(--accent-live-border);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-live);
+      flex-shrink: 0;
+    }
+
+    .live-tag {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 11px;
+      letter-spacing: 0.03em;
+    }
+
+    /* Search Bar */
+    .search-form {
+      flex: 1 1 320px;
+      max-width: 480px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 4px 4px 4px 12px;
+      transition: border-color var(--transition), background-color var(--transition);
+    }
+
+    .search-form:focus-within {
+      border-color: var(--accent-cyan-border);
+      background: rgba(255, 255, 255, 0.045);
+    }
+
+    .search-icon {
+      color: var(--text-subtle);
+      flex-shrink: 0;
+      display: inline-flex;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      padding: 7px 4px;
+      outline: none;
+    }
+
+    .search-input::placeholder {
+      font-family: var(--font-sans);
+      color: var(--text-subtle);
+    }
+
+    .search-btn {
+      background: var(--accent-cyan);
+      color: #000000;
+      border: none;
+      border-radius: 7px;
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: opacity var(--transition), transform var(--transition);
+    }
+
+    .search-btn:hover {
+      opacity: 0.9;
+    }
+
+    .search-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* Simple Nav Links */
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-shrink: 0;
+    }
+
+    .nav-link {
+      background: none;
+      border: none;
+      padding: 6px 2px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-muted);
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+      transition: color var(--transition), border-color var(--transition);
+    }
+
+    .nav-link:hover {
+      color: var(--text-primary);
+    }
+
+    .nav-link.active {
+      color: var(--text-primary);
+      border-bottom-color: var(--accent-cyan);
+    }
+
+    /* ==========================================================================
+       Main Layout & Shared Components
+       ========================================================================== */
+    .main-container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 36px 24px 72px;
+      flex: 1;
+    }
+
+    .section-spacing {
+      margin-top: 28px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+    }
+
+    .panel-compact {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+    }
+
+    .page-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .page-kicker {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin: 0 0 6px;
+    }
+
+    .page-title {
+      font-size: clamp(24px, 3vw, 32px);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      margin: 0;
+      text-wrap: balance;
+    }
+
+    .page-subtitle {
+      font-size: 15px;
+      color: var(--text-muted);
+      margin: 8px 0 0;
+      max-width: 68ch;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      margin: 0;
+    }
+
+    .section-meta {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Buttons */
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      border-radius: var(--radius-sm);
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: border-color var(--transition), background-color var(--transition), color var(--transition);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-hover);
+    }
+
+    .btn-cyan-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-cyan-soft);
+      border: 1px solid var(--accent-cyan-border);
+      color: var(--accent-cyan);
+      border-radius: var(--radius-sm);
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: background-color var(--transition), border-color var(--transition);
+    }
+
+    .btn-cyan-outline:hover {
+      background: rgba(0, 240, 255, 0.16);
+      border-color: var(--accent-cyan);
+    }
+
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      border-radius: var(--radius-sm);
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: color var(--transition), border-color var(--transition);
+    }
+
+    .copy-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .copy-btn.copied {
+      color: var(--accent-live);
+      border-color: var(--accent-live-border);
+    }
+
+    .link-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--accent-cyan);
+      font: inherit;
+      text-align: left;
+      transition: opacity var(--transition);
+    }
+
+    .link-btn:hover {
+      opacity: 0.8;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* ==========================================================================
+       Home / Overview
+       ========================================================================== */
+    .genesis-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .metric-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .metric-label {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .metric-value {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: clamp(19px, 2.2vw, 24px);
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .metric-note {
+      font-size: 12px;
+      color: var(--text-subtle);
+    }
+
+    .quick-strip {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .quick-link {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      border-radius: var(--radius-sm);
+      padding: 5px 10px;
+      font-size: 12px;
+      font-family: var(--font-mono);
+      transition: border-color var(--transition), color var(--transition);
+    }
+
+    .quick-link:hover {
+      border-color: var(--accent-cyan-border);
+      color: var(--accent-cyan);
+    }
+
+    /* ==========================================================================
+       Tables (Blocks & Transactions)
+       ========================================================================== */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      min-width: 640px;
+    }
+
+    table.data-table th {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-subtle);
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    table.data-table td {
+      font-size: 13px;
+      padding: 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+
+    table.data-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.data-table tbody tr {
+      transition: background-color var(--transition);
+    }
+
+    table.data-table tbody tr.clickable-row {
+      cursor: pointer;
+    }
+
+    table.data-table tbody tr.clickable-row:hover {
+      background: var(--surface-hover);
+    }
+
+    .align-right {
+      text-align: right;
+    }
+
+    /* Direction & Status Badges */
+    .dir-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 62px;
+      padding: 3px 8px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+
+    .dir-in {
+      color: var(--accent-live);
+      background: var(--accent-live-soft);
+      border: 1px solid var(--accent-live-border);
+    }
+
+    .dir-out {
+      color: var(--accent-out);
+      background: var(--accent-out-soft);
+      border: 1px solid var(--accent-out-border);
+    }
+
+    .dir-genesis {
+      color: var(--accent-cyan);
+      background: var(--accent-cyan-soft);
+      border: 1px solid var(--accent-cyan-border);
+    }
+
+    .status-confirmed {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--accent-live);
+    }
+
+    /* ==========================================================================
+       Address Overview
+       ========================================================================== */
+    .address-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .address-full {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      color: var(--text-primary);
+      word-break: break-all;
+      margin: 4px 0 0;
+    }
+
+    .balance-card {
+      background:
+        linear-gradient(135deg, rgba(0, 240, 255, 0.07) 0%, rgba(255, 255, 255, 0.025) 55%);
+      border: 1px solid var(--accent-cyan-border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+    }
+
+    .balance-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin: 0 0 8px;
+    }
+
+    .balance-amount {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: clamp(28px, 4vw, 40px);
+      font-weight: 600;
+      color: var(--accent-cyan);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin: 0;
+    }
+
+    .gas-note {
+      margin: 12px 0 0;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .gas-note .mono {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .stats-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .metadata-strip {
+      margin-top: 16px;
+      padding: 14px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 24px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .metadata-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .metadata-item strong {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    /* ==========================================================================
+       Key-Value Detail Rows (Block & Transaction Views)
+       ========================================================================== */
+    .detail-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      margin: 0;
+    }
+
+    .detail-row {
+      display: grid;
+      grid-template-columns: 200px minmax(0, 1fr);
+      gap: 12px 20px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+      align-items: start;
+    }
+
+    .detail-row:first-child {
+      padding-top: 0;
+    }
+
+    .detail-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .detail-key {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .detail-val {
+      font-size: 14px;
+      color: var(--text-primary);
+      word-break: break-all;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* ==========================================================================
+       Loading, Empty & Error States
+       ========================================================================== */
+    .state-box {
+      padding: 36px 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .state-title {
+      font-size: 18px;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .state-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      max-width: 58ch;
+      margin: 0;
+    }
+
+    .state-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .spinner {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid var(--border-strong);
+      border-top-color: var(--accent-cyan);
+      animation: spin 0.75s linear infinite;
+      margin-bottom: 4px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .spinner {
+        animation: none;
+        border-color: var(--accent-cyan);
+      }
+    }
+
+    .inline-notice {
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .inline-notice.error {
+      background: var(--accent-error-soft);
+      border: 1px solid var(--accent-error-border);
+      color: var(--text-primary);
+    }
+
+    .inline-notice-label {
+      color: var(--accent-error);
+      font-weight: 600;
+      margin-right: 6px;
+    }
+
+    .nav-bar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .btn-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* ==========================================================================
+       Footer
+       ========================================================================== */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 20px 24px;
+      font-size: 13px;
+      color: var(--text-subtle);
+    }
+
+    .footer-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* ==========================================================================
+       Responsive
+       ========================================================================== */
+    @media (max-width: 860px) {
+      .header-inner {
+        padding: 12px 16px;
+        gap: 12px;
+      }
+
+      .search-form {
+        order: 3;
+        flex: 1 1 100%;
+        max-width: none;
+      }
+
+      .genesis-grid,
+      .stats-grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .detail-row {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+
+      .main-container {
+        padding: 24px 16px 56px;
+      }
+
+      .panel, .balance-card {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <a href="#home" class="brand-link" id="brandHomeLink" aria-label="Bitqoin Explorer Home">
+          <span class="brand-logo-wrap" id="brandLogoWrap">
+            <img
+              src="./logo.png"
+              alt="Bitqoin Logo"
+              class="brand-logo-img"
+              referrerpolicy="no-referrer"
+              onerror="document.getElementById('brandLogoWrap').classList.add('is-fallback')"
+            />
+            <span class="brand-logo-fallback" aria-hidden="true">BTQ</span>
+          </span>
+          <span class="brand-title">Bitqoin Explorer</span>
+        </a>
+
+        <span class="live-badge" title="Live QRL Mainnet data via /api/qrl">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span class="live-tag">[LIVE]</span>
+          <span>QRL Mainnet</span>
+        </span>
+      </div>
+
+      <form class="search-form" id="searchForm" role="search" novalidate>
+        <span class="search-icon" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </span>
+        <input
+          type="text"
+          id="searchInput"
+          class="search-input"
+          placeholder="Search Address (Q...), Tx Hash, or Block Number..."
+          aria-label="Search Address, Transaction Hash, or Block Number"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <button type="submit" class="search-btn">Search</button>
+      </form>
+
+      <nav class="header-nav" aria-label="Primary navigation">
+        <button type="button" class="nav-link active" data-nav="home">Home</button>
+        <button type="button" class="nav-link" data-nav="token">BTQ Token</button>
+        <button type="button" class="nav-link" data-nav="mainnet">Mainnet</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Dynamic Explorer Content -->
+  <main class="main-container" id="app" aria-live="polite"></main>
+
+  <!-- Quiet Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>Bitqoin Explorer · Live QRL Mainnet Token Explorer</span>
+      <span class="mono">Genesis Block #4461209 · 21,000,000 BTQ</span>
+    </div>
+  </footer>
+
+  <script>
+    /* ==========================================================================
+       1. Official Bitqoin (BTQ) Configuration (bitqoin.cc)
+       ========================================================================== */
+    const BTQ_INFO = {
+      name: 'Bitqoin',
+      symbol: 'BTQ',
+      tokenId: '359d3191aaa1f0800f78ba6bead09470736575a9dac774ff2a210d6de8bf7640',
+      fixedSupply: '21,000,000',
+      decimals: 8,
+      qrlDecimals: 9, // 1 QRL = 10^9 Shor
+      genesisBlock: 4461209,
+      network: 'QRL Mainnet'
+    };
+
+    const API_ENDPOINT = '/api/qrl';
+
+    /* ==========================================================================
+       2. Application State & DOM References
+       ========================================================================== */
+    const appEl = document.getElementById('app');
+    const searchForm = document.getElementById('searchForm');
+    const searchInput = document.getElementById('searchInput');
+    const navButtons = document.querySelectorAll('[data-nav]');
+    const brandHomeLink = document.getElementById('brandHomeLink');
+
+    let latestHeight = null;
+    let latestHeightError = null;
+    let searchNotice = '';
+    let activeRequestId = 0;
+    let currentView = { name: 'home', param: null };
+
+    /* ==========================================================================
+       3. Formatting, Escaping & QRL Data Normalization Helpers
+       ========================================================================== */
+    function escapeHtml(value) {
+      return String(value == null ? '' : value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function shortHash(str, start, end) {
+      start = start || 10;
+      end = end || 8;
+      if (!str || str.length <= start + end + 3) return str || '';
+      return str.slice(0, start) + '...' + str.slice(-end);
+    }
+
+    function formatBlockNumber(num) {
+      if (num == null || isNaN(Number(num))) return '—';
+      return '#' + Number(num).toLocaleString('en-US');
+    }
+
+    function normalizeHex(value) {
+      if (value == null) return '';
+      if (typeof value === 'string') {
+        return value.trim().replace(/^0x/i, '').toLowerCase();
+      }
+      // Handle Node/Protobuf serialized Buffer objects: { type: "Buffer", data: [ ... ] }
+      if (typeof value === 'object' && Array.isArray(value.data)) {
+        return value.data
+          .map(function (b) { return Number(b).toString(16).padStart(2, '0'); })
+          .join('')
+          .toLowerCase();
+      }
+      if (Array.isArray(value)) {
+        return value
+          .map(function (b) { return Number(b).toString(16).padStart(2, '0'); })
+          .join('')
+          .toLowerCase();
+      }
+      return '';
+    }
+
+    function normalizeAddress(value) {
+      if (!value) return '';
+      if (typeof value === 'string') {
+        const trimmed = value.trim();
+        if (/^Q[0-9a-fA-F]{70,84}$/.test(trimmed)) return trimmed;
+        if (/^[0-9a-fA-F]{70,84}$/.test(trimmed)) return 'Q' + trimmed.toLowerCase();
+        return trimmed;
+      }
+      const hex = normalizeHex(value);
+      if (hex.length >= 70) return 'Q' + hex;
+      return '';
+    }
+
+    function isBtqTokenId(candidate) {
+      return normalizeHex(candidate) === BTQ_INFO.tokenId;
+    }
+
+    /**
+     * Exact BigInt unit formatter so large 8-decimal BTQ or 9-decimal QRL raw integers
+     * never lose precision. If the API already returns a decimal string (e.g. "12.5"),
+     * preserves that value cleanly without double-dividing.
+     */
+    function formatUnits(rawValue, decimals, minFrac) {
+      minFrac = typeof minFrac === 'number' ? minFrac : 4;
+      if (rawValue == null || rawValue === '') return formatDecimalParts('0', '', minFrac);
+
+      const str = String(rawValue).trim().replace(/,/g, '');
+      if (!str || str === 'NaN') return formatDecimalParts('0', '', minFrac);
+
+      // Already formatted with a decimal point (e.g. "142.5" or "0.001")
+      if (/^-?\d+\.\d+$/.test(str)) {
+        const negative = str.startsWith('-');
+        const unsigned = negative ? str.slice(1) : str;
+        const parts = unsigned.split('.');
+        return (negative ? '-' : '') + formatDecimalParts(parts[0], parts[1].slice(0, decimals), minFrac);
+      }
+
+      // Raw integer unit string or number
+      if (/^-?\d+$/.test(str)) {
+        const negative = str.startsWith('-');
+        const big = BigInt(negative ? str.slice(1) : str);
+        const scale = 10n ** BigInt(decimals);
+        const whole = (big / scale).toString();
+        const frac = (big % scale).toString().padStart(decimals, '0');
+        return (negative ? '-' : '') + formatDecimalParts(whole, frac, minFrac);
+      }
+
+      // Fallback for scientific notation numbers
+      const asNum = Number(str);
+      if (isFinite(asNum)) {
+        return asNum.toLocaleString('en-US', {
+          minimumFractionDigits: minFrac,
+          maximumFractionDigits: decimals
+        });
+      }
+
+      return str;
+    }
+
+    function formatDecimalParts(wholeStr, fracStr, minFrac) {
+      const groupedWhole = wholeStr.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+      const trimmedFrac = fracStr.replace(/0+$/, '');
+      if (trimmedFrac.length === 0 && minFrac === 0) return groupedWhole;
+      const finalFrac = trimmedFrac.length >= minFrac
+        ? trimmedFrac
+        : trimmedFrac.padEnd(minFrac, '0');
+      return finalFrac ? groupedWhole + '.' + finalFrac : groupedWhole;
+    }
+
+    function formatTimestamp(rawTs) {
+      if (rawTs == null || rawTs === '' || rawTs === 0) return '—';
+      const num = Number(rawTs);
+      if (isFinite(num) && num > 0) {
+        // Seconds vs milliseconds
+        const ms = num < 1e12 ? num * 1000 : num;
+        const d = new Date(ms);
+        if (!isNaN(d.getTime())) {
+          return d.toISOString().replace('T', ' ').replace(/\.\d{3}Z$/, ' UTC');
+        }
+      }
+      const parsedDate = new Date(rawTs);
+      if (!isNaN(parsedDate.getTime())) {
+        return parsedDate.toISOString().replace('T', ' ').replace(/\.\d{3}Z$/, ' UTC');
+      }
+      return String(rawTs);
+    }
+
+    /**
+     * Decode XMSS tree height and total OTS keys from QRL address descriptor bytes.
+     * Standard QRL address starts with Q + 3-byte descriptor (6 hex chars).
+     */
+    function decodeQrlAddressDescriptor(address) {
+      if (!/^Q[0-9a-fA-F]{6,}/.test(address || '')) return null;
+      const byte0 = parseInt(address.slice(1, 3), 16);
+      const byte1 = parseInt(address.slice(3, 5), 16);
+      const hashCode = (byte0 >> 4) & 0x0f;
+      const heightHalf = byte1 & 0x0f;
+      const height = heightHalf * 2;
+      if (!height || height > 24) return null;
+
+      const hashNames = { 0: 'SHA2-256', 1: 'SHAKE-128', 2: 'SHAKE-256' };
+      return {
+        xmssHeight: height,
+        otsTotal: Math.pow(2, height),
+        hashFunction: hashNames[hashCode] || 'XMSS'
+      };
+    }
+
+    /* ==========================================================================
+       4. API Client (/api/qrl Bridge)
+       ========================================================================== */
+    async function fetchQrlApi(type, query) {
+      if (window.location.protocol === 'file:') {
+        const err = new Error(
+          'Opened from file:// — live requests to /api/qrl require the Netlify Function server (e.g., deployed on Netlify or running `netlify dev`).'
+        );
+        err.code = 'UNREACHABLE';
+        throw err;
+      }
+
+      const params = new URLSearchParams({ type: type });
+      if (query !== undefined && query !== null && String(query).trim() !== '') {
+        params.set('q', String(query).trim());
+      }
+
+      let response;
+      try {
+        response = await fetch(API_ENDPOINT + '?' + params.toString(), {
+          method: 'GET',
+          headers: { Accept: 'application/json' }
+        });
+      } catch (networkErr) {
+        const err = new Error(
+          'Unable to reach ' + API_ENDPOINT + '. Make sure the Netlify Function bridge is running or try again shortly.'
+        );
+        err.code = 'UNREACHABLE';
+        throw err;
+      }
+
+      let payload = null;
+      const contentType = response.headers.get('content-type') || '';
+      if (contentType.indexOf('application/json') !== -1) {
+        try {
+          payload = await response.json();
+        } catch (parseErr) {
+          payload = null;
+        }
+      }
+
+      if (!response.ok) {
+        const msg = (payload && payload.error)
+          ? payload.error
+          : (response.status === 404
+            ? 'Record not found on QRL Mainnet.'
+            : 'The API bridge at ' + API_ENDPOINT + ' returned HTTP ' + response.status + '.');
+        const err = new Error(msg);
+        err.status = response.status;
+        err.code = response.status === 404 && payload && payload.error
+          ? 'NOT_FOUND'
+          : (response.status === 404 ? 'BRIDGE_MISSING' : 'API_ERROR');
+        throw err;
+      }
+
+      if (payload === null) {
+        const err = new Error(
+          'Received a non-JSON response from ' + API_ENDPOINT + '. Confirm that netlify/functions/qrl.js and netlify.toml are active.'
+        );
+        err.code = 'UNREACHABLE';
+        throw err;
+      }
+
+      return payload;
+    }
+
+    /* ==========================================================================
+       5. QRL Explorer Response Normalizers (Defensive across API shapes)
+       ========================================================================== */
+    function extractBlockHeight(data) {
+      if (typeof data === 'number' && isFinite(data)) return data;
+      if (typeof data === 'string' && /^\d+$/.test(data.trim())) return parseInt(data.trim(), 10);
+      if (!data || typeof data !== 'object') return null;
+
+      const candidates = [
+        data.height,
+        data.blockheight,
+        data.block_height,
+        data.blockNumber,
+        data.block_number,
+        data.state && data.state.height,
+        data.header && data.header.block_number,
+        data.block && data.block.header && data.block.header.block_number,
+        data.result && data.result.height
+      ];
+
+      for (let i = 0; i < candidates.length; i++) {
+        const val = candidates[i];
+        if (val != null && /^\d+$/.test(String(val))) {
+          return parseInt(String(val), 10);
+        }
+      }
+      return null;
+    }
+
+    /**
+     * Extract BTQ token balance from any common QRL Explorer address response shape:
+     *   - state.tokens map: { "<tokenId>": "2100000000000000" }
+     *   - tokens array:     [ { token_txhash / tokenId, balance } ]
+     */
+    function extractBtqBalanceRaw(data) {
+      const state = (data && data.state) || data || {};
+      const tokenSources = [
+        data && data.tokens,
+        state.tokens,
+        data && data.token_balances,
+        data && data.tokenBalances,
+        state.token_balances
+      ];
+
+      for (let i = 0; i < tokenSources.length; i++) {
+        const src = tokenSources[i];
+        if (!src) continue;
+
+        if (Array.isArray(src)) {
+          for (let j = 0; j < src.length; j++) {
+            const item = src[j];
+            if (!item || typeof item !== 'object') continue;
+            const id = item.token_txhash || item.tokenTxhash || item.token_id || item.tokenId || item.txhash || item.hash;
+            if (isBtqTokenId(id)) {
+              return item.balance != null ? item.balance : (item.amount != null ? item.amount : '0');
+            }
+          }
+        } else if (typeof src === 'object') {
+          const keys = Object.keys(src);
+          for (let k = 0; k < keys.length; k++) {
+            if (isBtqTokenId(keys[k])) {
+              const entry = src[keys[k]];
+              if (entry && typeof entry === 'object') {
+                return entry.balance != null ? entry.balance : (entry.amount != null ? entry.amount : '0');
+              }
+              return entry != null ? entry : '0';
+            }
+          }
+        }
+      }
+
+      return '0';
+    }
+
+    /**
+     * Normalizes a single QRL transaction object into an array of BTQ transfer rows
+     * (empty array if the transaction does not move BTQ).
+     */
+    function extractBtqTransfersFromTx(rawTx, fallbackBlockNumber, fallbackTimestamp) {
+      if (!rawTx || typeof rawTx !== 'object') return [];
+
+      // QRL Explorer sometimes nests transaction details under `.tx`
+      const tx = rawTx.tx && typeof rawTx.tx === 'object' ? rawTx.tx : rawTx;
+      const header = rawTx.header || tx.header || {};
+      const explorer = rawTx.explorer || tx.explorer || {};
+
+      const hash = normalizeHex(
+        tx.transaction_hash || rawTx.transaction_hash || tx.txhash || rawTx.txhash || tx.hash || rawTx.hash
+      );
+      const blockNumber =
+        header.block_number != null ? Number(header.block_number)
+          : (rawTx.block_number != null ? Number(rawTx.block_number)
+            : (tx.block_number != null ? Number(tx.block_number)
+              : (tx.blockNumber != null ? Number(tx.blockNumber) : fallbackBlockNumber)));
+      const timestamp =
+        header.timestamp_seconds || rawTx.timestamp_seconds || tx.timestamp_seconds ||
+        rawTx.timestamp || tx.timestamp || fallbackTimestamp || null;
+      const from = normalizeAddress(
+        explorer.from_hex || tx.addr_from || rawTx.addr_from || tx.from || rawTx.from || tx.master_addr
+      );
+      const feeRaw = tx.fee != null ? tx.fee : (rawTx.fee != null ? rawTx.fee : null);
+      const status = rawTx.confirmed === false || tx.confirmed === false ? 'Pending' : 'Confirmed';
+
+      const rows = [];
+
+      // Case A: Standard QRL `transfer_token` transaction
+      const transferToken = tx.transfer_token || rawTx.transfer_token;
+      if (transferToken && typeof transferToken === 'object') {
+        const tokenId = transferToken.token_txhash || transferToken.tokenTxhash || transferToken.token_id || explorer.token_txhash;
+        if (isBtqTokenId(tokenId)) {
+          const addrsTo = Array.isArray(transferToken.addrs_to) ? transferToken.addrs_to : [];
+          const amounts = Array.isArray(transferToken.amounts) ? transferToken.amounts : [];
+          const count = Math.max(addrsTo.length, amounts.length);
+
+          if (count > 0) {
+            for (let i = 0; i < count; i++) {
+              rows.push({
+                hash: hash,
+                blockNumber: blockNumber,
+                timestamp: timestamp,
+                from: from || 'Unknown',
+                to: normalizeAddress(addrsTo[i]) || 'Unknown',
+                amountRaw: amounts[i] != null ? amounts[i] : '0',
+                feeRaw: feeRaw,
+                status: status,
+                isGenesis: false
+              });
+            }
+            return rows;
+          }
+        }
+      }
+
+      // Case B: Bitqoin Genesis `token` creation transaction (tx hash === BTQ_INFO.tokenId)
+      const tokenCreation = tx.token || rawTx.token;
+      if (isBtqTokenId(hash) && tokenCreation && typeof tokenCreation === 'object') {
+        const initialBalances = Array.isArray(tokenCreation.initial_balances) ? tokenCreation.initial_balances : [];
+        if (initialBalances.length > 0) {
+          for (let i = 0; i < initialBalances.length; i++) {
+            const item = initialBalances[i];
+            rows.push({
+              hash: hash,
+              blockNumber: blockNumber != null ? blockNumber : BTQ_INFO.genesisBlock,
+              timestamp: timestamp,
+              from: 'QRL Token Genesis',
+              to: normalizeAddress(item.address) || from || 'Genesis Holder',
+              amountRaw: item.amount != null ? item.amount : '0',
+              feeRaw: feeRaw,
+              status: status,
+              isGenesis: true
+            });
+          }
+          return rows;
+        }
+      }
+
+      // Case C: Flattened explorer/transfer records (e.g. `explorer.token_txhash` or top-level `token_txhash`)
+      const flatTokenId = explorer.token_txhash || tx.token_txhash || rawTx.token_txhash || tx.tokenId || rawTx.tokenId;
+      if (isBtqTokenId(flatTokenId)) {
+        const outputs = Array.isArray(explorer.outputs) ? explorer.outputs : null;
+        if (outputs && outputs.length > 0) {
+          for (let i = 0; i < outputs.length; i++) {
+            const out = outputs[i];
+            rows.push({
+              hash: hash,
+              blockNumber: blockNumber,
+              timestamp: timestamp,
+              from: from || 'Unknown',
+              to: normalizeAddress(out.address_hex || out.address || out.to) || 'Unknown',
+              amountRaw: out.amount != null ? out.amount : (out.shor != null ? out.shor : '0'),
+              feeRaw: feeRaw,
+              status: status,
+              isGenesis: isBtqTokenId(hash)
+            });
+          }
+          return rows;
+        }
+
+        rows.push({
+          hash: hash,
+          blockNumber: blockNumber,
+          timestamp: timestamp,
+          from: from || 'Unknown',
+          to: normalizeAddress(tx.addr_to || rawTx.addr_to || tx.to || rawTx.to) || 'Unknown',
+          amountRaw: explorer.totalTransferred != null
+            ? explorer.totalTransferred
+            : (tx.amount != null ? tx.amount : (rawTx.amount != null ? rawTx.amount : '0')),
+          feeRaw: feeRaw,
+          status: status,
+          isGenesis: isBtqTokenId(hash)
+        });
+      }
+
+      return rows;
+    }
+
+    function normalizeAddressPayload(queriedAddress, data) {
+      if (!data || data.found === false) return null;
+
+      const state = (data.state && typeof data.state === 'object') ? data.state : data;
+      const address = normalizeAddress(state.address || data.address || queriedAddress) || queriedAddress;
+
+      const btqRaw = extractBtqBalanceRaw(data);
+      const qrlRaw = state.balance != null ? state.balance
+        : (data.balance != null ? data.balance
+          : (data.qrl_balance != null ? data.qrl_balance : '0'));
+
+      // Gather raw transactions from whichever array key QRL Explorer returned
+      const rawTxLists = [
+        data.transactions_detail,
+        data.transactions,
+        data.transfers,
+        data.txs,
+        state.transactions,
+        state.transfers
+      ];
+      let rawTxs = [];
+      for (let i = 0; i < rawTxLists.length; i++) {
+        if (Array.isArray(rawTxLists[i]) && rawTxLists[i].length > 0) {
+          rawTxs = rawTxLists[i];
+          break;
+        }
+      }
+
+      // Strictly filter to BTQ transfers only
+      const btqTransfers = [];
+      let nonBtqCount = 0;
+      for (let i = 0; i < rawTxs.length; i++) {
+        const extracted = extractBtqTransfersFromTx(rawTxs[i], null, null);
+        if (extracted.length > 0) {
+          for (let j = 0; j < extracted.length; j++) {
+            const row = extracted[j];
+            if (row.from === address || row.to === address || row.isGenesis) {
+              btqTransfers.push(row);
+            }
+          }
+        } else {
+          nonBtqCount++;
+        }
+      }
+
+      // Extract OTS / XMSS wallet info if available
+      const descriptor = decodeQrlAddressDescriptor(address);
+      const otsUsed = state.used_ots_key_count != null ? Number(state.used_ots_key_count)
+        : (state.ots_counter != null ? Number(state.ots_counter)
+          : (state.nonce != null ? Number(state.nonce) : null));
+      const txHashListCount = Array.isArray(state.transaction_hashes) ? state.transaction_hashes.length : null;
+
+      return {
+        address: address,
+        btqBalanceFormatted: formatUnits(btqRaw, BTQ_INFO.decimals, 4),
+        qrlGasFormatted: formatUnits(qrlRaw, BTQ_INFO.qrlDecimals, 4),
+        btqTransfers: btqTransfers,
+        nonBtqFilteredCount: nonBtqCount,
+        totalTxHashesCount: txHashListCount,
+        otsUsed: otsUsed,
+        otsTotal: descriptor ? descriptor.otsTotal : null,
+        xmssHeight: descriptor ? descriptor.xmssHeight : null,
+        hashFunction: descriptor ? descriptor.hashFunction : null
+      };
+    }
+
+    function normalizeBlockPayload(queriedNumber, data) {
+      if (!data || data.found === false) return null;
+
+      const block = (data.block && typeof data.block === 'object') ? data.block : data;
+      const header = (block.header && typeof block.header === 'object') ? block.header : (data.header || block);
+
+      const number = header.block_number != null
+        ? Number(header.block_number)
+        : (block.number != null ? Number(block.number) : Number(queriedNumber));
+      const hash = normalizeHex(header.hash_header || block.hash_header || block.hash || data.hash);
+      const timestamp = header.timestamp_seconds || block.timestamp_seconds || block.timestamp || data.timestamp || null;
+
+      const txs = Array.isArray(block.transactions)
+        ? block.transactions
+        : (Array.isArray(data.transactions) ? data.transactions : []);
+
+      const btqTransfers = [];
+      for (let i = 0; i < txs.length; i++) {
+        const extracted = extractBtqTransfersFromTx(txs[i], number, timestamp);
+        for (let j = 0; j < extracted.length; j++) {
+          btqTransfers.push(extracted[j]);
+        }
+      }
+
+      return {
+        number: number,
+        hash: hash || 'Unavailable',
+        timestamp: timestamp,
+        txCount: txs.length || (header.transaction_count != null ? Number(header.transaction_count) : 0),
+        btqTransfers: btqTransfers,
+        isGenesis: number === BTQ_INFO.genesisBlock
+      };
+    }
+
+    function normalizeTxPayload(queriedHash, data) {
+      if (!data || data.found === false) return null;
+
+      const root = (data.transaction && typeof data.transaction === 'object') ? data.transaction : data;
+      const tx = (root.tx && typeof root.tx === 'object') ? root.tx : root;
+      const header = root.header || data.header || tx.header || {};
+      const explorer = root.explorer || data.explorer || tx.explorer || {};
+
+      const hash = normalizeHex(
+        tx.transaction_hash || root.transaction_hash || tx.txhash || root.txhash || tx.hash || queriedHash
+      );
+      const blockNumber = header.block_number != null
+        ? Number(header.block_number)
+        : (root.block_number != null ? Number(root.block_number)
+          : (tx.block_number != null ? Number(tx.block_number) : null));
+      const timestamp = header.timestamp_seconds || root.timestamp_seconds || tx.timestamp_seconds || root.timestamp || null;
+      const from = normalizeAddress(explorer.from_hex || tx.addr_from || root.addr_from || tx.from || tx.master_addr);
+      const feeRaw = tx.fee != null ? tx.fee : (root.fee != null ? root.fee : null);
+      const otsKey = tx.ots_key != null ? tx.ots_key : (tx.signature_ots_key != null ? tx.signature_ots_key : null);
+      const status = (data.confirmed === false || root.confirmed === false) ? 'Pending' : 'Confirmed';
+
+      const btqTransfers = extractBtqTransfersFromTx(root, blockNumber, timestamp);
+      const isBtq = btqTransfers.length > 0;
+
+      // Fallback non-BTQ summary (e.g. native QRL transfer or other token)
+      let nonBtqSummary = null;
+      if (!isBtq) {
+        const nativeTransfer = tx.transfer || root.transfer;
+        if (nativeTransfer && Array.isArray(nativeTransfer.addrs_to)) {
+          const totalShor = (nativeTransfer.amounts || []).reduce(function (acc, amt) {
+            return /^\d+$/.test(String(amt)) ? acc + BigInt(amt) : acc;
+          }, 0n);
+          nonBtqSummary = {
+            kind: 'Native QRL Transfer',
+            to: normalizeAddress(nativeTransfer.addrs_to[0]) || 'Multiple recipients',
+            amountDisplay: formatUnits(totalShor.toString(), BTQ_INFO.qrlDecimals, 4) + ' QRL'
+          };
+        } else {
+          nonBtqSummary = {
+            kind: tx.transactionType || explorer.type || 'QRL Network Transaction',
+            to: normalizeAddress(tx.addr_to || tx.to) || '—',
+            amountDisplay: null
+          };
+        }
+      }
+
+      return {
+        hash: hash,
+        blockNumber: blockNumber,
+        timestamp: timestamp,
+        from: from || (isBtq && btqTransfers[0].isGenesis ? 'QRL Token Genesis' : 'Unknown'),
+        feeFormatted: feeRaw != null ? formatUnits(feeRaw, BTQ_INFO.qrlDecimals, 4) + ' QRL' : '—',
+        otsKey: otsKey,
+        status: status,
+        isBtq: isBtq,
+        isGenesis: isBtqTokenId(hash),
+        btqTransfers: btqTransfers,
+        nonBtqSummary: nonBtqSummary
+      };
+    }
+
+    /* ==========================================================================
+       6. UI Helpers (Nav, Clipboard, Loading & Error Renderers)
+       ========================================================================== */
+    function setActiveNav(navKey) {
+      navButtons.forEach(function (btn) {
+        btn.classList.toggle('active', btn.getAttribute('data-nav') === navKey);
+      });
+    }
+
+    function copyToClipboard(text, buttonEl) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          showCopiedFeedback(buttonEl);
+        }).catch(function () {
+          fallbackCopy(text, buttonEl);
+        });
+      } else {
+        fallbackCopy(text, buttonEl);
+      }
+    }
+
+    function fallbackCopy(text, buttonEl) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showCopiedFeedback(buttonEl);
+      } catch (err) {
+        // Ignore gracefully
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function showCopiedFeedback(buttonEl) {
+      if (!buttonEl) return;
+      const original = buttonEl.getAttribute('data-label') || 'Copy';
+      buttonEl.textContent = 'Copied';
+      buttonEl.classList.add('copied');
+      window.setTimeout(function () {
+        buttonEl.textContent = original;
+        buttonEl.classList.remove('copied');
+      }, 1500);
+    }
+
+    function renderNoticeBanner() {
+      if (!searchNotice) return '';
+      return (
+        '<div class="inline-notice error" role="alert">' +
+          '<div><span class="inline-notice-label">Search hint:</span>' + escapeHtml(searchNotice) + '</div>' +
+          '<button type="button" class="copy-btn" data-action="dismiss-notice">Dismiss</button>' +
+        '</div>'
+      );
+    }
+
+    function renderLoadingPanel(title, subtitle) {
+      return (
+        renderNoticeBanner() +
+        '<section class="panel" role="status" aria-busy="true">' +
+          '<div class="state-box">' +
+            '<div class="spinner" aria-hidden="true"></div>' +
+            '<h1 class="state-title">' + escapeHtml(title) + '</h1>' +
+            '<p class="state-desc">' + escapeHtml(subtitle || 'Querying QRL Mainnet via /api/qrl...') + '</p>' +
+          '</div>' +
+        '</section>'
+      );
+    }
+
+    function renderErrorPanel(options) {
+      const kicker = options.kicker || 'Lookup Error';
+      const title = options.title || 'Could not load live QRL Mainnet data';
+      const message = options.message || 'An unexpected error occurred while contacting /api/qrl.';
+      const queryValue = options.queryValue || '';
+      const isBridgeHint = options.showBridgeHint;
+
+      return (
+        renderNoticeBanner() +
+        '<div class="nav-bar-row">' +
+          '<button type="button" class="btn-ghost" data-nav="home">&larr; Back to Overview</button>' +
+        '</div>' +
+        '<section class="panel">' +
+          '<div class="state-box">' +
+            '<p class="page-kicker" style="color: var(--accent-error);">' + escapeHtml(kicker) + '</p>' +
+            '<h1 class="state-title">' + escapeHtml(title) + '</h1>' +
+            (queryValue ? '<p class="state-desc mono" style="word-break: break-all;">' + escapeHtml(queryValue) + '</p>' : '') +
+            '<p class="state-desc">' + escapeHtml(message) + '</p>' +
+            (isBridgeHint
+              ? '<p class="state-desc subtle">Tip: If you opened explorer.html directly from your local filesystem (file://) or without Netlify running, start <span class="mono">netlify dev</span> or deploy with <span class="mono">netlify/functions/qrl.js</span> to enable live /api/qrl lookups.</p>'
+              : '') +
+            '<div class="state-actions">' +
+              (options.retryAction ? '<button type="button" class="btn-cyan-outline" data-action="retry-view">Retry Lookup</button>' : '') +
+              '<button type="button" class="btn-ghost" data-nav="home">Back to Overview</button>' +
+              '<button type="button" class="btn-ghost mono" data-open-block="' + BTQ_INFO.genesisBlock + '">Genesis Block #' + BTQ_INFO.genesisBlock + '</button>' +
+            '</div>' +
+          '</div>' +
+        '</section>'
+      );
+    }
+
+    /* ==========================================================================
+       7. View Renderers (Live Data)
+       ========================================================================== */
+    function renderHomeContent(isLoadingHeight) {
+      setActiveNav('home');
+
+      let heightDisplay = '<span class="muted">Loading...</span>';
+      let heightNote = 'Fetching live height via /api/qrl?type=blockheight';
+      if (!isLoadingHeight && latestHeight !== null) {
+        heightDisplay =
+          '<button type="button" class="link-btn mono" data-open-block="' + latestHeight + '">' +
+            formatBlockNumber(latestHeight) +
+          '</button>';
+        heightNote = 'Live QRL Mainnet tip (click to inspect)';
+      } else if (!isLoadingHeight && latestHeightError) {
+        heightDisplay = '<span class="muted">Unavailable</span>';
+        heightNote = 'Could not reach /api/qrl';
+      }
+
+      let recentBlocksHtml = '';
+      if (isLoadingHeight) {
+        recentBlocksHtml =
+          '<div class="state-box">' +
+            '<div class="spinner" aria-hidden="true"></div>' +
+            '<p class="state-desc">Loading latest QRL Mainnet block height...</p>' +
+          '</div>';
+      } else if (latestHeight !== null) {
+        const rows = [];
+        for (let offset = 0; offset < 5; offset++) {
+          const blockNum = latestHeight - offset;
+          if (blockNum < 0) break;
+          rows.push(
+            '<tr class="clickable-row" data-open-block="' + blockNum + '">' +
+              '<td class="mono"><button type="button" class="link-btn mono" data-open-block="' + blockNum + '">' + formatBlockNumber(blockNum) + '</button></td>' +
+              '<td class="muted">' + (offset === 0 ? 'Latest QRL Network Block' : offset + (offset === 1 ? ' block behind tip' : ' blocks behind tip')) + '</td>' +
+              '<td class="align-right"><button type="button" class="btn-ghost" data-open-block="' + blockNum + '">Inspect Block &rarr;</button></td>' +
+            '</tr>'
+          );
+        }
+
+        recentBlocksHtml =
+          '<div class="table-wrap">' +
+            '<table class="data-table">' +
+              '<thead>' +
+                '<tr>' +
+                  '<th>QRL Block Height</th>' +
+                  '<th>Network Position</th>' +
+                  '<th class="align-right">Action</th>' +
+                '</tr>' +
+              '</thead>' +
+              '<tbody>' + rows.join('') + '</tbody>' +
+            '</table>' +
+          '</div>';
+      } else {
+        recentBlocksHtml =
+          '<div class="state-box">' +
+            '<h3 class="state-title">Live API Bridge Unreachable</h3>' +
+            '<p class="state-desc">' + escapeHtml(latestHeightError || 'Could not fetch live block height from /api/qrl.') + '</p>' +
+            '<p class="state-desc subtle">When opened from <span class="mono">file://</span> or without Netlify running, <span class="mono">/api/qrl</span> is unavailable. Run <span class="mono">netlify dev</span> or deploy to Netlify to load live QRL Mainnet data.</p>' +
+            '<div class="state-actions">' +
+              '<button type="button" class="btn-cyan-outline" data-action="refresh-home">Retry Live Height</button>' +
+              '<button type="button" class="btn-ghost mono" data-open-block="' + BTQ_INFO.genesisBlock + '">Try Genesis #' + BTQ_INFO.genesisBlock + '</button>' +
+            '</div>' +
+          '</div>';
+      }
+
+      appEl.innerHTML =
+        renderNoticeBanner() +
+        '<section class="panel" aria-labelledby="genesis-heading">' +
+          '<div class="page-header" style="margin-bottom: 0;">' +
+            '<div>' +
+              '<p class="page-kicker">Bitqoin Genesis &amp; Mainnet</p>' +
+              '<h1 class="page-title" id="genesis-heading">Explore Bitqoin (BTQ) on QRL Mainnet</h1>' +
+              '<p class="page-subtitle">Search any QRL address (<span class="mono">Q...</span>), transaction hash, or block number to inspect live Bitqoin (BTQ) balances and transfers.</p>' +
+            '</div>' +
+            '<button type="button" class="btn-cyan-outline mono" data-open-block="' + BTQ_INFO.genesisBlock + '">' +
+              'Genesis Block ' + formatBlockNumber(BTQ_INFO.genesisBlock) +
+            '</button>' +
+          '</div>' +
+
+          '<div class="genesis-grid">' +
+            '<div class="metric-cell">' +
+              '<span class="metric-label">Fixed Supply</span>' +
+              '<span class="metric-value cyan">' + BTQ_INFO.fixedSupply + ' BTQ</span>' +
+              '<span class="metric-note">' + BTQ_INFO.decimals + ' decimals · Minted once at genesis, no new BTQ per block</span>' +
+            '</div>' +
+            '<div class="metric-cell">' +
+              '<span class="metric-label">Genesis Block</span>' +
+              '<span class="metric-value">' +
+                '<button type="button" class="link-btn mono" data-open-block="' + BTQ_INFO.genesisBlock + '">' +
+                  formatBlockNumber(BTQ_INFO.genesisBlock) +
+                '</button>' +
+              '</span>' +
+              '<span class="metric-note">Official BTQ Token issuance block</span>' +
+            '</div>' +
+            '<div class="metric-cell">' +
+              '<span class="metric-label">Latest QRL Block Height</span>' +
+              '<span class="metric-value">' + heightDisplay + '</span>' +
+              '<span class="metric-note">' + escapeHtml(heightNote) + '</span>' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="quick-strip">' +
+            '<span>Token ID:</span>' +
+            '<span class="mono" style="color: var(--text-primary); word-break: break-all;">' + BTQ_INFO.tokenId + '</span>' +
+            '<button type="button" class="copy-btn" data-copy="' + BTQ_INFO.tokenId + '" data-label="Copy">Copy</button>' +
+          '</div>' +
+
+          '<div class="quick-strip">' +
+            '<span>Quick lookups:</span>' +
+            '<button type="button" class="quick-link" data-open-block="' + BTQ_INFO.genesisBlock + '">Genesis Block #' + BTQ_INFO.genesisBlock + '</button>' +
+            '<button type="button" class="quick-link" data-open-tx="' + BTQ_INFO.tokenId + '">BTQ Genesis Tx ' + shortHash(BTQ_INFO.tokenId, 10, 6) + '</button>' +
+            '<button type="button" class="quick-link" data-nav="token">BTQ Token Spec</button>' +
+          '</div>' +
+        '</section>' +
+
+        '<section class="panel section-spacing" aria-labelledby="recent-blocks-heading">' +
+          '<div class="section-header">' +
+            '<div style="max-width: 72ch;">' +
+              '<h2 class="section-title" id="recent-blocks-heading">Recent QRL Network Blocks</h2>' +
+              '<p class="section-meta" style="margin: 6px 0 0;">QRL Mainnet produces blocks continuously for the whole network—most blocks contain 0 BTQ transfers. Bitqoin (BTQ) has a fixed 21,000,000 supply rather than block-by-block coin issuance. Click any block below to inspect it on demand.</p>' +
+            '</div>' +
+            '<div class="btn-group">' +
+              '<button type="button" class="btn-ghost" data-action="refresh-home">Refresh Height</button>' +
+              '<button type="button" class="btn-ghost mono" data-open-block="' + BTQ_INFO.genesisBlock + '">Genesis #4461209</button>' +
+            '</div>' +
+          '</div>' +
+          recentBlocksHtml +
+        '</section>';
+    }
+
+    function renderAddressContent(wallet) {
+      setActiveNav('');
+
+      let txSectionHtml = '';
+      if (wallet.btqTransfers.length === 0) {
+        const filteredNote = wallet.nonBtqFilteredCount > 0
+          ? ' (' + wallet.nonBtqFilteredCount + ' unrelated non-BTQ ' + (wallet.nonBtqFilteredCount === 1 ? 'transaction was' : 'transactions were') + ' filtered out.)'
+          : '';
+        txSectionHtml =
+          '<div class="state-box">' +
+            '<h3 class="state-title">0 Bitqoin (BTQ) Transfers Found</h3>' +
+            '<p class="state-desc">This address has no Bitqoin (BTQ) token transfers in the returned history.' + escapeHtml(filteredNote) + '</p>' +
+            '<div class="state-actions">' +
+              '<button type="button" class="btn-ghost" data-nav="home">Back to Overview</button>' +
+              '<button type="button" class="btn-cyan-outline mono" data-open-block="' + BTQ_INFO.genesisBlock + '">Inspect Genesis #4461209</button>' +
+            '</div>' +
+          '</div>';
+      } else {
+        const rows = wallet.btqTransfers.map(function (tx) {
+          const isIncoming = tx.to === wallet.address;
+          const counterparty = isIncoming ? tx.from : tx.to;
+          const counterpartyIsQrl = /^Q[0-9a-fA-F]{70,84}$/.test(counterparty);
+
+          const dirClass = tx.isGenesis ? 'dir-genesis' : (isIncoming ? 'dir-in' : 'dir-out');
+          const dirLabel = tx.isGenesis ? 'GENESIS' : (isIncoming ? 'IN' : 'OUT');
+          const prefix = isIncoming ? '+' : '-';
+
+          const counterpartyCell = counterpartyIsQrl
+            ? '<button type="button" class="link-btn mono" data-open-address="' + escapeHtml(counterparty) + '">' + escapeHtml(shortHash(counterparty, 10, 6)) + '</button>'
+            : '<span class="mono muted">' + escapeHtml(shortHash(counterparty, 14, 6)) + '</span>';
+
+          const blockCell = tx.blockNumber != null
+            ? '<button type="button" class="link-btn mono" data-open-block="' + tx.blockNumber + '">' + formatBlockNumber(tx.blockNumber) + '</button>'
+            : '<span class="mono muted">—</span>';
+
+          const txHashCell = tx.hash
+            ? '<button type="button" class="link-btn mono" data-open-tx="' + escapeHtml(tx.hash) + '">' + escapeHtml(shortHash(tx.hash, 10, 6)) + '</button>'
+            : '<span class="mono muted">—</span>';
+
+          return (
+            '<tr>' +
+              '<td class="mono">' + txHashCell + '</td>' +
+              '<td class="mono">' + blockCell + '</td>' +
+              '<td class="muted">' + escapeHtml(formatTimestamp(tx.timestamp)) + '</td>' +
+              '<td>' + counterpartyCell + '</td>' +
+              '<td><span class="dir-badge ' + dirClass + '">' + dirLabel + '</span></td>' +
+              '<td class="mono align-right ' + (isIncoming ? 'cyan' : '') + '">' + prefix + escapeHtml(formatUnits(tx.amountRaw, BTQ_INFO.decimals, 4)) + ' BTQ</td>' +
+              '<td><span class="status-confirmed">' + escapeHtml(tx.status) + '</span></td>' +
+            '</tr>'
+          );
+        }).join('');
+
+        txSectionHtml =
+          '<div class="table-wrap">' +
+            '<table class="data-table">' +
+              '<thead>' +
+                '<tr>' +
+                  '<th>Tx Hash</th>' +
+                  '<th>Block</th>' +
+                  '<th>Timestamp</th>' +
+                  '<th>Counterparty</th>' +
+                  '<th>Direction</th>' +
+                  '<th class="align-right">Amount (BTQ)</th>' +
+                  '<th>Status</th>' +
+                '</tr>' +
+              '</thead>' +
+              '<tbody>' + rows + '</tbody>' +
+            '</table>' +
+          '</div>';
+      }
+
+      const otsValue = wallet.otsUsed != null
+        ? (wallet.otsTotal != null
+          ? wallet.otsUsed.toLocaleString('en-US') + ' / ' + wallet.otsTotal.toLocaleString('en-US') + ' used'
+          : wallet.otsUsed.toLocaleString('en-US') + ' OTS keys used')
+        : (wallet.otsTotal != null ? wallet.otsTotal.toLocaleString('en-US') + ' total OTS keys' : 'XMSS Post-Quantum');
+
+      const otsNote = wallet.xmssHeight != null
+        ? 'XMSS Height ' + wallet.xmssHeight + ' (' + escapeHtml(wallet.hashFunction) + ')' +
+          (wallet.otsUsed != null && wallet.otsTotal != null
+            ? ' · ' + Math.max(0, wallet.otsTotal - wallet.otsUsed).toLocaleString('en-US') + ' remaining'
+            : '')
+        : 'Stateful QRL post-quantum signature wallet';
+
+      const filterMeta = wallet.nonBtqFilteredCount > 0
+        ? 'Showing BTQ transfers only · ' + wallet.nonBtqFilteredCount + ' unrelated QRL/token ' + (wallet.nonBtqFilteredCount === 1 ? 'tx' : 'txs') + ' excluded'
+        : 'Showing Bitqoin (BTQ) token transfers only · Unrelated tokens excluded';
+
+      appEl.innerHTML =
+        renderNoticeBanner() +
+        '<div class="nav-bar-row">' +
+          '<button type="button" class="btn-ghost" data-nav="home">&larr; Back to Overview</button>' +
+          '<button type="button" class="btn-ghost" data-action="retry-view">Refresh Address</button>' +
+        '</div>' +
+
+        '<div class="address-banner">' +
+          '<div style="min-width: 0; flex: 1;">' +
+            '<p class="page-kicker">QRL Mainnet Address</p>' +
+            '<p class="address-full">' + escapeHtml(wallet.address) + '</p>' +
+          '</div>' +
+          '<button type="button" class="copy-btn" data-copy="' + escapeHtml(wallet.address) + '" data-label="Copy Address">Copy Address</button>' +
+        '</div>' +
+
+        '<section class="balance-card" aria-label="Bitqoin Balance">' +
+          '<p class="balance-label">Bitqoin (BTQ) Balance</p>' +
+          '<p class="balance-amount">' + escapeHtml(wallet.btqBalanceFormatted) + ' BTQ</p>' +
+          '<p class="gas-note">Network Gas (QRL): <span class="mono">' + escapeHtml(wallet.qrlGasFormatted) + ' QRL</span> (used for transaction fees only)</p>' +
+        '</section>' +
+
+        '<div class="stats-grid-2">' +
+          '<div class="panel-compact">' +
+            '<div class="metric-cell">' +
+              '<span class="metric-label">BTQ Transfers</span>' +
+              '<span class="metric-value">' + wallet.btqTransfers.length + '</span>' +
+              '<span class="metric-note">' +
+                (wallet.totalTxHashesCount != null
+                  ? 'Filtered from ' + wallet.totalTxHashesCount.toLocaleString('en-US') + ' total address transactions'
+                  : 'Confirmed Bitqoin transfers matching official Token ID') +
+              '</span>' +
+            '</div>' +
+          '</div>' +
+          '<div class="panel-compact">' +
+            '<div class="metric-cell">' +
+              '<span class="metric-label">Wallet / OTS Info</span>' +
+              '<span class="metric-value">' + escapeHtml(otsValue) + '</span>' +
+              '<span class="metric-note">' + otsNote + '</span>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+
+        '<div class="metadata-strip" aria-label="Bitqoin Token Metadata">' +
+          '<span class="metadata-item"><span>Fixed Supply:</span> <strong class="mono">' + BTQ_INFO.fixedSupply + ' BTQ</strong></span>' +
+          '<span class="metadata-item"><span>Genesis Block:</span> <button type="button" class="link-btn mono" data-open-block="' + BTQ_INFO.genesisBlock + '">#' + BTQ_INFO.genesisBlock + '</button></span>' +
+          '<span class="metadata-item"><span>Token ID:</span> <strong class="mono">' + escapeHtml(shortHash(BTQ_INFO.tokenId, 12, 8)) + '</strong> <button type="button" class="copy-btn" data-copy="' + BTQ_INFO.tokenId + '" data-label="Copy">Copy</button></span>' +
+        '</div>' +
+
+        '<section class="panel section-spacing" aria-labelledby="addr-tx-heading">' +
+          '<div class="section-header">' +
+            '<div>' +
+              '<h2 class="section-title" id="addr-tx-heading">Bitqoin (BTQ) Transaction History</h2>' +
+              '<span class="section-meta">' + escapeHtml(filterMeta) + '</span>' +
+            '</div>' +
+          '</div>' +
+          txSectionHtml +
+        '</section>';
+    }
+
+    function renderBlockContent(block) {
+      setActiveNav('');
+
+      let transfersHtml = '';
+      if (block.btqTransfers.length === 0) {
+        transfersHtml =
+          '<div class="state-box">' +
+            '<h3 class="state-title">0 Bitqoin (BTQ) Transfers in This Block</h3>' +
+            '<p class="state-desc">Block ' + formatBlockNumber(block.number) + ' contains ' + block.txCount + ' QRL Mainnet ' + (block.txCount === 1 ? 'transaction' : 'transactions') + ', with 0 Bitqoin (BTQ) token transfers.</p>' +
+            '<div class="state-actions">' +
+              '<button type="button" class="btn-ghost" data-nav="home">Back to Overview</button>' +
+              '<button type="button" class="btn-cyan-outline mono" data-open-block="' + BTQ_INFO.genesisBlock + '">Inspect Genesis #' + BTQ_INFO.genesisBlock + '</button>' +
+            '</div>' +
+          '</div>';
+      } else {
+        const rows = block.btqTransfers.map(function (tx) {
+          const fromIsQrl = /^Q[0-9a-fA-F]{70,84}$/.test(tx.from);
+          const toIsQrl = /^Q[0-9a-fA-F]{70,84}$/.test(tx.to);
+
+          const fromCell = fromIsQrl
+            ? '<button type="button" class="link-btn mono" data-open-address="' + escapeHtml(tx.from) + '">' + escapeHtml(shortHash(tx.from, 10, 6)) + '</button>'
+            : '<span class="mono muted">' + escapeHtml(tx.from) + '</span>';
+
+          const toCell = toIsQrl
+            ? '<button type="button" class="link-btn mono" data-open-address="' + escapeHtml(tx.to) + '">' + escapeHtml(shortHash(tx.to, 10, 6)) + '</button>'
+            : '<span class="mono muted">' + escapeHtml(tx.to) + '</span>';
+
+          const txHashCell = tx.hash
+            ? '<button type="button" class="link-btn mono" data-open-tx="' + escapeHtml(tx.hash) + '">' + escapeHtml(shortHash(tx.hash, 10, 8)) + '</button>'
+            : '<span class="mono muted">—</span>';
+
+          return (
+            '<tr>' +
+              '<td class="mono">' + txHashCell + '</td>' +
+              '<td>' + fromCell + '</td>' +
+              '<td>' + toCell + '</td>' +
+              '<td class="mono align-right cyan">' + escapeHtml(formatUnits(tx.amountRaw, BTQ_INFO.decimals, 4)) + ' BTQ</td>' +
+              '<td><span class="status-confirmed">' + escapeHtml(tx.status) + '</span></td>' +
+            '</tr>'
+          );
+        }).join('');
+
+        transfersHtml =
+          '<div class="table-wrap">' +
+            '<table class="data-table">' +
+              '<thead>' +
+                '<tr>' +
+                  '<th>Tx Hash</th>' +
+                  '<th>From</th>' +
+                  '<th>To</th>' +
+                  '<th class="align-right">Amount (BTQ)</th>' +
+                  '<th>Status</th>' +
+                '</tr>' +
+              '</thead>' +
+              '<tbody>' + rows + '</tbody>' +
+            '</table>' +
+          '</div>';
+      }
+
+      const prevBtn = block.number > 0
+        ? '<button type="button" class="btn-ghost mono" data-open-block="' + (block.number - 1) + '">&larr; Block ' + formatBlockNumber(block.number - 1) + '</button>'
+        : '';
+      const nextBtn = (latestHeight === null || block.number < latestHeight)
+        ? '<button type="button" class="btn-ghost mono" data-open-block="' + (block.number + 1) + '">Block ' + formatBlockNumber(block.number + 1) + ' &rarr;</button>'
+        : '';
+
+      appEl.innerHTML =
+        renderNoticeBanner() +
+        '<div class="nav-bar-row">' +
+          '<button type="button" class="btn-ghost" data-nav="home">&larr; Back to Overview</button>' +
+          '<div class="btn-group">' + prevBtn + nextBtn + '</div>' +
+        '</div>' +
+
+        '<section class="panel" aria-labelledby="block-heading">' +
+          '<div class="page-header">' +
+            '<div>' +
+              '<p class="page-kicker">' + (block.isGenesis ? 'Bitqoin Genesis Block' : 'QRL Mainnet Block') + '</p>' +
+              '<h1 class="page-title mono" id="block-heading">Block ' + formatBlockNumber(block.number) + '</h1>' +
+            '</div>' +
+            '<span class="status-confirmed">Confirmed on QRL Mainnet</span>' +
+          '</div>' +
+
+          '<div class="detail-list">' +
+            '<div class="detail-row">' +
+              '<div class="detail-key">Block Number</div>' +
+              '<div class="detail-val mono">' + block.number + (block.isGenesis ? ' <span class="cyan">(Bitqoin Genesis)</span>' : '') + '</div>' +
+            '</div>' +
+            '<div class="detail-row">' +
+              '<div class="detail-key">Block Hash</div>' +
+              '<div class="detail-val mono">' +
+                '<span>' + escapeHtml(block.hash) + '</span>' +
+                (block.hash !== 'Unavailable' ? '<button type="button" class="copy-btn" data-copy="' + escapeHtml(block.hash) + '" data-label="Copy">Copy</button>' : '') +
+              '</div>' +
+            '</div>' +
+            '<div class="detail-row">' +
+              '<div class="detail-key">Timestamp</div>' +
+              '<div class="detail-val">' + escapeHtml(formatTimestamp(block.timestamp)) + '</div>' +
+            '</div>' +
+            '<div class="detail-row">' +
+              '<div class="detail-key">Transaction Count</div>' +
+              '<div class="detail-val mono">' + block.txCount + ' total network ' + (block.txCount === 1 ? 'transaction' : 'transactions') + ' (' + block.btqTransfers.length + ' BTQ ' + (block.btqTransfers.length === 1 ? 'transfer' : 'transfers') + ')</div>' +
+            '</div>' +
+          '</div>' +
+        '</section>' +
+
+        '<section class="panel section-spacing" aria-labelledby="block-btq-heading">' +
+          '<div class="section-header">' +
+            '<div>' +
+              '<h2 class="section-title" id="block-btq-heading">Bitqoin (BTQ) Transfers in Block</h2>' +
+              '<span class="section-meta">Filtered strictly to official Bitqoin Token ID ' + shortHash(BTQ_INFO.tokenId, 10, 6) + '.</span>' +
+            '</div>' +
+          '</div>' +
+          transfersHtml +
+        '</section>';
+    }
+
+    function renderTxContent(tx) {
+      setActiveNav('');
+
+      const fromIsQrl = /^Q[0-9a-fA-F]{70,84}$/.test(tx.from);
+      const fromHtml = fromIsQrl
+        ? '<button type="button" class="link-btn mono" data-open-address="' + escapeHtml(tx.from) + '">' + escapeHtml(tx.from) + '</button>'
+        : '<span class="mono muted">' + escapeHtml(tx.from) + '</span>';
+
+      const blockHtml = tx.blockNumber != null
+        ? '<button type="button" class="link-btn mono" data-open-block="' + tx.blockNumber + '">' + formatBlockNumber(tx.blockNumber) + '</button>'
+        : '<span class="mono muted">Pending / Unconfirmed</span>';
+
+      let amountRowsHtml = '';
+      if (tx.isBtq) {
+        const recipientsHtml = tx.btqTransfers.map(function (transfer) {
+          const toIsQrl = /^Q[0-9a-fA-F]{70,84}$/.test(transfer.to);
+          const toLink = toIsQrl
+            ? '<button type="button" class="link-btn mono" data-open-address="' + escapeHtml(transfer.to) + '">' + escapeHtml(transfer.to) + '</button>'
+            : '<span class="mono muted">' + escapeHtml(transfer.to) + '</span>';
+
+          return (
+            '<div class="detail-row">' +
+              '<div class="detail-key">' + (transfer.isGenesis ? 'Genesis Recipient' : 'To') + '</div>' +
+              '<div class="detail-val">' +
+                toLink +
+                ' <span class="mono cyan" style="font-weight: 600;">' + escapeHtml(formatUnits(transfer.amountRaw, BTQ_INFO.decimals, 4)) + ' BTQ</span>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+
+        // Compute total BTQ across outputs cleanly via BigInt when raw integers
+        const totalBtqDisplay = tx.btqTransfers.length === 1
+          ? formatUnits(tx.btqTransfers[0].amountRaw, BTQ_INFO.decimals, 4)
+          : (function () {
+              let sum = 0n;
+              let allInt = true;
+              for (let i = 0; i < tx.btqTransfers.length; i++) {
+                const raw = String(tx.btqTransfers[i].amountRaw || '0').trim();
+                if (/^\d+$/.test(raw)) sum += BigInt(raw);
+                else allInt = false;
+              }
+              return allInt ? formatUnits(sum.toString(), BTQ_INFO.decimals, 4) : formatUnits(tx.btqTransfers[0].amountRaw, BTQ_INFO.decimals, 4);
+            })();
+
+        amountRowsHtml =
+          '<div class="detail-row">' +
+            '<div class="detail-key">Bitqoin (BTQ) Amount</div>' +
+            '<div class="detail-val mono cyan" style="font-size: 18px; font-weight: 600;">' + escapeHtml(totalBtqDisplay) + ' BTQ</div>' +
+          '</div>' +
+          '<div class="detail-row">' +
+            '<div class="detail-key">From</div>' +
+            '<div class="detail-val">' + fromHtml + '</div>' +
+          '</div>' +
+          recipientsHtml +
+          '<div class="detail-row">' +
+            '<div class="detail-key">Token ID</div>' +
+            '<div class="detail-val mono">' +
+              '<span>' + BTQ_INFO.tokenId + '</span>' +
+              '<button type="button" class="copy-btn" data-copy="' + BTQ_INFO.tokenId + '" data-label="Copy">Copy</button>' +
+            '</div>' +
+          '</div>';
+      } else {
+        const toAddr = tx.nonBtqSummary ? tx.nonBtqSummary.to : '—';
+        const toIsQrl = /^Q[0-9a-fA-F]{70,84}$/.test(toAddr);
+        const toHtml = toIsQrl
+          ? '<button type="button" class="link-btn mono" data-open-address="' + escapeHtml(toAddr) + '">' + escapeHtml(toAddr) + '</button>'
+          : '<span class="mono muted">' + escapeHtml(toAddr) + '</span>';
+
+        amountRowsHtml =
+          '<div class="detail-row">' +
+            '<div class="detail-key">Transaction Type</div>' +
+            '<div class="detail-val">' + escapeHtml(tx.nonBtqSummary ? tx.nonBtqSummary.kind : 'Non-BTQ Transaction') + ' <span class="muted">(Not a Bitqoin BTQ transfer)</span></div>' +
+          '</div>' +
+          (tx.nonBtqSummary && tx.nonBtqSummary.amountDisplay
+            ? '<div class="detail-row"><div class="detail-key">Amount</div><div class="detail-val mono">' + escapeHtml(tx.nonBtqSummary.amountDisplay) + '</div></div>'
+            : '') +
+          '<div class="detail-row">' +
+            '<div class="detail-key">From</div>' +
+            '<div class="detail-val">' + fromHtml + '</div>' +
+          '</div>' +
+          '<div class="detail-row">' +
+            '<div class="detail-key">To</div>' +
+            '<div class="detail-val">' + toHtml + '</div>' +
+          '</div>';
+      }
+
+      appEl.innerHTML =
+        renderNoticeBanner() +
+        '<div class="nav-bar-row">' +
+          '<button type="button" class="btn-ghost" data-nav="home">&larr; Back to Overview</button>' +
+          (tx.blockNumber != null
+            ? '<button type="button" class="btn-ghost mono" data-open-block="' + tx.blockNumber + '">Inspect Block ' + formatBlockNumber(tx.blockNumber) + '</button>'
+            : '') +
+        '</div>' +
+
+        '<section class="panel" aria-labelledby="tx-heading">' +
+          '<div class="page-header">' +
+            '<div>' +
+              '<p class="page-kicker">' + (tx.isGenesis ? 'Bitqoin Genesis Token Transaction' : (tx.isBtq ? 'Bitqoin (BTQ) Transfer' : 'QRL Mainnet Transaction')) + '</p>' +
+              '<h1 class="page-title" id="tx-heading">Transaction Details</h1>' +
+            '</div>' +
+            '<span class="status-confirmed">' + escapeHtml(tx.status) + '</span>' +
+          '</div>' +
+
+          '<div class="detail-list">' +
+            '<div class="detail-row">' +
+              '<div class="detail-key">Transaction Hash</div>' +
+              '<div class="detail-val mono">' +
+                '<span>' + escapeHtml(tx.hash) + '</span>' +
+                '<button type="button" class="copy-btn" data-copy="' + escapeHtml(tx.hash) + '" data-label="Copy">Copy</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="detail-row">' +
+              '<div class="detail-key">Block</div>' +
+              '<div class="detail-val mono">' + blockHtml + '</div>' +
+            '</div>' +
+            '<div class="detail-row">' +
+              '<div class="detail-key">Timestamp</div>' +
+              '<div class="detail-val">' + escapeHtml(formatTimestamp(tx.timestamp)) + '</div>' +
+            '</div>' +
+            amountRowsHtml +
+            '<div class="detail-row">' +
+              '<div class="detail-key">Network Gas Fee</div>' +
+              '<div class="detail-val"><span class="mono">' + escapeHtml(tx.feeFormatted) + '</span> <span class="muted">(paid in QRL for transaction fees only)</span></div>' +
+            '</div>' +
+            (tx.otsKey != null
+              ? '<div class="detail-row"><div class="detail-key">OTS Key Index</div><div class="detail-val mono">#' + escapeHtml(tx.otsKey) + '</div></div>'
+              : '') +
+          '</div>' +
+        '</section>';
+    }
+
+    function renderTokenView() {
+      setActiveNav('token');
+
+      appEl.innerHTML =
+        renderNoticeBanner() +
+        '<section class="panel" aria-labelledby="token-heading">' +
+          '<div class="page-header">' +
+            '<div>' +
+              '<p class="page-kicker">Official Token Specification</p>' +
+              '<h1 class="page-title" id="token-heading">Bitqoin (BTQ) Token</h1>' +
+              '<p class="page-subtitle">A fixed-supply, quantum-resistant token issued on QRL Mainnet. BTQ balances use 8 decimals and are tracked separately from QRL network gas.</p>' +
+            '</div>' +
+            '<button type="button" class="btn-cyan-outline mono" data-open-block="' + BTQ_INFO.genesisBlock + '">Inspect Genesis #' + BTQ_INFO.genesisBlock + '</button>' +
+          '</div>' +
+
+          '<div class="detail-list">' +
+            '<div class="detail-row">' +
+              '<div class="detail-key">Token Name &amp; Symbol</div>' +
+              '<div class="detail-val">Bitqoin (<span class="mono cyan">BTQ</span>)</div>' +
+            '</div>' +
+            '<div class="detail-row">' +
+              '<div class="detail-key">Official Token ID</div>' +
+              '<div class="detail-val mono">' +
+                '<span>' + BTQ_INFO.tokenId + '</span>' +
+                '<button type="button" class="copy-btn" data-copy="' + BTQ_INFO.tokenId + '" data-label="Copy">Copy</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="detail-row">' +
+              '<div class="detail-key">Fixed Supply</div>' +
+              '<div class="detail-val mono cyan" style="font-weight: 600;">' + BTQ_INFO.fixedSupply + ' BTQ</div>' +
+            '</div>' +
+            '<div class="detail-row">' +
+              '<div class="detail-key">Decimals</div>' +
+              '<div class="detail-val mono">' + BTQ_INFO.decimals + '</div>' +
+            '</div>' +
+            '<div class="detail-row">' +
+              '<div class="detail-key">Genesis Block</div>' +
+              '<div class="detail-val mono"><button type="button" class="link-btn mono" data-open-block="' + BTQ_INFO.genesisBlock + '">#' + BTQ_INFO.genesisBlock + '</button></div>' +
+            '</div>' +
+            '<div class="detail-row">' +
+              '<div class="detail-key">Genesis Transaction</div>' +
+              '<div class="detail-val mono"><button type="button" class="link-btn mono" data-open-tx="' + BTQ_INFO.tokenId + '">' + BTQ_INFO.tokenId + '</button></div>' +
+            '</div>' +
+            '<div class="detail-row">' +
+              '<div class="detail-key">Transaction Fees</div>' +
+              '<div class="detail-val muted">Sending BTQ requires a small amount of native QRL as network gas (1 QRL = 10<sup>9</sup> Shor). Holding BTQ does not consume QRL.</div>' +
+            '</div>' +
+          '</div>' +
+        '</section>';
+    }
+
+    function renderMainnetView() {
+      setActiveNav('mainnet');
+
+      appEl.innerHTML =
+        renderNoticeBanner() +
+        '<section class="panel" aria-labelledby="mainnet-heading">' +
+          '<div class="page-header">' +
+            '<div>' +
+              '<p class="page-kicker">Network Overview</p>' +
+              '<h1 class="page-title" id="mainnet-heading">QRL Mainnet</h1>' +
+              '<p class="page-subtitle">Bitqoin (BTQ) lives on the Quantum Resistant Ledger (QRL), secured by XMSS post-quantum one-time signatures (OTS).</p>' +
+            '</div>' +
+            '<span class="live-badge"><span class="live-dot" aria-hidden="true"></span><span class="live-tag">[LIVE]</span><span>QRL Mainnet</span></span>' +
+          '</div>' +
+
+          '<div class="detail-list">' +
+            '<div class="detail-row">' +
+              '<div class="detail-key">Network</div>' +
+              '<div class="detail-val">QRL Mainnet (Post-Quantum Layer 1)</div>' +
+            '</div>' +
+            '<div class="detail-row">' +
+              '<div class="detail-key">Latest Block Height</div>' +
+              '<div class="detail-val mono">' +
+                (latestHeight !== null
+                  ? '<button type="button" class="link-btn mono" data-open-block="' + latestHeight + '">' + formatBlockNumber(latestHeight) + '</button>'
+                  : '<span class="muted">Not loaded yet</span> <button type="button" class="copy-btn" data-action="refresh-home">Fetch Now</button>') +
+              '</div>' +
+            '</div>' +
+            '<div class="detail-row">' +
+              '<div class="detail-key">Bitqoin Genesis Block</div>' +
+              '<div class="detail-val mono"><button type="button" class="link-btn mono" data-open-block="' + BTQ_INFO.genesisBlock + '">#' + BTQ_INFO.genesisBlock + '</button></div>' +
+            '</div>' +
+            '<div class="detail-row">' +
+              '<div class="detail-key">API Bridge</div>' +
+              '<div class="detail-val mono">/api/qrl &rarr; explorer.theqrl.org/api</div>' +
+            '</div>' +
+            '<div class="detail-row">' +
+              '<div class="detail-key">Address Format</div>' +
+              '<div class="detail-val">Starts with <span class="mono cyan">Q</span> followed by 78 hexadecimal characters.</div>' +
+            '</div>' +
+            '<div class="detail-row">' +
+              '<div class="detail-key">Beginner Note on Gas</div>' +
+              '<div class="detail-val muted">Your <span class="mono cyan">BTQ</span> balance is your Bitqoin holding. Your <span class="mono">QRL</span> balance is network gas used strictly for transaction fees.</div>' +
+            '</div>' +
+          '</div>' +
+        '</section>';
+    }
+
+    function renderInvalidSearchView(query) {
+      setActiveNav('');
+      appEl.innerHTML =
+        '<section class="panel">' +
+          '<div class="state-box">' +
+            '<p class="page-kicker" style="color: var(--accent-error);">Unrecognized Search Format</p>' +
+            '<h1 class="state-title">Could not match "<span class="mono">' + escapeHtml(query) + '</span>"</h1>' +
+            '<p class="state-desc">Enter a valid QRL address (starts with <span class="mono">Q</span> followed by hex characters), a 64-character transaction hash, or a numeric block number such as <span class="mono">' + BTQ_INFO.genesisBlock + '</span>.</p>' +
+            '<div class="state-actions">' +
+              '<button type="button" class="btn-cyan-outline mono" data-open-block="' + BTQ_INFO.genesisBlock + '">Inspect Genesis #' + BTQ_INFO.genesisBlock + '</button>' +
+              '<button type="button" class="btn-ghost mono" data-open-tx="' + BTQ_INFO.tokenId + '">Inspect BTQ Genesis Tx</button>' +
+              '<button type="button" class="btn-ghost" data-nav="home">Back Home</button>' +
+            '</div>' +
+          '</div>' +
+        '</section>';
+    }
+
+    /* ==========================================================================
+       8. Async View Controllers (On-Demand Live Fetches, No Polling)
+       ========================================================================== */
+    async function loadHomeView(forceRefresh) {
+      const reqId = ++activeRequestId;
+      currentView = { name: 'home', param: null };
+      searchNotice = '';
+
+      if (latestHeight !== null && !forceRefresh) {
+        renderHomeContent(false);
+        return;
+      }
+
+      renderHomeContent(true);
+
+      try {
+        const data = await fetchQrlApi('blockheight');
+        if (reqId !== activeRequestId) return;
+
+        const parsedHeight = extractBlockHeight(data);
+        if (parsedHeight === null) {
+          latestHeight = null;
+          latestHeightError = 'Received an unexpected block height response from /api/qrl.';
+        } else {
+          latestHeight = parsedHeight;
+          latestHeightError = null;
+        }
+      } catch (err) {
+        if (reqId !== activeRequestId) return;
+        latestHeight = null;
+        latestHeightError = err.message;
+      }
+
+      if (currentView.name === 'home') {
+        renderHomeContent(false);
+      }
+    }
+
+    async function loadAddressView(address) {
+      const reqId = ++activeRequestId;
+      currentView = { name: 'address', param: address };
+      searchNotice = '';
+      setActiveNav('');
+
+      appEl.innerHTML = renderLoadingPanel(
+        'Loading QRL Address',
+        'Fetching live Bitqoin (BTQ) balance and transfer history for ' + shortHash(address, 12, 8) + '...'
+      );
+
+      try {
+        const data = await fetchQrlApi('address', address);
+        if (reqId !== activeRequestId) return;
+
+        const normalized = normalizeAddressPayload(address, data);
+        if (!normalized) {
+          appEl.innerHTML = renderErrorPanel({
+            kicker: 'Address Not Found',
+            title: 'No QRL Mainnet state found for this address',
+            queryValue: address,
+            message: 'This address may be brand new with no on-chain activity yet, or it could not be found on QRL Explorer.',
+            retryAction: true
+          });
+          return;
+        }
+
+        renderAddressContent(normalized);
+      } catch (err) {
+        if (reqId !== activeRequestId) return;
+        appEl.innerHTML = renderErrorPanel({
+          kicker: err.code === 'NOT_FOUND' ? 'Address Not Found (404)' : 'Address Lookup Failed',
+          title: err.code === 'NOT_FOUND' ? 'Address not found on QRL Mainnet' : 'Unable to fetch address details',
+          queryValue: address,
+          message: err.message,
+          retryAction: true,
+          showBridgeHint: err.code === 'UNREACHABLE' || err.code === 'BRIDGE_MISSING'
+        });
+      }
+    }
+
+    async function loadBlockView(blockNumber) {
+      const reqId = ++activeRequestId;
+      currentView = { name: 'block', param: blockNumber };
+      searchNotice = '';
+      setActiveNav('');
+
+      appEl.innerHTML = renderLoadingPanel(
+        'Loading Block ' + formatBlockNumber(blockNumber),
+        'Fetching block header and scanning transactions for Bitqoin (BTQ) transfers...'
+      );
+
+      try {
+        const data = await fetchQrlApi('block', blockNumber);
+        if (reqId !== activeRequestId) return;
+
+        const normalized = normalizeBlockPayload(blockNumber, data);
+        if (!normalized) {
+          appEl.innerHTML = renderErrorPanel({
+            kicker: 'Block Not Found',
+            title: 'Block ' + formatBlockNumber(blockNumber) + ' was not found',
+            message: 'Double-check the block height and make sure it does not exceed the latest QRL Mainnet tip.',
+            retryAction: true
+          });
+          return;
+        }
+
+        renderBlockContent(normalized);
+      } catch (err) {
+        if (reqId !== activeRequestId) return;
+        appEl.innerHTML = renderErrorPanel({
+          kicker: err.code === 'NOT_FOUND' ? 'Block Not Found (404)' : 'Block Lookup Failed',
+          title: err.code === 'NOT_FOUND' ? 'Block ' + formatBlockNumber(blockNumber) + ' not found' : 'Unable to fetch block details',
+          message: err.message,
+          retryAction: true,
+          showBridgeHint: err.code === 'UNREACHABLE' || err.code === 'BRIDGE_MISSING'
+        });
+      }
+    }
+
+    async function loadTxView(txHash) {
+      const reqId = ++activeRequestId;
+      currentView = { name: 'tx', param: txHash };
+      searchNotice = '';
+      setActiveNav('');
+
+      appEl.innerHTML = renderLoadingPanel(
+        'Loading Transaction',
+        'Fetching live transaction details for ' + shortHash(txHash, 12, 8) + '...'
+      );
+
+      try {
+        const data = await fetchQrlApi('tx', txHash);
+        if (reqId !== activeRequestId) return;
+
+        const normalized = normalizeTxPayload(txHash, data);
+        if (!normalized) {
+          appEl.innerHTML = renderErrorPanel({
+            kicker: 'Transaction Not Found',
+            title: 'Transaction hash not found on QRL Mainnet',
+            queryValue: txHash,
+            message: 'Verify the 64-character transaction hash or wait a moment if it was just broadcast.',
+            retryAction: true
+          });
+          return;
+        }
+
+        renderTxContent(normalized);
+      } catch (err) {
+        if (reqId !== activeRequestId) return;
+        appEl.innerHTML = renderErrorPanel({
+          kicker: err.code === 'NOT_FOUND' ? 'Transaction Not Found (404)' : 'Transaction Lookup Failed',
+          title: err.code === 'NOT_FOUND' ? 'Transaction not found on QRL Mainnet' : 'Unable to fetch transaction details',
+          queryValue: txHash,
+          message: err.message,
+          retryAction: true,
+          showBridgeHint: err.code === 'UNREACHABLE' || err.code === 'BRIDGE_MISSING'
+        });
+      }
+    }
+
+    function retryCurrentView() {
+      if (currentView.name === 'address') loadAddressView(currentView.param);
+      else if (currentView.name === 'block') loadBlockView(currentView.param);
+      else if (currentView.name === 'tx') loadTxView(currentView.param);
+      else loadHomeView(true);
+    }
+
+    /* ==========================================================================
+       9. Search Classifier & Event Listeners
+       ========================================================================== */
+    function handleSearch(rawInput) {
+      const query = (rawInput || '').trim();
+
+      if (!query) {
+        searchNotice = 'Enter a QRL address (Q...), a 64-character transaction hash, or a block number to search.';
+        if (currentView.name === 'home') renderHomeContent(false);
+        else if (currentView.name === 'token') renderTokenView();
+        else if (currentView.name === 'mainnet') renderMainnetView();
+        else loadHomeView(false);
+        return;
+      }
+
+      searchNotice = '';
+
+      // 1. Block number (allows optional leading # or commas)
+      const cleanedBlock = query.replace(/^#/, '').replace(/,/g, '');
+      if (/^\d{1,12}$/.test(cleanedBlock)) {
+        loadBlockView(parseInt(cleanedBlock, 10));
+        window.scrollTo({ top: 0, behavior: 'auto' });
+        return;
+      }
+
+      // 2. QRL Address (starts with Q followed by 70-84 hex chars)
+      if (/^Q[0-9a-fA-F]{70,84}$/.test(query)) {
+        loadAddressView(query);
+        window.scrollTo({ top: 0, behavior: 'auto' });
+        return;
+      }
+
+      // 3. Transaction Hash (64 hex chars, optional 0x prefix)
+      const cleanedHash = query.replace(/^0x/i, '').toLowerCase();
+      if (/^[0-9a-f]{64}$/.test(cleanedHash)) {
+        loadTxView(cleanedHash);
+        window.scrollTo({ top: 0, behavior: 'auto' });
+        return;
+      }
+
+      // 4. Invalid format
+      currentView = { name: 'invalid', param: query };
+      renderInvalidSearchView(query);
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+
+    searchForm.addEventListener('submit', function (event) {
+      event.preventDefault();
+      handleSearch(searchInput.value);
+    });
+
+    brandHomeLink.addEventListener('click', function (event) {
+      event.preventDefault();
+      searchInput.value = '';
+      loadHomeView(false);
+    });
+
+    navButtons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const target = btn.getAttribute('data-nav');
+        if (target === 'home') {
+          searchInput.value = '';
+          loadHomeView(false);
+        } else if (target === 'token') {
+          currentView = { name: 'token', param: null };
+          renderTokenView();
+        } else if (target === 'mainnet') {
+          currentView = { name: 'mainnet', param: null };
+          renderMainnetView();
+        }
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      });
+    });
+
+    appEl.addEventListener('click', function (event) {
+      const target = event.target;
+
+      const copyBtn = target.closest('[data-copy]');
+      if (copyBtn) {
+        event.stopPropagation();
+        copyToClipboard(copyBtn.getAttribute('data-copy'), copyBtn);
+        return;
+      }
+
+      const actionEl = target.closest('[data-action]');
+      if (actionEl) {
+        const action = actionEl.getAttribute('data-action');
+        if (action === 'dismiss-notice') {
+          searchNotice = '';
+          if (currentView.name === 'home') renderHomeContent(false);
+          else if (currentView.name === 'token') renderTokenView();
+          else if (currentView.name === 'mainnet') renderMainnetView();
+        } else if (action === 'refresh-home') {
+          loadHomeView(true);
+        } else if (action === 'retry-view') {
+          retryCurrentView();
+        }
+        return;
+      }
+
+      const navBtn = target.closest('[data-nav]');
+      if (navBtn) {
+        const navTarget = navBtn.getAttribute('data-nav');
+        if (navTarget === 'home') {
+          searchInput.value = '';
+          loadHomeView(false);
+        } else if (navTarget === 'token') {
+          currentView = { name: 'token', param: null };
+          renderTokenView();
+        } else if (navTarget === 'mainnet') {
+          currentView = { name: 'mainnet', param: null };
+          renderMainnetView();
+        }
+        window.scrollTo({ top: 0, behavior: 'auto' });
+        return;
+      }
+
+      const txEl = target.closest('[data-open-tx]');
+      if (txEl) {
+        const txHash = txEl.getAttribute('data-open-tx');
+        searchInput.value = txHash;
+        loadTxView(txHash);
+        window.scrollTo({ top: 0, behavior: 'auto' });
+        return;
+      }
+
+      const addrEl = target.closest('[data-open-address]');
+      if (addrEl) {
+        const addr = addrEl.getAttribute('data-open-address');
+        searchInput.value = addr;
+        loadAddressView(addr);
+        window.scrollTo({ top: 0, behavior: 'auto' });
+        return;
+      }
+
+      const blockEl = target.closest('[data-open-block]');
+      if (blockEl) {
+        const blockNum = parseInt(blockEl.getAttribute('data-open-block'), 10);
+        searchInput.value = String(blockNum);
+        loadBlockView(blockNum);
+        window.scrollTo({ top: 0, behavior: 'auto' });
+        return;
+      }
+    });
+
+    // Fetch latest block height once on initial load (no background polling timers)
+    loadHomeView(false);
+  </script>
+</body>
+</html>
