@@ -5,35 +5,36 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Bitqoin Explorer — QRL Mainnet</title>
   <meta name="description" content="Explore live Bitqoin (BTQ) addresses, blocks, and token transfers on QRL Mainnet." />
-  <link rel="icon" type="image/png" href="./logo.png" />
-  <link rel="apple-touch-icon" href="./logo.png" />
+  <link rel="icon" type="image/png" href="/logo.png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
-    rel="stylesheet"
-  />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     /* ==========================================================================
        Bitqoin Explorer Design Tokens (bitqoin.cc dark design system)
        ========================================================================== */
     :root {
       --bg: #000000;
-      --surface: rgba(255, 255, 255, 0.03);
-      --surface-hover: rgba(255, 255, 255, 0.055);
-      --surface-elevated: rgba(255, 255, 255, 0.045);
-      --border: rgba(255, 255, 255, 0.08);
-      --border-strong: rgba(255, 255, 255, 0.14);
+      --surface: #0a0d12;
+      --surface-alt: #050709;
+      --surface-hover: rgba(0, 240, 255, 0.05);
+      --surface-elevated: #0a0d12;
+      --hairline: rgba(255, 255, 255, 0.08);
+      --border: var(--hairline);
+      --border-card: rgba(0, 240, 255, 0.16);
+      --border-strong: rgba(0, 240, 255, 0.28);
 
       --text-primary: #ffffff;
-      --text-muted: #8a94a6;
-      --text-subtle: #5a6475;
+      --text-muted: #b4bece;
+      --text-subtle: #909bad;
 
-      --accent-cyan: #00f0ff;
+      --accent-cyan: #00F0FF;
       --accent-cyan-soft: rgba(0, 240, 255, 0.1);
       --accent-cyan-border: rgba(0, 240, 255, 0.28);
 
-      --accent-live: #10b981;
+      --accent-emerald: #10b981;
+      --accent-live: var(--accent-emerald);
       --accent-live-soft: rgba(16, 185, 129, 0.12);
       --accent-live-border: rgba(16, 185, 129, 0.28);
 
@@ -45,10 +46,10 @@
       --accent-error-soft: rgba(248, 113, 113, 0.1);
       --accent-error-border: rgba(248, 113, 113, 0.26);
 
-      --font-sans: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      --font-sans: 'Space Grotesk', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-      --radius-lg: 14px;
+      --radius-lg: 12px;
       --radius-md: 10px;
       --radius-sm: 6px;
       --max-width: 1160px;
@@ -62,6 +63,7 @@
     html, body {
       margin: 0;
       padding: 0;
+      background: var(--bg);
       background-color: var(--bg);
       color: var(--text-primary);
       font-family: var(--font-sans);
@@ -75,8 +77,7 @@
     body {
       display: flex;
       flex-direction: column;
-      background-image:
-        radial-gradient(ellipse 70% 35% at 50% -12%, rgba(0, 240, 255, 0.065), transparent 70%);
+      background: var(--bg);
     }
 
     a {
@@ -84,8 +85,11 @@
       text-decoration: none;
     }
 
-    button {
+    button, input, textarea, select {
       font-family: var(--font-sans);
+    }
+
+    button {
       cursor: pointer;
     }
 
@@ -121,103 +125,114 @@
        Header & Navigation
        ========================================================================== */
     .site-header {
-      position: sticky;
+      position: fixed;
       top: 0;
-      z-index: 40;
-      background: rgba(0, 0, 0, 0.86);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .header-inner {
-      max-width: var(--max-width);
-      margin: 0 auto;
-      padding: 14px 24px;
+      left: 0;
+      right: 0;
+      width: 100%;
+      max-width: none;
+      margin: 0;
+      z-index: 50;
+      background-color: #000000;
+      border-bottom: none;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
-      flex-wrap: wrap;
+      height: 64px;
+      min-height: 64px;
+      padding: 0 16px;
+    }
+
+    @media (min-width: 768px) {
+      .site-header {
+        height: 72px;
+        min-height: 72px;
+        padding: 0 36px;
+      }
+    }
+
+    .header-inner {
+      width: 100%;
+      max-width: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: nowrap;
     }
 
     .brand-group {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
       flex-shrink: 0;
     }
 
-    .brand-link {
+    .btq-brand-anchor {
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      color: var(--text-primary);
-      font-weight: 700;
-      font-size: 18px;
-      letter-spacing: -0.02em;
+      min-height: 40px;
+      padding: 4px 2px;
+      line-height: 1;
+      text-decoration: none;
       white-space: nowrap;
-    }
-
-    .brand-link:hover .brand-title {
-      color: var(--accent-cyan);
-    }
-
-    .brand-title {
-      transition: color var(--transition);
-    }
-
-    .brand-logo-wrap {
-      width: 32px;
-      height: 32px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
       flex-shrink: 0;
     }
 
-    .brand-logo-img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
+    .btq-anchor-logo {
+      height: 34px;
+      max-height: 34px;
+      width: auto;
       display: block;
+      object-fit: contain;
     }
 
-    .brand-logo-fallback {
-      display: none;
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      border: 1px solid var(--accent-cyan-border);
-      align-items: center;
-      justify-content: center;
-      font-family: var(--font-mono);
-      font-size: 11px;
+    .btq-anchor-wordmark {
+      font-family: "Space Grotesk", sans-serif;
       font-weight: 600;
-      letter-spacing: 0.02em;
-      color: var(--accent-cyan);
-      background: linear-gradient(145deg, rgba(0, 240, 255, 0.14), rgba(0, 240, 255, 0.03));
+      letter-spacing: -0.02em;
+      line-height: 1;
+      color: #FFFFFF;
+      font-size: 18px;
     }
 
-    .brand-logo-wrap.is-fallback .brand-logo-img {
-      display: none;
+    .btq-anchor-q {
+      display: inline-block;
+      width: 0.94em;
+      height: 0.94em;
+      vertical-align: -0.15em;
+      margin: 0 -0.02em 0 0.01em;
+      overflow: visible;
     }
 
-    .brand-logo-wrap.is-fallback .brand-logo-fallback {
-      display: flex;
+    @media (min-width: 768px) {
+      .btq-anchor-logo {
+        height: 36px;
+        max-height: 36px;
+        width: auto;
+      }
+
+      .btq-anchor-wordmark {
+        font-size: 19px;
+      }
     }
 
     .live-badge {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 12px;
+      gap: 8px;
+      background: transparent;
+      border: none;
+      padding: 0;
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 11px;
       font-weight: 500;
-      color: var(--accent-live);
-      background: var(--accent-live-soft);
-      border: 1px solid var(--accent-live-border);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #b4bece;
       white-space: nowrap;
       flex-shrink: 0;
     }
@@ -225,9 +240,39 @@
     .live-dot {
       width: 7px;
       height: 7px;
+      background-color: #10b981;
       border-radius: 50%;
-      background: var(--accent-live);
+      box-shadow: 0 0 8px rgba(16, 185, 129, 0.7);
+      position: relative;
       flex-shrink: 0;
+    }
+
+    .live-dot::after {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      background-color: rgba(16, 185, 129, 0.45);
+      animation: live-dot-pulse 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+
+    @keyframes live-dot-pulse {
+      0% {
+        transform: scale(0.7);
+        opacity: 0.85;
+      }
+      70%,
+      100% {
+        transform: scale(1.9);
+        opacity: 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .live-dot::after {
+        animation: none;
+        opacity: 0;
+      }
     }
 
     .live-tag {
@@ -238,9 +283,14 @@
     }
 
     /* Search Bar */
+    .header-search-wrap {
+      flex: 1 1 240px;
+      max-width: 440px;
+      min-width: 0;
+    }
+
     .search-form {
-      flex: 1 1 320px;
-      max-width: 480px;
+      width: 100%;
       display: flex;
       align-items: center;
       gap: 8px;
@@ -248,12 +298,13 @@
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
       padding: 4px 4px 4px 12px;
-      transition: border-color var(--transition), background-color var(--transition);
+      transition: border-color var(--transition), background-color var(--transition), box-shadow var(--transition);
     }
 
     .search-form:focus-within {
-      border-color: var(--accent-cyan-border);
+      border-color: #00f0ff;
       background: rgba(255, 255, 255, 0.045);
+      box-shadow: 0 0 0 1px rgba(0, 240, 255, 0.35), 0 0 14px rgba(0, 240, 255, 0.16);
     }
 
     .search-icon {
@@ -274,19 +325,26 @@
       outline: none;
     }
 
+    .search-input:focus,
+    .search-input:focus-visible {
+      outline: none !important;
+      box-shadow: none !important;
+      border: none !important;
+    }
+
     .search-input::placeholder {
       font-family: var(--font-sans);
       color: var(--text-subtle);
     }
 
     .search-btn {
-      background: var(--accent-cyan);
+      background: #00F0FF;
       color: #000000;
       border: none;
       border-radius: 7px;
       padding: 8px 16px;
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 700;
       white-space: nowrap;
       flex-shrink: 0;
       transition: opacity var(--transition), transform var(--transition);
@@ -300,11 +358,18 @@
       transform: scale(0.98);
     }
 
-    /* Simple Nav Links */
+    /* Simple Nav Links & Header Right */
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-shrink: 0;
+    }
+
     .header-nav {
       display: flex;
       align-items: center;
-      gap: 20px;
+      gap: 18px;
       flex-shrink: 0;
     }
 
@@ -329,6 +394,16 @@
       border-bottom-color: var(--accent-cyan);
     }
 
+    .header-unlock-link {
+      transition: color var(--transition), border-color var(--transition), background-color var(--transition);
+    }
+
+    .header-unlock-link:hover {
+      color: #00f0ff !important;
+      border-color: rgba(0, 240, 255, 0.35) !important;
+      background: rgba(0, 240, 255, 0.04) !important;
+    }
+
     /* ==========================================================================
        Main Layout & Shared Components
        ========================================================================== */
@@ -345,16 +420,16 @@
     }
 
     .panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
+      background: #0a0d12;
+      border: 1px solid rgba(0, 240, 255, 0.16);
+      border-radius: 12px;
       padding: 24px;
     }
 
     .panel-compact {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
+      background: #0a0d12;
+      border: 1px solid rgba(0, 240, 255, 0.16);
+      border-radius: 12px;
       padding: 20px 24px;
     }
 
@@ -674,9 +749,10 @@
 
     .balance-card {
       background:
-        linear-gradient(135deg, rgba(0, 240, 255, 0.07) 0%, rgba(255, 255, 255, 0.025) 55%);
-      border: 1px solid var(--accent-cyan-border);
-      border-radius: var(--radius-lg);
+        linear-gradient(135deg, rgba(0, 240, 255, 0.07) 0%, rgba(10, 13, 18, 0.96) 55%),
+        #0a0d12;
+      border: 1px solid rgba(0, 240, 255, 0.16);
+      border-radius: 12px;
       padding: 28px;
     }
 
@@ -719,9 +795,9 @@
     .metadata-strip {
       margin-top: 16px;
       padding: 14px 20px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
+      background: #050709;
+      border: 1px solid rgba(0, 240, 255, 0.16);
+      border-radius: 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -880,202 +956,22 @@
       flex-wrap: wrap;
     }
 
-    /* ==========================================================================
-       Footer
-       ========================================================================== */
-    .btq-desktop-footer {
-      display: none;
-      width: 100%;
-      background-color: #000000;
-      border-top: 1px solid var(--border);
-      text-align: center;
-      padding: 12px 24px 16px;
-      flex-shrink: 0;
-    }
-
-    .btq-desktop-footer-inner {
-      max-width: 960px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .btq-footer-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 6px 10px;
-    }
-
-    .btq-footer-link {
-      color: var(--text-muted);
-      font-size: 12.5px;
-      font-weight: 500;
+    .footer-link {
+      color: rgba(0, 240, 255, 0.82);
       text-decoration: none;
-      padding: 2px 4px;
-      transition: color 160ms ease;
+      border-bottom: 1px dotted rgba(0, 240, 255, 0.35);
+      transition: color 160ms ease, border-color 160ms ease;
     }
 
-    .btq-footer-link:hover {
-      color: var(--accent-cyan);
-    }
-
-    .btq-footer-sep {
-      color: rgba(138, 148, 166, 0.4);
-      font-size: 12px;
-      user-select: none;
-    }
-
-    .btq-footer-github {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--text-muted);
-      padding: 2px 3px;
-      transition: color 160ms ease;
-    }
-
-    .btq-footer-github:hover {
-      color: var(--accent-cyan);
-    }
-
-    .btq-footer-github svg {
-      width: 17px;
-      height: 17px;
-      fill: currentColor;
-    }
-
-    .btq-footer-token-row {
-      display: inline-flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      font-family: var(--font-mono, "JetBrains Mono", monospace);
-      font-size: 11px;
-      color: var(--text-subtle);
-    }
-
-    .btq-footer-token-id {
-      color: var(--text-muted);
-      text-decoration: none;
-      transition: color 160ms ease;
-    }
-
-    .btq-footer-token-id:hover {
-      color: var(--accent-cyan);
-    }
-
-    .btq-footer-copy-btn {
-      padding: 2px 8px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 5px;
-      background: rgba(255, 255, 255, 0.04);
-      color: var(--text-muted);
-      font-family: var(--font-mono, "JetBrains Mono", monospace);
-      font-size: 10.5px;
-      cursor: pointer;
-      transition: all 160ms ease;
-    }
-
-    .btq-footer-copy-btn:hover {
-      border-color: rgba(0, 240, 255, 0.45);
-      color: var(--accent-cyan);
-    }
-
-    .btq-footer-notice {
-      margin: 2px 0 0;
-      font-size: 11px;
-      line-height: 1.45;
-      color: var(--text-subtle);
-    }
-
-    .btq-footer-notice code {
-      color: var(--accent-cyan);
-      font-weight: 600;
-    }
-
-    .btq-mobile-tab-bar {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      z-index: 45;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      background: #000000;
-      border-top: 1px solid var(--border);
-      padding: 4px env(safe-area-inset-right) max(10px, env(safe-area-inset-bottom)) env(safe-area-inset-left);
-    }
-
-    .btq-mobile-tab {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      min-height: 54px;
-      color: var(--text-muted);
-      text-decoration: none;
-      font-size: 10px;
-      font-weight: 500;
-    }
-
-    .btq-mobile-tab svg {
-      width: 22px;
-      height: 22px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 1.75;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    .btq-mobile-tab.active {
-      color: var(--accent-cyan);
-      font-weight: 600;
-    }
-
-    .btq-mobile-tab.active::before {
-      content: "";
-      position: absolute;
-      top: -4px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 24px;
-      height: 2px;
-      border-radius: 999px;
-      background: var(--accent-cyan);
-    }
-
-    @media (max-width: 767px) {
-      body { padding-bottom: 84px; }
-    }
-
-    @media (min-width: 768px) {
-      .btq-mobile-tab-bar { display: none; }
-      .btq-desktop-footer { display: block; }
+    .footer-link:hover {
+      color: #00f0ff;
+      border-bottom-color: rgba(0, 240, 255, 0.75);
     }
 
     /* ==========================================================================
        Responsive
        ========================================================================== */
     @media (max-width: 860px) {
-      .header-inner {
-        padding: 12px 16px;
-        gap: 12px;
-      }
-
-      .search-form {
-        order: 3;
-        flex: 1 1 100%;
-        max-width: none;
-      }
-
       .genesis-grid,
       .stats-grid-2 {
         grid-template-columns: 1fr;
@@ -1086,75 +982,932 @@
         gap: 4px;
       }
 
-      .main-container {
-        padding: 24px 16px 56px;
-      }
-
       .panel, .balance-card {
         padding: 20px;
       }
     }
-  
-    /* === BTQ EXPLORER BRAND ANCHOR (matches bitqoin.cc & wallet) === */
-    .brand-link {
-      display: inline-flex !important;
-      align-items: center !important;
-      gap: 10px !important;
-      min-height: 40px !important;
-      padding: 4px 2px !important;
-      margin: 0 !important;
-      color: #ffffff !important;
-      font-family: 'Space Grotesk', sans-serif !important;
-      font-size: 18px !important;
-      font-weight: 600 !important;
-      letter-spacing: -0.02em !important;
-      line-height: 1 !important;
-      text-decoration: none !important;
-      white-space: nowrap !important;
-      flex-shrink: 0 !important;
+
+    @media (max-width: 767px) {
+      .header-unlock-link {
+        display: none !important;
+      }
     }
 
-    .btq-anchor-logo {
-      display: block !important;
-      height: 34px !important;
-      width: auto !important;
-      object-fit: contain !important;
-      flex-shrink: 0 !important;
+    /* ==========================================================================
+       Fixed Full-Bleed Footer (#000000, borderless)
+       ========================================================================== */
+    .site-footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      width: 100%;
+      max-width: none;
+      margin: 0;
+      z-index: 50;
+      background-color: #000000;
+      border-top: none;
+      height: 72px;
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
     }
 
-    .btq-anchor-wordmark {
-      display: inline !important;
-      line-height: 1 !important;
-      color: #ffffff !important;
+    .mobile-tab-bar {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      align-items: center;
+      background: #000000;
+      border-top: none;
+      padding: 0;
     }
 
-    .btq-anchor-q {
-      display: inline-block !important;
-      width: 0.94em !important;
-      height: 0.94em !important;
-      vertical-align: -0.15em !important;
-      margin: 0 -0.02em 0 0.01em !important;
-      overflow: visible !important;
-    }
+    .mobile-tab { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; height: 100%; padding: 6px 4px; color: #b4bece; font-family: var(--font-sans); text-decoration: none; -webkit-tap-highlight-color: transparent; }
+    .mobile-tab-icon { width: 22px; height: 22px; display: block; stroke: currentColor; fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+    .mobile-tab-label { font-size: 10px; font-weight: 500; line-height: 1.1; letter-spacing: 0.02em; white-space: nowrap; }
+    .mobile-tab.active .mobile-tab-icon { color: #00f0ff; filter: drop-shadow(0 0 8px rgba(0, 240, 255, 0.35)); }
+    .mobile-tab.active .mobile-tab-label { color: #00f0ff; font-weight: 600; }
+    .mobile-tab::before { content: ""; position: absolute; top: 0; left: 50%; width: 24px; height: 2px; border-radius: 999px; background: #00f0ff; opacity: 0; transform: translateX(-50%) scaleX(0.4); }
+    .mobile-tab.active::before { opacity: 1; transform: translateX(-50%) scaleX(1); }
 
-    .site-header {
-      background-color: #000000 !important;
-      border-bottom: none !important;
-    }
-
-    .btq-desktop-footer {
-      border-top: none !important;
+    .desktop-footer-inner {
+      display: none;
+      width: 100%;
+      max-width: none;
+      margin: 0;
+      padding: 0 36px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-align: center;
     }
 
     @media (min-width: 768px) {
-      .brand-link {
-        font-size: 19px !important;
+      .site-footer {
+        height: 135px;
+        min-height: 135px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
       }
-      .btq-anchor-logo {
-        height: 36px !important;
+
+      .desktop-footer-inner {
+        display: flex;
+      }
+
+      .mobile-tab-bar {
+        display: none;
       }
     }
 
+    .footer-row--nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 10px; }
+    .desktop-nav-link { padding: 2px 4px; color: #b4bece; font-family: var(--font-sans); font-size: 12.5px; font-weight: 500; text-decoration: none; white-space: nowrap; transition: color 160ms ease; }
+    .desktop-nav-link:hover { color: #ffffff; }
+    .footer-sep { color: rgba(138, 148, 166, 0.4); font-size: 12px; user-select: none; }
+    .footer-github-link--inline { display: inline-flex; align-items: center; padding: 2px 3px; color: #b4bece; transition: color 160ms ease; }
+    .footer-github-link--inline:hover { color: #00f0ff; }
+    .footer-github-icon { width: 17px; height: 17px; display: block; fill: currentColor; }
+    .footer-token-row { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; margin-top: 2px; font-family: var(--font-mono); font-size: 11px; color: #909bad; }
+    .footer-token-id { color: #b4bece; text-decoration: none; border-bottom: none; }
+    .footer-token-id:hover { color: #00f0ff; text-decoration: none; border-bottom: none; }
+    .footer-token-copy { padding: 2px 8px; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 5px; background: rgba(255, 255, 255, 0.04); color: #b4bece; font-family: var(--font-mono); font-size: 10.5px; cursor: pointer; }
+    .footer-token-copy:hover { border-color: rgba(0, 240, 255, 0.45); background: rgba(0, 240, 255, 0.06); color: #00f0ff; }
+    .footer-notice { margin: 2px 0 0; font-size: 11px; color: #909bad; }
+    .footer-notice code { font-family: var(--font-mono); color: #00f0ff; font-weight: 600; }
+
+    /* ==========================================================================
+       Desktop Scrollless Single-Screen App Shell (>= 768px)
+       ========================================================================== */
+    @media (min-width: 768px) {
+      html,
+      body {
+        height: 100dvh;
+        max-height: 100dvh;
+        min-height: 0;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .main-container {
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        flex: 1 1 auto;
+        min-height: 0;
+        height: 100dvh;
+        overflow-y: auto;
+        overflow-x: hidden;
+        padding: 84px max(24px, calc((100% - var(--max-width)) / 2 + 24px)) 147px;
+        display: flex;
+        flex-direction: column;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(255, 255, 255, 0.14) transparent;
+      }
+
+      .main-container > * {
+        flex-shrink: 0;
+      }
+
+      .main-container::-webkit-scrollbar,
+      section[aria-labelledby="recent-blocks-heading"] .table-wrap::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+      }
+
+      .main-container::-webkit-scrollbar-track,
+      section[aria-labelledby="recent-blocks-heading"] .table-wrap::-webkit-scrollbar-track {
+        background: transparent;
+      }
+
+      .main-container::-webkit-scrollbar-thumb,
+      section[aria-labelledby="recent-blocks-heading"] .table-wrap::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.14);
+        border-radius: 999px;
+      }
+
+      .main-container::-webkit-scrollbar-thumb:hover,
+      section[aria-labelledby="recent-blocks-heading"] .table-wrap::-webkit-scrollbar-thumb:hover {
+        background: rgba(255, 255, 255, 0.26);
+      }
+
+      /* Compact Home View Cards (Fits 1 Desktop Viewport) */
+      section[aria-labelledby="genesis-heading"] {
+        padding: 14px 20px;
+      }
+
+      section[aria-labelledby="genesis-heading"] .page-kicker {
+        font-size: 12px;
+        margin-bottom: 2px;
+      }
+
+      section[aria-labelledby="genesis-heading"] .page-title {
+        font-size: clamp(20px, 2.2vw, 24px);
+        line-height: 1.15;
+      }
+
+      section[aria-labelledby="genesis-heading"] .page-subtitle {
+        font-size: 13px;
+        margin-top: 4px;
+        line-height: 1.4;
+      }
+
+      section[aria-labelledby="genesis-heading"] .genesis-grid {
+        margin-top: 10px;
+        padding-top: 10px;
+        gap: 14px;
+      }
+
+      section[aria-labelledby="genesis-heading"] .metric-cell {
+        gap: 2px;
+      }
+
+      section[aria-labelledby="genesis-heading"] .metric-label {
+        font-size: 12px;
+      }
+
+      section[aria-labelledby="genesis-heading"] .metric-value {
+        font-size: clamp(17px, 1.8vw, 20px);
+        line-height: 1.2;
+      }
+
+      section[aria-labelledby="genesis-heading"] .metric-note {
+        font-size: 11.5px;
+        line-height: 1.3;
+      }
+
+      section[aria-labelledby="genesis-heading"] .quick-strip {
+        margin-top: 8px;
+        padding-top: 8px;
+        gap: 8px;
+        font-size: 12.5px;
+      }
+
+      section[aria-labelledby="genesis-heading"] .quick-link {
+        padding: 4px 9px;
+        font-size: 11.5px;
+      }
+
+      section[aria-labelledby="recent-blocks-heading"] {
+        margin-top: 14px;
+        padding: 14px 20px;
+        flex: 1 1 auto;
+        min-height: 220px;
+        display: flex;
+        flex-direction: column;
+      }
+
+      section[aria-labelledby="recent-blocks-heading"] .section-header {
+        margin-bottom: 10px;
+        flex-shrink: 0;
+      }
+
+      section[aria-labelledby="recent-blocks-heading"] .section-title {
+        font-size: 16px;
+      }
+
+      section[aria-labelledby="recent-blocks-heading"] .section-meta {
+        font-size: 12.5px;
+        line-height: 1.35;
+        margin-top: 3px !important;
+      }
+
+      section[aria-labelledby="recent-blocks-heading"] .table-wrap {
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow-y: auto;
+        overflow-x: auto;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(255, 255, 255, 0.14) transparent;
+      }
+
+      section[aria-labelledby="recent-blocks-heading"] table.data-table th {
+        padding: 7px 12px;
+        position: sticky;
+        top: 0;
+        background: #0a0d12;
+        z-index: 1;
+      }
+
+      section[aria-labelledby="recent-blocks-heading"] table.data-table td {
+        padding: 6px 12px;
+      }
+
+      section[aria-labelledby="recent-blocks-heading"] table.data-table .btn-ghost {
+        padding: 4px 10px;
+        font-size: 12px;
+      }
+
+      section[aria-labelledby="recent-blocks-heading"] .state-box {
+        flex: 1 1 auto;
+        justify-content: center;
+        padding: 16px 20px;
+        gap: 6px;
+      }
+
+      .desktop-footer-inner {
+        gap: 6px;
+      }
+    }
+
+    /* ==========================================================================
+       Mobile Responsive App Shell (< 768px only)
+       ========================================================================== */
+    @media (max-width: 767px) {
+      html,
+      body,
+      #root {
+        width: 100%;
+        max-width: 100%;
+        height: 100dvh;
+        max-height: 100dvh;
+        min-height: 0;
+        overflow: hidden;
+        overflow-x: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+
+      body {
+        padding-bottom: 0;
+      }
+
+      .site-header {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: hidden;
+      }
+
+      .site-header .live-badge {
+        display: none !important;
+      }
+
+      .header-inner {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        gap: 8px;
+        flex-wrap: nowrap;
+        justify-content: space-between;
+      }
+
+      .brand-group {
+        width: auto;
+        min-width: 0;
+        gap: 0;
+        flex-shrink: 0;
+      }
+
+      .header-right {
+        width: auto;
+        min-width: 0;
+        margin-left: auto;
+        gap: 0;
+        flex-shrink: 0;
+      }
+
+      .header-nav {
+        gap: 10px;
+        flex-shrink: 0;
+      }
+
+      .nav-link {
+        display: inline-flex;
+        align-items: center;
+        min-height: 36px;
+        padding: 4px 2px;
+        font-size: 12.5px;
+      }
+
+      /* Stacked 100%-Width Touch-Friendly Search Bar Below 64px Header */
+      .header-search-wrap {
+        position: fixed;
+        top: 64px;
+        left: 0;
+        right: 0;
+        z-index: 49;
+        width: 100%;
+        max-width: 100%;
+        background-color: #000000;
+        padding: 6px 16px 10px;
+        overflow-x: hidden;
+      }
+
+      .search-form {
+        width: 100%;
+        max-width: 100%;
+        min-height: 44px;
+        padding: 4px 4px 4px 12px;
+        gap: 8px;
+      }
+
+      .search-input {
+        min-width: 0;
+        min-height: 34px;
+        padding: 6px 4px;
+        font-size: 13px;
+      }
+
+      .search-btn {
+        min-height: 36px;
+        padding: 8px 14px;
+        font-size: 13px;
+        flex-shrink: 0;
+      }
+
+      /* Main Content Area: Cleared Between Fixed Header (64px + 60px Search) and Fixed Footer (72px) */
+      .main-container {
+        width: 100%;
+        max-width: 100%;
+        flex: 1 1 auto;
+        min-height: 0;
+        height: 100dvh;
+        overflow-y: auto;
+        overflow-x: hidden;
+        -webkit-overflow-scrolling: touch;
+        display: flex;
+        flex-direction: column;
+        padding: 128px 12px 84px;
+        gap: 10px;
+      }
+
+      .main-container > * {
+        flex-shrink: 0;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+      }
+
+      .section-spacing {
+        margin-top: 0;
+      }
+
+      /* Prevent Cards, Grids, and Long Addresses/Hashes From Overflowing Viewport */
+      .panel,
+      .panel-compact,
+      .balance-card,
+      .metadata-strip,
+      .inline-notice,
+      .address-banner,
+      .page-header,
+      .section-header,
+      .nav-bar-row {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        overflow-x: hidden;
+      }
+
+      .panel,
+      .panel-compact,
+      .balance-card {
+        padding: 14px;
+      }
+
+      .address-full,
+      .detail-val,
+      .detail-val .mono,
+      .detail-val .link-btn,
+      .detail-val code,
+      .metadata-item,
+      .metadata-item .mono,
+      .inline-notice,
+      .inline-notice .mono,
+      .balance-amount,
+      .page-title,
+      .page-subtitle,
+      .state-desc {
+        max-width: 100%;
+        min-width: 0;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+      }
+
+      .address-full,
+      .detail-val .mono,
+      .detail-val .link-btn,
+      .detail-val code,
+      .metadata-item .mono,
+      .inline-notice .mono {
+        word-break: break-all;
+      }
+
+      .detail-row {
+        grid-template-columns: minmax(0, 1fr);
+        min-width: 0;
+        max-width: 100%;
+      }
+
+      .metadata-item {
+        flex-wrap: wrap;
+      }
+
+      .table-wrap {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      table.data-table {
+        width: 100%;
+        min-width: 0;
+      }
+
+      table.data-table th,
+      table.data-table td {
+        padding: 8px 6px;
+        font-size: 12px;
+      }
+
+      table.data-table td .mono,
+      table.data-table td .link-btn {
+        white-space: normal;
+        overflow-wrap: anywhere;
+        word-break: break-all;
+      }
+
+      /* Compact Home Summary Card */
+      section[aria-labelledby="genesis-heading"] {
+        padding: 12px 14px;
+        flex-shrink: 0;
+      }
+
+      section[aria-labelledby="genesis-heading"] .page-header {
+        margin-bottom: 0;
+      }
+
+      section[aria-labelledby="genesis-heading"] .page-kicker {
+        font-size: 11px;
+        margin: 0 0 2px;
+      }
+
+      section[aria-labelledby="genesis-heading"] .page-title {
+        font-size: 1.15rem;
+        line-height: 1.2;
+      }
+
+      section[aria-labelledby="genesis-heading"] .page-subtitle,
+      section[aria-labelledby="genesis-heading"] .page-header > .btn-cyan-outline {
+        display: none;
+      }
+
+      section[aria-labelledby="genesis-heading"] .genesis-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+        margin-top: 8px;
+        padding-top: 8px;
+      }
+
+      section[aria-labelledby="genesis-heading"] .metric-cell {
+        gap: 3px;
+        align-items: flex-start;
+      }
+
+      section[aria-labelledby="genesis-heading"] .metric-label {
+        font-size: 10.5px;
+        line-height: 1.2;
+        white-space: nowrap;
+        min-height: 13px;
+        display: flex;
+        align-items: center;
+      }
+
+      section[aria-labelledby="genesis-heading"] .metric-value {
+        font-size: 0.95rem;
+        line-height: 1.2;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        min-height: 19px;
+        display: flex;
+        align-items: center;
+        max-width: 100%;
+      }
+
+      section[aria-labelledby="genesis-heading"] .genesis-grid .metric-cell:nth-child(1) .metric-value {
+        font-size: 0;
+        overflow: visible;
+        text-overflow: clip;
+      }
+
+      section[aria-labelledby="genesis-heading"] .genesis-grid .metric-cell:nth-child(1) .metric-value::after {
+        content: "21M BTQ";
+        font-size: 0.95rem;
+        line-height: 1.2;
+      }
+
+      section[aria-labelledby="genesis-heading"] .genesis-grid .metric-cell:nth-child(3) .metric-label {
+        font-size: 0;
+      }
+
+      section[aria-labelledby="genesis-heading"] .genesis-grid .metric-cell:nth-child(3) .metric-label::after {
+        content: "Latest Block";
+        font-size: 10.5px;
+        line-height: 1.2;
+      }
+
+      section[aria-labelledby="genesis-heading"] .metric-note {
+        display: none;
+      }
+
+      section[aria-labelledby="genesis-heading"] .quick-strip {
+        margin-top: 7px;
+        padding-top: 7px;
+        gap: 6px;
+        font-size: 11.5px;
+        flex-wrap: nowrap;
+        max-width: 100%;
+        overflow: hidden;
+      }
+
+      section[aria-labelledby="genesis-heading"] .quick-strip > span:first-child {
+        flex-shrink: 0;
+        white-space: nowrap;
+      }
+
+      section[aria-labelledby="genesis-heading"] .quick-strip > span.mono {
+        flex: 1 1 0;
+        min-width: 0;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        word-break: normal !important;
+      }
+
+      section[aria-labelledby="genesis-heading"] .quick-strip > .copy-btn {
+        flex-shrink: 0;
+        padding: 4px 8px;
+        font-size: 11px;
+      }
+
+      section[aria-labelledby="genesis-heading"] .quick-link {
+        flex-shrink: 0;
+        white-space: nowrap;
+        padding: 4px 8px;
+        font-size: 11px;
+      }
+
+      /* Recent Blocks Card Fills Remaining Space with Internal Scroll */
+      section[aria-labelledby="recent-blocks-heading"] {
+        margin-top: 0;
+        padding: 12px 14px;
+        flex: 1 1 auto;
+        min-height: 220px;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+
+      section[aria-labelledby="recent-blocks-heading"] .section-header {
+        margin-bottom: 8px;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+
+      section[aria-labelledby="recent-blocks-heading"] .section-title {
+        font-size: 15px;
+      }
+
+      section[aria-labelledby="recent-blocks-heading"] .section-meta {
+        display: none;
+      }
+
+      section[aria-labelledby="recent-blocks-heading"] .btn-group .btn-ghost {
+        padding: 4px 8px;
+        font-size: 11px;
+      }
+
+      section[aria-labelledby="recent-blocks-heading"] .table-wrap,
+      section[aria-labelledby="recent-blocks-heading"] .state-box {
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow-y: auto;
+        overflow-x: hidden;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      section[aria-labelledby="recent-blocks-heading"] table.data-table {
+        width: 100%;
+        min-width: 0;
+      }
+
+      section[aria-labelledby="recent-blocks-heading"] table.data-table th {
+        padding: 6px 6px;
+        font-size: 11px;
+        position: sticky;
+        top: 0;
+        background: #0a0d12;
+        z-index: 1;
+      }
+
+      section[aria-labelledby="recent-blocks-heading"] table.data-table td {
+        padding: 7px 6px;
+        font-size: 12px;
+      }
+
+      section[aria-labelledby="recent-blocks-heading"] table.data-table .btn-ghost {
+        padding: 4px 8px;
+        font-size: 11px;
+      }
+
+      section[aria-labelledby="recent-blocks-heading"] .state-box {
+        padding: 12px 8px;
+        gap: 6px;
+      }
+
+      section[aria-labelledby="recent-blocks-heading"] .state-title {
+        font-size: 15px;
+      }
+
+      section[aria-labelledby="recent-blocks-heading"] .state-desc {
+        font-size: 12.5px;
+      }
+
+      .nav-bar-row {
+        margin-bottom: 0;
+      }
+    }
+
+    /* ==========================================================================
+       Tablet Scrollless Single-Screen App Shell (768px - 1024px only)
+       ========================================================================== */
+    @media (min-width: 768px) and (max-width: 1024px) {
+      html,
+      body,
+      #root {
+        height: 100dvh;
+        max-height: 100dvh;
+        min-height: 0;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* Compact Single-Row Tablet Header (No Clipping or Wrapping at 768px) */
+      .header-inner {
+        padding: 0;
+        gap: 12px;
+        flex-wrap: nowrap;
+      }
+
+      .brand-group {
+        gap: 8px;
+      }
+
+      .header-search-wrap {
+        flex: 1 1 160px;
+        min-width: 140px;
+        max-width: none;
+      }
+
+      .search-form {
+        padding: 3px 3px 3px 8px;
+        gap: 6px;
+      }
+
+      .search-input {
+        font-size: 12px;
+        padding: 5px 2px;
+      }
+
+      .search-btn {
+        padding: 6px 10px;
+        font-size: 12px;
+      }
+
+      .header-right {
+        gap: 10px;
+      }
+
+      .header-nav {
+        gap: 10px;
+      }
+
+      .nav-link {
+        font-size: 12.5px;
+        padding: 4px 1px;
+      }
+
+      .header-unlock-link {
+        padding: 4px 9px !important;
+        min-height: 30px !important;
+        font-size: 12px !important;
+        gap: 5px !important;
+      }
+
+      /* Main Content Container: Cleared Between Fixed Header (72px) and Fixed Footer (135px) */
+      .main-container {
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        flex: 1 1 auto;
+        min-height: 0;
+        height: 100dvh;
+        overflow-y: auto;
+        overflow-x: hidden;
+        -webkit-overflow-scrolling: touch;
+        display: flex;
+        flex-direction: column;
+        padding: 84px 18px 147px;
+        gap: 12px;
+      }
+
+      .main-container > * {
+        flex-shrink: 0;
+      }
+
+      .section-spacing {
+        margin-top: 0;
+      }
+
+      /* Compact Home Summary Card */
+      section[aria-labelledby="genesis-heading"] {
+        padding: 14px 16px;
+        flex-shrink: 0;
+      }
+
+      section[aria-labelledby="genesis-heading"] .page-kicker {
+        font-size: 11.5px;
+        margin-bottom: 2px;
+      }
+
+      section[aria-labelledby="genesis-heading"] .page-title {
+        font-size: clamp(18px, 2.2vw, 22px);
+        line-height: 1.15;
+      }
+
+      section[aria-labelledby="genesis-heading"] .page-subtitle {
+        font-size: 12.5px;
+        margin-top: 4px;
+        line-height: 1.35;
+      }
+
+      section[aria-labelledby="genesis-heading"] .genesis-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 10px;
+        padding-top: 10px;
+      }
+
+      section[aria-labelledby="genesis-heading"] .metric-cell {
+        gap: 2px;
+      }
+
+      section[aria-labelledby="genesis-heading"] .metric-label {
+        font-size: 11.5px;
+      }
+
+      section[aria-labelledby="genesis-heading"] .metric-value {
+        font-size: clamp(15px, 1.8vw, 18px);
+        line-height: 1.2;
+      }
+
+      section[aria-labelledby="genesis-heading"] .metric-note {
+        font-size: 11px;
+        line-height: 1.25;
+      }
+
+      section[aria-labelledby="genesis-heading"] .quick-strip {
+        margin-top: 8px;
+        padding-top: 8px;
+        gap: 8px;
+        font-size: 12px;
+      }
+
+      section[aria-labelledby="genesis-heading"] .quick-link {
+        padding: 3px 8px;
+        font-size: 11px;
+      }
+
+      /* Recent Blocks Card Fills Remaining Space with Smooth Internal Scroll */
+      section[aria-labelledby="recent-blocks-heading"] {
+        margin-top: 0;
+        padding: 14px 16px;
+        flex: 1 1 auto;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+
+      section[aria-labelledby="recent-blocks-heading"] .section-header {
+        margin-bottom: 8px;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+
+      section[aria-labelledby="recent-blocks-heading"] .section-title {
+        font-size: 15.5px;
+      }
+
+      section[aria-labelledby="recent-blocks-heading"] .section-meta {
+        font-size: 12px;
+        line-height: 1.3;
+        margin-top: 3px !important;
+      }
+
+      section[aria-labelledby="recent-blocks-heading"] .table-wrap,
+      section[aria-labelledby="recent-blocks-heading"] .state-box {
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow-y: auto;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      section[aria-labelledby="recent-blocks-heading"] table.data-table {
+        min-width: 0;
+      }
+
+      section[aria-labelledby="recent-blocks-heading"] table.data-table th {
+        padding: 6px 10px;
+        font-size: 11.5px;
+        position: sticky;
+        top: 0;
+        background: #0a0d12;
+        z-index: 1;
+      }
+
+      section[aria-labelledby="recent-blocks-heading"] table.data-table td {
+        padding: 6px 10px;
+        font-size: 12.5px;
+      }
+
+      section[aria-labelledby="recent-blocks-heading"] table.data-table .btn-ghost {
+        padding: 4px 10px;
+        font-size: 11.5px;
+      }
+
+      /* Lookup Result Views Compact Tablet Spacing */
+      .panel,
+      .balance-card {
+        padding: 14px 16px;
+      }
+
+      .stats-grid-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .detail-row {
+        grid-template-columns: 170px minmax(0, 1fr);
+        gap: 8px 16px;
+      }
+
+      .nav-bar-row {
+        margin-bottom: 0;
+      }
+
+      .desktop-footer-inner {
+        gap: 5px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1163,121 +1916,51 @@
   <header class="site-header">
     <div class="header-inner">
       <div class="brand-group">
-        <a href="#home" class="brand-link" id="brandHomeLink" aria-label="Bitqoin Explorer Home">
-          <img src="./logo.png" class="btq-anchor-logo" alt="Bitqoin" decoding="async" />
-          <span class="btq-anchor-wordmark">Bit<svg class="btq-anchor-q" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M 13.24 18.11 A 7.4 7.4 0 1 1 18.31 13.04" stroke="#FFFFFF" stroke-width="3.1" stroke-linecap="butt" /><line x1="12.4" y1="12.2" x2="20.6" y2="20.4" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="butt" /></svg>oin</span>
+        <a href="https://bitqoin.cc/" class="btq-brand-anchor" aria-label="Bitqoin Home">
+          <img src="/logo.png" class="btq-anchor-logo" alt="Bitqoin" decoding="async" />
+          <span class="btq-anchor-wordmark">Bit<svg class="btq-anchor-q" style="display:inline-block;width:0.94em;height:0.94em;vertical-align:-0.15em;margin:0 -0.02em 0 0.01em;overflow:visible;" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M 13.24 18.11 A 7.4 7.4 0 1 1 18.31 13.04" stroke="#FFFFFF" stroke-width="3.1" stroke-linecap="butt" /><line x1="12.4" y1="12.2" x2="20.6" y2="20.4" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="butt" /></svg>oin</span>
         </a>
-
-        <span class="live-badge" title="Live QRL Mainnet data via /api/qrl">
-          <span class="live-dot" aria-hidden="true"></span>
-          <span>QRL Mainnet</span>
-        </span>
+        <span id="brandHomeLink" hidden aria-hidden="true"></span>
       </div>
 
-      <form class="search-form" id="searchForm" role="search" novalidate>
-        <span class="search-icon" aria-hidden="true">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="11" cy="11" r="8"></circle>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-          </svg>
-        </span>
-        <input
-          type="text"
-          id="searchInput"
-          class="search-input"
-          placeholder="Search Address (Q...), Tx Hash, or Block Number..."
-          aria-label="Search Address, Transaction Hash, or Block Number"
-          autocomplete="off"
-          spellcheck="false"
-        />
-        <button type="submit" class="search-btn">Search</button>
-      </form>
+      <div class="header-search-wrap">
+        <form class="search-form" id="searchForm" role="search" novalidate>
+          <span class="search-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </span>
+          <input
+            type="text"
+            id="searchInput"
+            class="search-input"
+            placeholder="Search Address (Q...), Tx Hash, or Block Number..."
+            aria-label="Search Address, Transaction Hash, or Block Number"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <button type="submit" class="search-btn">Search</button>
+        </form>
+      </div>
 
-      <nav class="header-nav" aria-label="Primary navigation">
-        <button type="button" class="nav-link active" data-nav="home">Home</button>
-        <button type="button" class="nav-link" data-nav="token">BTQ Token</button>
-        <button type="button" class="nav-link" data-nav="mainnet">Mainnet</button>
-      </nav>
+      <div class="header-right">
+        <nav class="header-nav" aria-label="Primary navigation">
+          <button type="button" class="nav-link active" data-nav="home">Home</button>
+          <button type="button" class="nav-link" data-nav="token">BTQ Token</button>
+          <button type="button" class="nav-link" data-nav="mainnet">Mainnet</button>
+        </nav>
+
+        <a href="https://wallet.bitqoin.cc/" class="header-unlock-link" style="display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:5px 12px;border:1px solid rgba(255,255,255,0.11);border-radius:7px;color:#b4bece;font-size:13px;font-weight:500;text-decoration:none;white-space:nowrap;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 9.5V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-2.5" /><rect x="15" y="9.5" width="6" height="5" rx="1.25" /><circle cx="17.75" cy="12" r="0.75" fill="currentColor" stroke="none" /></svg>
+          <span>My Wallet</span>
+        </a>
+      </div>
     </div>
   </header>
 
   <!-- Dynamic Explorer Content -->
   <main class="main-container" id="app" aria-live="polite"></main>
-
-  <!-- Minimal Desktop Footer (matches bitqoin.cc) -->
-  <footer class="btq-desktop-footer" aria-label="Verification and Navigation">
-    <div class="btq-desktop-footer-inner">
-      <nav class="btq-footer-row" aria-label="Ecosystem Navigation">
-        <a href="https://bitqoin.cc/#token" target="_blank" rel="noopener noreferrer" class="btq-footer-link">BTQ</a>
-        <span class="btq-footer-sep" aria-hidden="true">·</span>
-        <a href="https://bitqoin.cc/#docs" target="_blank" rel="noopener noreferrer" class="btq-footer-link">Docs</a>
-        <span class="btq-footer-sep" aria-hidden="true">·</span>
-        <a href="https://bitqoin.cc/#faq" target="_blank" rel="noopener noreferrer" class="btq-footer-link">FAQ</a>
-        <span class="btq-footer-sep" aria-hidden="true">·</span>
-        <a href="https://bitqoin.cc/#news" target="_blank" rel="noopener noreferrer" class="btq-footer-link">News</a>
-        <span class="btq-footer-sep" aria-hidden="true">·</span>
-        <a href="https://bitqoin.cc/#about" target="_blank" rel="noopener noreferrer" class="btq-footer-link">About</a>
-        <span class="btq-footer-sep" aria-hidden="true">·</span>
-        <a href="https://bitqoin.cc/#contact" target="_blank" rel="noopener noreferrer" class="btq-footer-link">Contact</a>
-        <span class="btq-footer-sep" aria-hidden="true">·</span>
-        <a href="https://github.com/bitqoin-cc" target="_blank" rel="noopener noreferrer" class="btq-footer-github" aria-label="GitHub" title="GitHub">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
-          </svg>
-        </a>
-      </nav>
-
-      <div class="btq-footer-token-row" aria-label="Official Bitqoin Token ID">
-        <span>Asset ID</span>
-        <a href="https://explorer.bitqoin.cc" class="btq-footer-token-id" title="View BTQ Token on Bitqoin Explorer">359d31…bf7640</a>
-        <button
-          type="button"
-          class="btq-footer-copy-btn"
-          aria-label="Copy full Bitqoin Token ID"
-          onclick="navigator.clipboard.writeText('359d3191aaa1f0800f78ba6bead09470736575a9dac774ff2a210d6de8bf7640');var b=this;b.textContent='Copied ✓';setTimeout(function(){b.textContent='Copy';},1800);"
-        >Copy</button>
-      </div>
-
-      <p class="btq-footer-notice">
-        Official Bitqoin (BTQ) runs exclusively on Quantum Resistant Ledger Mainnet (valid addresses start with <code>Q</code>).
-      </p>
-    </div>
-  </footer>
-
-  <!-- Mobile Bottom Navigation Dock (matches bitqoin.cc) -->
-  <nav class="btq-mobile-tab-bar" aria-label="Primary Navigation">
-    <a class="btq-mobile-tab" href="https://wallet.bitqoin.cc" target="_blank" rel="noopener noreferrer">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M12 2.75 4.5 5.75v6.2c0 4.65 3.15 8.85 7.5 10.3 4.35-1.45 7.5-5.65 7.5-10.3v-6.2L12 2.75Z" />
-        <path d="M9.25 12.25 11.2 14.2l3.8-4.2" />
-      </svg>
-      <span>Wallet</span>
-    </a>
-    <a class="btq-mobile-tab active" href="/" aria-current="page">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <circle cx="11" cy="11" r="7" />
-        <line x1="16.65" y1="16.65" x2="21" y2="21" />
-      </svg>
-      <span>Explorer</span>
-    </a>
-    <a class="btq-mobile-tab" href="https://bitqoin.cc/#docs" target="_blank" rel="noopener noreferrer">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
-        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
-        <line x1="8.5" y1="7" x2="15.5" y2="7" />
-        <line x1="8.5" y1="11" x2="14" y2="11" />
-      </svg>
-      <span>Docs</span>
-    </a>
-    <a class="btq-mobile-tab" href="https://bitqoin.cc/#faq" target="_blank" rel="noopener noreferrer">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <circle cx="12" cy="12" r="9.25" />
-        <path d="M9.4 9.25a2.65 2.65 0 0 1 5.15.9c0 1.65-2.55 2.1-2.55 3.6" />
-        <circle cx="12" cy="16.85" r="0.6" fill="currentColor" stroke="none" />
-      </svg>
-      <span>FAQ</span>
-    </a>
-  </nav>
 
   <script>
     /* ==========================================================================
@@ -2946,5 +3629,54 @@
     // Fetch latest block height once on initial load (no background polling timers)
     loadHomeView(false);
   </script>
+
+  <footer class="site-footer desktop-footer" aria-label="Verification and Navigation">
+    <div class="desktop-footer-inner">
+      <nav class="footer-row--nav" aria-label="Site Navigation">
+        <a class="desktop-nav-link" href="https://wallet.bitqoin.cc/">Wallet</a>
+        <span class="footer-sep" aria-hidden="true">·</span>
+        <a class="desktop-nav-link" href="https://bitqoin.cc/#token">BTQ</a>
+        <span class="footer-sep" aria-hidden="true">·</span>
+        <a class="desktop-nav-link" href="https://bitqoin.cc/#docs">Docs</a>
+        <span class="footer-sep" aria-hidden="true">·</span>
+        <a class="desktop-nav-link" href="https://bitqoin.cc/#faq">FAQ</a>
+        <span class="footer-sep" aria-hidden="true">·</span>
+        <a class="desktop-nav-link" href="https://bitqoin.cc/#news">News</a>
+        <span class="footer-sep" aria-hidden="true">·</span>
+        <a class="desktop-nav-link" href="https://bitqoin.cc/#about">About</a>
+        <span class="footer-sep" aria-hidden="true">·</span>
+        <a class="desktop-nav-link" href="https://bitqoin.cc/#contact">Contact</a>
+        <span class="footer-sep" aria-hidden="true">·</span>
+        <a class="footer-github-link--inline" href="https://github.com/bitqoin-cc" aria-label="GitHub" title="GitHub">
+          <svg class="footer-github-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" /></svg>
+        </a>
+      </nav>
+      <div class="footer-token-row" aria-label="Official Bitqoin Token ID">
+        <span>Asset ID</span>
+        <a class="footer-token-id" href="https://explorer.bitqoin.cc/" title="Official BTQ Token ID">359d31…bf7640</a>
+        <button type="button" class="footer-token-copy" onclick="navigator.clipboard.writeText('359d3191aaa1f0800f78ba6bead09470736575a9dac774ff2a210d6de8bf7640');this.textContent='Copied';setTimeout(()=>this.textContent='Copy',1500);">Copy</button>
+      </div>
+      <p class="footer-notice">Official Bitqoin (BTQ) runs exclusively on Quantum Resistant Ledger Mainnet (valid addresses start with <code>Q</code>) · Powered by <a href="https://quantascan.io" class="footer-link">Quantascan</a></p>
+    </div>
+
+    <nav class="mobile-tab-bar" aria-label="Primary Navigation">
+      <a class="mobile-tab" href="https://wallet.bitqoin.cc/">
+        <svg class="mobile-tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.75 4.5 5.75v6.2c0 4.65 3.15 8.85 7.5 10.3 4.35-1.45 7.5-5.65 7.5-10.3v-6.2L12 2.75Z" /><path d="M9.25 12.25 11.2 14.2l3.8-4.2" /></svg>
+        <span class="mobile-tab-label">Wallet</span>
+      </a>
+      <a class="mobile-tab active" href="https://explorer.bitqoin.cc/" aria-current="page">
+        <svg class="mobile-tab-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><line x1="16.65" y1="16.65" x2="21" y2="21" /></svg>
+        <span class="mobile-tab-label">Explorer</span>
+      </a>
+      <a class="mobile-tab" href="https://bitqoin.cc/#docs">
+        <svg class="mobile-tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" /><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" /><line x1="8.5" y1="7" x2="15.5" y2="7" /><line x1="8.5" y1="11" x2="14" y2="11" /></svg>
+        <span class="mobile-tab-label">Docs</span>
+      </a>
+      <a class="mobile-tab" href="https://bitqoin.cc/#faq">
+        <svg class="mobile-tab-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.25" /><path d="M9.4 9.25a2.65 2.65 0 0 1 5.15.9c0 1.65-2.55 2.1-2.55 3.6" /><circle cx="12" cy="16.85" r="0.6" fill="currentColor" stroke="none" /></svg>
+        <span class="mobile-tab-label">FAQ</span>
+      </a>
+    </nav>
+  </footer>
 </body>
 </html>
