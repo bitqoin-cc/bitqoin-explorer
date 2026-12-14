@@ -883,50 +883,182 @@
     /* ==========================================================================
        Footer
        ========================================================================== */
-    .site-footer {
+    .btq-desktop-footer {
+      display: none;
+      width: 100%;
+      background-color: #000000;
       border-top: 1px solid var(--border);
-      padding: 20px 24px;
-      font-size: 13px;
+      text-align: center;
+      padding: 12px 24px 16px;
+      flex-shrink: 0;
+    }
+
+    .btq-desktop-footer-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btq-footer-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 6px 10px;
+    }
+
+    .btq-footer-link {
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 500;
+      text-decoration: none;
+      padding: 2px 4px;
+      transition: color 160ms ease;
+    }
+
+    .btq-footer-link:hover {
+      color: var(--accent-cyan);
+    }
+
+    .btq-footer-sep {
+      color: rgba(138, 148, 166, 0.4);
+      font-size: 12px;
+      user-select: none;
+    }
+
+    .btq-footer-github {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      padding: 2px 3px;
+      transition: color 160ms ease;
+    }
+
+    .btq-footer-github:hover {
+      color: var(--accent-cyan);
+    }
+
+    .btq-footer-github svg {
+      width: 17px;
+      height: 17px;
+      fill: currentColor;
+    }
+
+    .btq-footer-token-row {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-family: var(--font-mono, "JetBrains Mono", monospace);
+      font-size: 11px;
       color: var(--text-subtle);
     }
 
-    .footer-inner {
-      max-width: var(--max-width);
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .footer-meta {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .footer-link {
-      color: var(--accent-cyan);
-      transition: opacity var(--transition);
-    }
-
-    .footer-link:hover {
-      opacity: 0.85;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
-    .footer-eco-link {
+    .btq-footer-token-id {
       color: var(--text-muted);
-      transition: color var(--transition);
+      text-decoration: none;
+      transition: color 160ms ease;
     }
 
-    .footer-eco-link:hover {
-      color: var(--text-primary);
-      text-decoration: underline;
-      text-underline-offset: 3px;
+    .btq-footer-token-id:hover {
+      color: var(--accent-cyan);
+    }
+
+    .btq-footer-copy-btn {
+      padding: 2px 8px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-muted);
+      font-family: var(--font-mono, "JetBrains Mono", monospace);
+      font-size: 10.5px;
+      cursor: pointer;
+      transition: all 160ms ease;
+    }
+
+    .btq-footer-copy-btn:hover {
+      border-color: rgba(0, 240, 255, 0.45);
+      color: var(--accent-cyan);
+    }
+
+    .btq-footer-notice {
+      margin: 2px 0 0;
+      font-size: 11px;
+      line-height: 1.45;
+      color: var(--text-subtle);
+    }
+
+    .btq-footer-notice code {
+      color: var(--accent-cyan);
+      font-weight: 600;
+    }
+
+    .btq-mobile-tab-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 45;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: #000000;
+      border-top: 1px solid var(--border);
+      padding: 4px env(safe-area-inset-right) max(10px, env(safe-area-inset-bottom)) env(safe-area-inset-left);
+    }
+
+    .btq-mobile-tab {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-height: 54px;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 10px;
+      font-weight: 500;
+    }
+
+    .btq-mobile-tab svg {
+      width: 22px;
+      height: 22px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .btq-mobile-tab.active {
+      color: var(--accent-cyan);
+      font-weight: 600;
+    }
+
+    .btq-mobile-tab.active::before {
+      content: "";
+      position: absolute;
+      top: -4px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 24px;
+      height: 2px;
+      border-radius: 999px;
+      background: var(--accent-cyan);
+    }
+
+    @media (max-width: 767px) {
+      body { padding-bottom: 84px; }
+    }
+
+    @media (min-width: 768px) {
+      .btq-mobile-tab-bar { display: none; }
+      .btq-desktop-footer { display: block; }
     }
 
     /* ==========================================================================
@@ -962,6 +1094,67 @@
         padding: 20px;
       }
     }
+  
+    /* === BTQ EXPLORER BRAND ANCHOR (matches bitqoin.cc & wallet) === */
+    .brand-link {
+      display: inline-flex !important;
+      align-items: center !important;
+      gap: 10px !important;
+      min-height: 40px !important;
+      padding: 4px 2px !important;
+      margin: 0 !important;
+      color: #ffffff !important;
+      font-family: 'Space Grotesk', sans-serif !important;
+      font-size: 18px !important;
+      font-weight: 600 !important;
+      letter-spacing: -0.02em !important;
+      line-height: 1 !important;
+      text-decoration: none !important;
+      white-space: nowrap !important;
+      flex-shrink: 0 !important;
+    }
+
+    .btq-anchor-logo {
+      display: block !important;
+      height: 34px !important;
+      width: auto !important;
+      object-fit: contain !important;
+      flex-shrink: 0 !important;
+    }
+
+    .btq-anchor-wordmark {
+      display: inline !important;
+      line-height: 1 !important;
+      color: #ffffff !important;
+    }
+
+    .btq-anchor-q {
+      display: inline-block !important;
+      width: 0.94em !important;
+      height: 0.94em !important;
+      vertical-align: -0.15em !important;
+      margin: 0 -0.02em 0 0.01em !important;
+      overflow: visible !important;
+    }
+
+    .site-header {
+      background-color: #000000 !important;
+      border-bottom: none !important;
+    }
+
+    .btq-desktop-footer {
+      border-top: none !important;
+    }
+
+    @media (min-width: 768px) {
+      .brand-link {
+        font-size: 19px !important;
+      }
+      .btq-anchor-logo {
+        height: 36px !important;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -971,17 +1164,8 @@
     <div class="header-inner">
       <div class="brand-group">
         <a href="#home" class="brand-link" id="brandHomeLink" aria-label="Bitqoin Explorer Home">
-          <span class="brand-logo-wrap" id="brandLogoWrap">
-            <img
-              src="./logo.png"
-              alt="Bitqoin Logo"
-              class="brand-logo-img"
-              referrerpolicy="no-referrer"
-              onerror="document.getElementById('brandLogoWrap').classList.add('is-fallback')"
-            />
-            <span class="brand-logo-fallback" aria-hidden="true">BTQ</span>
-          </span>
-          <span class="brand-title">Bitqoin Explorer</span>
+          <img src="./logo.png" class="btq-anchor-logo" alt="Bitqoin" decoding="async" />
+          <span class="btq-anchor-wordmark">Bit<svg class="btq-anchor-q" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M 13.24 18.11 A 7.4 7.4 0 1 1 18.31 13.04" stroke="#FFFFFF" stroke-width="3.1" stroke-linecap="butt" /><line x1="12.4" y1="12.2" x2="20.6" y2="20.4" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="butt" /></svg>oin</span>
         </a>
 
         <span class="live-badge" title="Live QRL Mainnet data via /api/qrl">
@@ -1020,25 +1204,80 @@
   <!-- Dynamic Explorer Content -->
   <main class="main-container" id="app" aria-live="polite"></main>
 
-  <!-- Quiet Footer -->
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <span class="footer-meta">
-        <span>Bitqoin Explorer</span>
-        <span aria-hidden="true">·</span>
-        <a href="https://bitqoin.cc" target="_blank" rel="noopener noreferrer" class="footer-eco-link">bitqoin.cc</a>
-        <span aria-hidden="true">·</span>
-        <a href="https://wallet.bitqoin.cc" target="_blank" rel="noopener noreferrer" class="footer-eco-link">Wallet</a>
-        <span aria-hidden="true">·</span>
-        <a href="https://github.com/bitqoin-cc" target="_blank" rel="noopener noreferrer" class="footer-eco-link">GitHub</a>
-      </span>
-      <span class="footer-meta">
-        <span class="mono">Genesis Block #4461209 · 21,000,000 BTQ</span>
-        <span aria-hidden="true">·</span>
-        <span>Powered by <a href="https://quantascan.io" target="_blank" rel="noopener noreferrer" class="footer-link">Quantascan</a></span>
-      </span>
+  <!-- Minimal Desktop Footer (matches bitqoin.cc) -->
+  <footer class="btq-desktop-footer" aria-label="Verification and Navigation">
+    <div class="btq-desktop-footer-inner">
+      <nav class="btq-footer-row" aria-label="Ecosystem Navigation">
+        <a href="https://bitqoin.cc/#token" target="_blank" rel="noopener noreferrer" class="btq-footer-link">BTQ</a>
+        <span class="btq-footer-sep" aria-hidden="true">·</span>
+        <a href="https://bitqoin.cc/#docs" target="_blank" rel="noopener noreferrer" class="btq-footer-link">Docs</a>
+        <span class="btq-footer-sep" aria-hidden="true">·</span>
+        <a href="https://bitqoin.cc/#faq" target="_blank" rel="noopener noreferrer" class="btq-footer-link">FAQ</a>
+        <span class="btq-footer-sep" aria-hidden="true">·</span>
+        <a href="https://bitqoin.cc/#news" target="_blank" rel="noopener noreferrer" class="btq-footer-link">News</a>
+        <span class="btq-footer-sep" aria-hidden="true">·</span>
+        <a href="https://bitqoin.cc/#about" target="_blank" rel="noopener noreferrer" class="btq-footer-link">About</a>
+        <span class="btq-footer-sep" aria-hidden="true">·</span>
+        <a href="https://bitqoin.cc/#contact" target="_blank" rel="noopener noreferrer" class="btq-footer-link">Contact</a>
+        <span class="btq-footer-sep" aria-hidden="true">·</span>
+        <a href="https://github.com/bitqoin-cc" target="_blank" rel="noopener noreferrer" class="btq-footer-github" aria-label="GitHub" title="GitHub">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
+          </svg>
+        </a>
+      </nav>
+
+      <div class="btq-footer-token-row" aria-label="Official Bitqoin Token ID">
+        <span>Asset ID</span>
+        <a href="https://explorer.bitqoin.cc" class="btq-footer-token-id" title="View BTQ Token on Bitqoin Explorer">359d31…bf7640</a>
+        <button
+          type="button"
+          class="btq-footer-copy-btn"
+          aria-label="Copy full Bitqoin Token ID"
+          onclick="navigator.clipboard.writeText('359d3191aaa1f0800f78ba6bead09470736575a9dac774ff2a210d6de8bf7640');var b=this;b.textContent='Copied ✓';setTimeout(function(){b.textContent='Copy';},1800);"
+        >Copy</button>
+      </div>
+
+      <p class="btq-footer-notice">
+        Official Bitqoin (BTQ) runs exclusively on Quantum Resistant Ledger Mainnet (valid addresses start with <code>Q</code>).
+      </p>
     </div>
   </footer>
+
+  <!-- Mobile Bottom Navigation Dock (matches bitqoin.cc) -->
+  <nav class="btq-mobile-tab-bar" aria-label="Primary Navigation">
+    <a class="btq-mobile-tab" href="https://wallet.bitqoin.cc" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 2.75 4.5 5.75v6.2c0 4.65 3.15 8.85 7.5 10.3 4.35-1.45 7.5-5.65 7.5-10.3v-6.2L12 2.75Z" />
+        <path d="M9.25 12.25 11.2 14.2l3.8-4.2" />
+      </svg>
+      <span>Wallet</span>
+    </a>
+    <a class="btq-mobile-tab active" href="/" aria-current="page">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="11" cy="11" r="7" />
+        <line x1="16.65" y1="16.65" x2="21" y2="21" />
+      </svg>
+      <span>Explorer</span>
+    </a>
+    <a class="btq-mobile-tab" href="https://bitqoin.cc/#docs" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+        <line x1="8.5" y1="7" x2="15.5" y2="7" />
+        <line x1="8.5" y1="11" x2="14" y2="11" />
+      </svg>
+      <span>Docs</span>
+    </a>
+    <a class="btq-mobile-tab" href="https://bitqoin.cc/#faq" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="9.25" />
+        <path d="M9.4 9.25a2.65 2.65 0 0 1 5.15.9c0 1.65-2.55 2.1-2.55 3.6" />
+        <circle cx="12" cy="16.85" r="0.6" fill="currentColor" stroke="none" />
+      </svg>
+      <span>FAQ</span>
+    </a>
+  </nav>
 
   <script>
     /* ==========================================================================
