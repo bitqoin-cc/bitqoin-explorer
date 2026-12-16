@@ -2079,6 +2079,20 @@
       }
     }
   </style>
+  <link rel="dns-prefetch" href="https://bitqoin.cc" />
+  <link rel="preconnect" href="https://bitqoin.cc" crossorigin />
+  <link rel="dns-prefetch" href="https://wallet.bitqoin.cc" />
+  <link rel="preconnect" href="https://wallet.bitqoin.cc" crossorigin />
+  <script type="speculationrules">
+    {"prefetch":[{"where":{"or":[{"href_matches":"https://bitqoin.cc/*"},{"href_matches":"https://wallet.bitqoin.cc/*"}]},"eagerness":"moderate"}]}
+  </script>
+  <style>
+    .btq-boot-mark{height:44px;width:auto;max-width:70vw;object-fit:contain;display:block;animation:btq-boot-pulse 1.8s ease-in-out infinite}
+    @keyframes btq-boot-pulse{0%,100%{opacity:.45;transform:scale(.97)}50%{opacity:1;transform:scale(1)}}
+    @media(prefers-reduced-motion:reduce){.btq-boot-mark{animation:none;opacity:.9}}
+    #btq-app-transition{position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;background:#000;opacity:0;pointer-events:none;transition:opacity 120ms ease}
+    #btq-app-transition.is-active{opacity:1;pointer-events:auto}
+  </style>
 </head>
 <body>
 
@@ -3856,5 +3870,25 @@
       </a>
     </nav>
   </footer>
+  <div id="btq-app-transition" aria-hidden="true"><img src="/logo.png" class="btq-boot-mark" alt="Bitqoin" decoding="async" /></div>
+  <script>
+    (function(){
+      var o=document.getElementById("btq-app-transition");if(!o)return;
+      var H={"bitqoin.cc":1,"explorer.bitqoin.cc":1,"wallet.bitqoin.cc":1},t=null;
+      function hide(){if(t){clearTimeout(t);t=null}o.classList.remove("is-active");o.setAttribute("aria-hidden","true")}
+      function show(){if(t)clearTimeout(t);o.classList.add("is-active");o.setAttribute("aria-hidden","false");t=setTimeout(hide,3500)}
+      hide();window.addEventListener("pageshow",hide);window.addEventListener("pagehide",hide);
+      document.addEventListener("click",function(e){
+        if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+        var a=e.target&&e.target.closest?e.target.closest("a[href]"):null;if(!a||a.hasAttribute("download"))return;
+        var tg=(a.getAttribute("target")||"").trim().toLowerCase();if(tg&&tg!=="_self")return;
+        var rh=(a.getAttribute("href")||"").trim();if(!rh||rh[0]==="#"||/^(mailto|tel|javascript):/i.test(rh))return;
+        var u;try{u=new URL(a.href,location.href)}catch(_){return}
+        if((u.protocol!=="http:"&&u.protocol!=="https:")||!H[u.hostname.toLowerCase()])return;
+        if(u.origin===location.origin&&u.pathname===location.pathname&&u.search===location.search&&u.hash)return;
+        show();
+      });
+    })();
+  </script>
 </body>
 </html>
