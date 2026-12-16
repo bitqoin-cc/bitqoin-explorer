@@ -3,8 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bitqoin Explorer — QRL Mainnet</title>
-  <meta name="description" content="Explore live Bitqoin (BTQ) addresses, blocks, and token transfers on QRL Mainnet." />
+  <title>Bitqoin Explorer — QRL Mainnet &amp; BTQ Token Tracker</title>
+  <meta name="description" content="Explore Bitqoin (BTQ) transactions, balances, and blocks live on the Quantum Resistant Ledger (QRL) Mainnet." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://explorer.bitqoin.cc/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Bitqoin Explorer" />
+  <meta property="og:url" content="https://explorer.bitqoin.cc/" />
+  <meta property="og:title" content="Bitqoin Explorer — QRL Mainnet &amp; BTQ Tracker" />
+  <meta property="og:description" content="Inspect BTQ balances, quantum-resistant addresses, and live QRL Mainnet transactions." />
+  <meta property="og:image" content="https://bitqoin.cc/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <!-- X / Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Bitqoin Explorer — QRL Mainnet &amp; BTQ Tracker" />
+  <meta name="twitter:description" content="Inspect BTQ balances, quantum-resistant addresses, and live QRL Mainnet transactions." />
+  <meta name="twitter:image" content="https://bitqoin.cc/og-image.png" />
   <link rel="icon" type="image/png" href="/logo.png" />
   <link rel="apple-touch-icon" href="/logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -16,14 +34,14 @@
        ========================================================================== */
     :root {
       --bg: #000000;
-      --surface: #0a0d12;
-      --surface-alt: #050709;
+      --surface: #05080c;
+      --surface-alt: #030508;
       --surface-hover: rgba(0, 240, 255, 0.05);
-      --surface-elevated: #0a0d12;
+      --surface-elevated: #05080c;
       --hairline: rgba(255, 255, 255, 0.08);
       --border: var(--hairline);
-      --border-card: rgba(0, 240, 255, 0.16);
-      --border-strong: rgba(0, 240, 255, 0.28);
+      --border-card: #22E5F2;
+      --border-strong: rgba(34, 229, 242, 0.48);
 
       --text-primary: #ffffff;
       --text-muted: #b4bece;
@@ -31,7 +49,7 @@
 
       --accent-cyan: #00F0FF;
       --accent-cyan-soft: rgba(0, 240, 255, 0.1);
-      --accent-cyan-border: rgba(0, 240, 255, 0.28);
+      --accent-cyan-border: rgba(34, 229, 242, 0.35);
 
       --accent-emerald: #10b981;
       --accent-live: var(--accent-emerald);
@@ -295,7 +313,7 @@
       align-items: center;
       gap: 8px;
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1px solid rgba(255, 255, 255, 0.38);
       border-radius: var(--radius-md);
       padding: 4px 4px 4px 12px;
       transition: border-color var(--transition), background-color var(--transition), box-shadow var(--transition);
@@ -352,6 +370,7 @@
 
     .search-btn:hover {
       opacity: 0.9;
+      box-shadow: 0 0 12px rgba(0, 240, 255, 0.35);
     }
 
     .search-btn:active {
@@ -417,20 +436,33 @@
 
     .section-spacing {
       margin-top: 28px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      padding-top: 20px;
+    }
+
+    section[aria-labelledby="recent-blocks-heading"] {
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      padding-top: 20px;
     }
 
     .panel {
-      background: #0a0d12;
-      border: 1px solid rgba(0, 240, 255, 0.16);
-      border-radius: 12px;
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
       padding: 24px;
+      padding-left: 0;
+      padding-right: 0;
     }
 
     .panel-compact {
-      background: #0a0d12;
-      border: 1px solid rgba(0, 240, 255, 0.16);
-      border-radius: 12px;
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
       padding: 20px 24px;
+      padding-left: 0;
+      padding-right: 0;
     }
 
     .page-header {
@@ -461,7 +493,7 @@
       font-size: 15px;
       color: var(--text-muted);
       margin: 8px 0 0;
-      max-width: 68ch;
+      max-width: none;
     }
 
     .section-header {
@@ -478,6 +510,12 @@
       font-weight: 600;
       letter-spacing: -0.015em;
       margin: 0;
+    }
+
+    #recent-blocks-heading {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
     }
 
     .section-meta {
@@ -504,6 +542,13 @@
     .btn-ghost:hover {
       border-color: var(--border-strong);
       background: var(--surface-hover);
+    }
+
+    .block-arrow-btn,
+    section[aria-labelledby="recent-blocks-heading"] table.data-table .btn-ghost.block-arrow-btn {
+      padding: 4px 10px;
+      min-width: 34px;
+      justify-content: center;
     }
 
     .btn-cyan-outline {
@@ -565,6 +610,7 @@
       opacity: 0.8;
       text-decoration: underline;
       text-underline-offset: 3px;
+      text-shadow: 0 0 10px rgba(0, 240, 255, 0.4);
     }
 
     /* ==========================================================================
@@ -615,6 +661,72 @@
       flex-wrap: wrap;
       font-size: 13px;
       color: var(--text-muted);
+    }
+
+    .btq-drawer {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .btq-drawer-summary {
+      cursor: pointer;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      user-select: none;
+      transition: color var(--transition);
+    }
+
+    .btq-drawer-summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .btq-drawer-summary::after {
+      content: "▾";
+      font-size: 11px;
+      color: var(--text-subtle);
+      transition: transform var(--transition);
+    }
+
+    .btq-drawer[open] .btq-drawer-summary::after {
+      transform: rotate(180deg);
+    }
+
+    .btq-drawer-summary:hover {
+      color: var(--text-primary);
+    }
+
+    .btq-drawer-body {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 10px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      max-width: 100%;
+    }
+
+    .btq-drawer-token-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 8px;
+      width: 100%;
+      min-width: 0;
+    }
+
+    .btq-drawer-token-row .mono {
+      min-width: 0;
+      max-width: 100%;
+      overflow-wrap: anywhere;
+      word-break: break-all;
     }
 
     .quick-link {
@@ -748,12 +860,13 @@
     }
 
     .balance-card {
-      background:
-        linear-gradient(135deg, rgba(0, 240, 255, 0.07) 0%, rgba(10, 13, 18, 0.96) 55%),
-        #0a0d12;
-      border: 1px solid rgba(0, 240, 255, 0.16);
-      border-radius: 12px;
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
       padding: 28px;
+      padding-left: 0;
+      padding-right: 0;
     }
 
     .balance-label {
@@ -795,9 +908,12 @@
     .metadata-strip {
       margin-top: 16px;
       padding: 14px 20px;
-      background: #050709;
-      border: 1px solid rgba(0, 240, 255, 0.16);
-      border-radius: 12px;
+      padding-left: 0;
+      padding-right: 0;
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -1231,7 +1347,7 @@
         padding: 7px 12px;
         position: sticky;
         top: 0;
-        background: #0a0d12;
+        background: #000000;
         z-index: 1;
       }
 
@@ -1633,27 +1749,81 @@
         -webkit-overflow-scrolling: touch;
       }
 
+      /* Vertical Live Timeline Feed for Recent Blocks */
       section[aria-labelledby="recent-blocks-heading"] table.data-table {
+        display: block;
         width: 100%;
         min-width: 0;
       }
 
-      section[aria-labelledby="recent-blocks-heading"] table.data-table th {
-        padding: 6px 6px;
-        font-size: 11px;
-        position: sticky;
-        top: 0;
-        background: #0a0d12;
-        z-index: 1;
+      section[aria-labelledby="recent-blocks-heading"] table.data-table thead {
+        display: none;
+      }
+
+      section[aria-labelledby="recent-blocks-heading"] table.data-table tbody {
+        display: block;
+        width: calc(100% - 8px);
+        border-left: 1px solid rgba(34, 229, 242, 0.25);
+        margin-left: 8px;
+      }
+
+      section[aria-labelledby="recent-blocks-heading"] table.data-table tbody tr {
+        position: relative;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto auto;
+        align-items: center;
+        gap: 8px;
+        padding: 9px 0 9px 16px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      section[aria-labelledby="recent-blocks-heading"] table.data-table tbody tr:last-child {
+        border-bottom: none;
+      }
+
+      section[aria-labelledby="recent-blocks-heading"] table.data-table tbody tr::before {
+        content: "";
+        position: absolute;
+        left: -5px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: #05080c;
+        border: 2px solid #22E5F2;
+        box-sizing: border-box;
+        pointer-events: none;
+      }
+
+      section[aria-labelledby="recent-blocks-heading"] table.data-table tbody tr:first-child::before {
+        background: #22E5F2;
+        box-shadow: 0 0 8px rgba(34, 229, 242, 0.75);
       }
 
       section[aria-labelledby="recent-blocks-heading"] table.data-table td {
-        padding: 7px 6px;
+        padding: 0;
+        border-bottom: none;
         font-size: 12px;
+        min-width: 0;
+        white-space: nowrap;
+      }
+
+      section[aria-labelledby="recent-blocks-heading"] table.data-table td:first-child {
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      section[aria-labelledby="recent-blocks-heading"] table.data-table td:nth-child(2) {
+        text-align: right;
+      }
+
+      section[aria-labelledby="recent-blocks-heading"] table.data-table td:last-child {
+        text-align: right;
       }
 
       section[aria-labelledby="recent-blocks-heading"] table.data-table .btn-ghost {
-        padding: 4px 8px;
+        padding: 4px 10px;
         font-size: 11px;
       }
 
@@ -1871,7 +2041,7 @@
         font-size: 11.5px;
         position: sticky;
         top: 0;
-        background: #0a0d12;
+        background: #000000;
         z-index: 1;
       }
 
@@ -1945,12 +2115,6 @@
       </div>
 
       <div class="header-right">
-        <nav class="header-nav" aria-label="Primary navigation">
-          <button type="button" class="nav-link active" data-nav="home">Home</button>
-          <button type="button" class="nav-link" data-nav="token">BTQ Token</button>
-          <button type="button" class="nav-link" data-nav="mainnet">Mainnet</button>
-        </nav>
-
         <a href="https://wallet.bitqoin.cc/" class="header-unlock-link" style="display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:5px 12px;border:1px solid rgba(255,255,255,0.11);border-radius:7px;color:#b4bece;font-size:13px;font-weight:500;text-decoration:none;white-space:nowrap;">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 9.5V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-2.5" /><rect x="15" y="9.5" width="6" height="5" rx="1.25" /><circle cx="17.75" cy="12" r="0.75" fill="currentColor" stroke="none" /></svg>
           <span>My Wallet</span>
@@ -2706,8 +2870,8 @@
           rows.push(
             '<tr class="clickable-row" data-open-block="' + blockNum + '">' +
               '<td class="mono"><button type="button" class="link-btn mono" data-open-block="' + blockNum + '">' + formatBlockNumber(blockNum) + '</button></td>' +
-              '<td class="muted">' + (offset === 0 ? 'Latest QRL Network Block' : offset + (offset === 1 ? ' block behind tip' : ' blocks behind tip')) + '</td>' +
-              '<td class="align-right"><button type="button" class="btn-ghost" data-open-block="' + blockNum + '">Inspect Block &rarr;</button></td>' +
+              '<td class="muted">' + (offset === 0 ? 'Tip' : '-' + offset + (offset === 1 ? ' block' : ' blocks')) + '</td>' +
+              '<td class="align-right"><button type="button" class="btn-ghost block-arrow-btn" aria-label="Inspect block" data-open-block="' + blockNum + '">&rarr;</button></td>' +
             '</tr>'
           );
         }
@@ -2743,13 +2907,9 @@
         '<section class="panel" aria-labelledby="genesis-heading">' +
           '<div class="page-header" style="margin-bottom: 0;">' +
             '<div>' +
-              '<p class="page-kicker">Bitqoin Genesis &amp; Mainnet</p>' +
-              '<h1 class="page-title" id="genesis-heading">Explore Bitqoin (BTQ) on QRL Mainnet</h1>' +
-              '<p class="page-subtitle">Search any QRL address (<span class="mono">Q...</span>), transaction hash, or block number to inspect live Bitqoin (BTQ) balances and transfers.</p>' +
+              '<h1 class="page-title" id="genesis-heading">Explore Bitqoin (BTQ) on Quantum Resistant Ledger Mainnet</h1>' +
+              '<p class="page-subtitle">Search any BTQ address (<span class="mono">Q...</span>), transaction hash, or block number to inspect live BTQ balances and transfers.</p>' +
             '</div>' +
-            '<button type="button" class="btn-cyan-outline mono" data-open-block="' + BTQ_INFO.genesisBlock + '">' +
-              'Genesis Block ' + formatBlockNumber(BTQ_INFO.genesisBlock) +
-            '</button>' +
           '</div>' +
 
           '<div class="genesis-grid">' +
@@ -2768,35 +2928,35 @@
               '<span class="metric-note">Official BTQ Token issuance block</span>' +
             '</div>' +
             '<div class="metric-cell">' +
-              '<span class="metric-label">Latest QRL Block Height</span>' +
+              '<span class="metric-label">Latest Block Height</span>' +
               '<span class="metric-value">' + heightDisplay + '</span>' +
               '<span class="metric-note">' + escapeHtml(heightNote) + '</span>' +
             '</div>' +
           '</div>' +
 
-          '<div class="quick-strip">' +
-            '<span>Token ID:</span>' +
-            '<span class="mono" style="color: var(--text-primary); word-break: break-all;">' + BTQ_INFO.tokenId + '</span>' +
-            '<button type="button" class="copy-btn" data-copy="' + BTQ_INFO.tokenId + '" data-label="Copy">Copy</button>' +
-          '</div>' +
-
-          '<div class="quick-strip">' +
-            '<span>Quick lookups:</span>' +
-            '<button type="button" class="quick-link" data-open-block="' + BTQ_INFO.genesisBlock + '">Genesis Block #' + BTQ_INFO.genesisBlock + '</button>' +
-            '<button type="button" class="quick-link" data-open-tx="' + BTQ_INFO.tokenId + '">BTQ Genesis Tx ' + shortHash(BTQ_INFO.tokenId, 10, 6) + '</button>' +
-            '<button type="button" class="quick-link" data-nav="token">BTQ Token Spec</button>' +
-          '</div>' +
+          '<details class="btq-drawer">' +
+            '<summary class="btq-drawer-summary">Asset ID &amp; Quick Lookups</summary>' +
+            '<div class="btq-drawer-body">' +
+              '<div class="btq-drawer-token-row">' +
+                '<span>Asset ID:</span>' +
+                '<span class="mono" style="color: var(--text-primary); word-break: break-all;">' + BTQ_INFO.tokenId + '</span>' +
+                '<button type="button" class="copy-btn" data-copy="' + BTQ_INFO.tokenId + '" data-label="Copy">Copy</button>' +
+              '</div>' +
+              '<button type="button" class="quick-link" data-open-block="' + BTQ_INFO.genesisBlock + '">Genesis Block #' + BTQ_INFO.genesisBlock + '</button>' +
+              '<button type="button" class="quick-link" data-open-tx="' + BTQ_INFO.tokenId + '">BTQ Genesis Tx ' + shortHash(BTQ_INFO.tokenId, 10, 6) + '</button>' +
+              '<button type="button" class="quick-link" data-nav="token">BTQ Token Spec</button>' +
+            '</div>' +
+          '</details>' +
         '</section>' +
 
         '<section class="panel section-spacing" aria-labelledby="recent-blocks-heading">' +
           '<div class="section-header">' +
             '<div style="max-width: 72ch;">' +
-              '<h2 class="section-title" id="recent-blocks-heading">Recent QRL Network Blocks</h2>' +
-              '<p class="section-meta" style="margin: 6px 0 0;">QRL Mainnet produces blocks continuously for the whole network—most blocks contain 0 BTQ transfers. Bitqoin (BTQ) has a fixed 21,000,000 supply rather than block-by-block coin issuance. Click any block below to inspect it on demand.</p>' +
+              '<h2 class="section-title" id="recent-blocks-heading"><span class="live-dot" aria-hidden="true"></span>Recent Network Blocks</h2>' +
+              '<p class="section-meta" style="margin: 6px 0 0;">Mainnet produces blocks continuously; click any block below to inspect it for BTQ transfers.</p>' +
             '</div>' +
             '<div class="btn-group">' +
               '<button type="button" class="btn-ghost" data-action="refresh-home">Refresh Height</button>' +
-              '<button type="button" class="btn-ghost mono" data-open-block="' + BTQ_INFO.genesisBlock + '">Genesis #4461209</button>' +
             '</div>' +
           '</div>' +
           recentBlocksHtml +
@@ -2920,7 +3080,7 @@
               '<span class="metric-note">' +
                 (wallet.totalTxHashesCount != null
                   ? 'Filtered from ' + wallet.totalTxHashesCount.toLocaleString('en-US') + ' total address transactions'
-                  : 'Confirmed Bitqoin transfers matching official Token ID') +
+                  : 'Confirmed Bitqoin transfers matching official Asset ID') +
               '</span>' +
             '</div>' +
           '</div>' +
@@ -2936,7 +3096,7 @@
         '<div class="metadata-strip" aria-label="Bitqoin Token Metadata">' +
           '<span class="metadata-item"><span>Fixed Supply:</span> <strong class="mono">' + BTQ_INFO.fixedSupply + ' BTQ</strong></span>' +
           '<span class="metadata-item"><span>Genesis Block:</span> <button type="button" class="link-btn mono" data-open-block="' + BTQ_INFO.genesisBlock + '">#' + BTQ_INFO.genesisBlock + '</button></span>' +
-          '<span class="metadata-item"><span>Token ID:</span> <strong class="mono">' + escapeHtml(shortHash(BTQ_INFO.tokenId, 12, 8)) + '</strong> <button type="button" class="copy-btn" data-copy="' + BTQ_INFO.tokenId + '" data-label="Copy">Copy</button></span>' +
+          '<span class="metadata-item"><span>Asset ID:</span> <strong class="mono">' + escapeHtml(shortHash(BTQ_INFO.tokenId, 12, 8)) + '</strong> <button type="button" class="copy-btn" data-copy="' + BTQ_INFO.tokenId + '" data-label="Copy">Copy</button></span>' +
         '</div>' +
 
         '<section class="panel section-spacing" aria-labelledby="addr-tx-heading">' +
@@ -3059,7 +3219,7 @@
           '<div class="section-header">' +
             '<div>' +
               '<h2 class="section-title" id="block-btq-heading">Bitqoin (BTQ) Transfers in Block</h2>' +
-              '<span class="section-meta">Filtered strictly to official Bitqoin Token ID ' + shortHash(BTQ_INFO.tokenId, 10, 6) + '.</span>' +
+              '<span class="section-meta">Filtered strictly to official Bitqoin Asset ID ' + shortHash(BTQ_INFO.tokenId, 10, 6) + '.</span>' +
             '</div>' +
           '</div>' +
           transfersHtml +
@@ -3122,7 +3282,7 @@
           '</div>' +
           recipientsHtml +
           '<div class="detail-row">' +
-            '<div class="detail-key">Token ID</div>' +
+            '<div class="detail-key">Asset ID</div>' +
             '<div class="detail-val mono">' +
               '<span>' + BTQ_INFO.tokenId + '</span>' +
               '<button type="button" class="copy-btn" data-copy="' + BTQ_INFO.tokenId + '" data-label="Copy">Copy</button>' +
@@ -3220,7 +3380,7 @@
               '<div class="detail-val">Bitqoin (<span class="mono cyan">BTQ</span>)</div>' +
             '</div>' +
             '<div class="detail-row">' +
-              '<div class="detail-key">Official Token ID</div>' +
+              '<div class="detail-key">Official Asset ID</div>' +
               '<div class="detail-val mono">' +
                 '<span>' + BTQ_INFO.tokenId + '</span>' +
                 '<button type="button" class="copy-btn" data-copy="' + BTQ_INFO.tokenId + '" data-label="Copy">Copy</button>' +
@@ -3542,12 +3702,15 @@
       btn.addEventListener('click', function () {
         const target = btn.getAttribute('data-nav');
         if (target === 'home') {
+          history.replaceState(null, '', '/');
           searchInput.value = '';
           loadHomeView(false);
         } else if (target === 'token') {
+          history.replaceState(null, '', '#token');
           currentView = { name: 'token', param: null };
           renderTokenView();
         } else if (target === 'mainnet') {
+          history.replaceState(null, '', '#mainnet');
           currentView = { name: 'mainnet', param: null };
           renderMainnetView();
         }
@@ -3626,8 +3789,23 @@
       }
     });
 
-    // Fetch latest block height once on initial load (no background polling timers)
-    loadHomeView(false);
+    function routeFromHash() {
+      const hash = window.location.hash.toLowerCase();
+      if (hash === '#token') {
+        currentView = { name: 'token', param: null };
+        renderTokenView();
+      } else if (hash === '#mainnet') {
+        currentView = { name: 'mainnet', param: null };
+        renderMainnetView();
+      } else {
+        loadHomeView(false);
+      }
+    }
+
+    window.addEventListener('hashchange', routeFromHash);
+
+    // Route from initial URL hash on load (no background polling timers)
+    routeFromHash();
   </script>
 
   <footer class="site-footer desktop-footer" aria-label="Verification and Navigation">
