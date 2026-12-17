@@ -1,0 +1,5 @@
+{
+  "name": "Bitqoin Explorer",
+  "description": "On-chain balance, address, and transaction verifier for Bitqoin (BTQ) on Quantum Resistant Ledger (QRL) Mainnet.",
+  "requestFramePermissions": []
+}
