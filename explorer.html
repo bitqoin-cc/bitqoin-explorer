@@ -3880,20 +3880,22 @@
       </a>
     </nav>
   </footer>
-  <div id="btq-app-transition" aria-hidden="true"><div class="btq-aura-wrap" aria-hidden="true"><div class="btq-aura"></div></div><img src="/logo.png" class="btq-boot-mark" alt="Bitqoin" decoding="async" /><div class="btq-type-box" aria-hidden="true"><span class="btq-type-ghost"><span class="btq-type-ghost-text"></span><span class="btq-cursor"></span></span><span class="btq-type-live"><span class="btq-type-live-text"></span><span class="btq-cursor"></span></span></div></div>
+  <div id="btq-app-transition" aria-hidden="true"><div class="btq-aura-wrap" aria-hidden="true"><div class="btq-aura"></div></div><img src="/logo.png" class="btq-boot-mark" alt="Bitqoin" decoding="sync" loading="eager" /><div class="btq-type-box" aria-hidden="true"><span class="btq-type-ghost"><span class="btq-type-ghost-text"></span><span class="btq-cursor"></span></span><span class="btq-type-live"><span class="btq-type-live-text"></span><span class="btq-cursor"></span></span></div></div>
   <script>
     (function(){
       var o=document.getElementById("btq-app-transition");if(!o)return;
       var ghostEl=o.querySelector(".btq-type-ghost-text"),liveEl=o.querySelector(".btq-type-live-text");
       var H={"bitqoin.cc":1,"explorer.bitqoin.cc":1,"wallet.bitqoin.cc":1};
-      var P=["QUANTUM LEAP\u2026","POST-QUANTUM\u2026","FUTURE-PROOF\u2026","QUANTUM SHIELD\u2026","BACK TO THE FUTURE\u2026"];
+      var P=["QUANTUM LEAP\u2026","FUTURE-PROOF\u2026","POST-QUANTUM\u2026","BACK TO THE FUTURE\u2026","QUANTUM SHIELD\u2026","UNHACKABLE\u2026","NEXT-GEN WALLET\u2026","UNBREAKABLE\u2026"];
       var SK="btq_last_phrase_idx",FX=0,CM=25,ST=4000,t=null,ft=null,tt=null;
       function clr(){if(t){clearTimeout(t);t=null}if(ft){clearTimeout(ft);ft=null}if(tt){clearTimeout(tt);tt=null}}
-      function pick(){var l=-1;try{var r=localStorage.getItem(SK);if(r!==null)l=parseInt(r,10)}catch(_){}var i=Math.floor(Math.random()*P.length);if(P.length>1&&i===l)i=(i+1+Math.floor(Math.random()*(P.length-1)))%P.length;try{localStorage.setItem(SK,String(i))}catch(_){}return P[i]}
+      function rd(k){try{var m=document.cookie.match(new RegExp("(?:^|; )"+k+"=([^;]*)"));if(m)return decodeURIComponent(m[1])}catch(_){}try{return localStorage.getItem(k)}catch(_){}return null}
+      function wr(k,v){var s=String(v);try{var c=[k+"="+encodeURIComponent(s),"path=/","max-age=2592000","SameSite=Lax"];if(/(^|\.)bitqoin\.cc$/i.test(location.hostname))c.push("domain=.bitqoin.cc");if(location.protocol==="https:")c.push("Secure");document.cookie=c.join("; ")}catch(_){}try{localStorage.setItem(k,s)}catch(_){}}
+      function pick(){var n=parseInt(rd("btq_p_next")||"0",10);if(isNaN(n)||n<0||n>=P.length)n=0;wr("btq_p_cur",n);wr("btq_p_ts",Date.now());wr("btq_p_next",(n+1)%P.length);return P[n]}
       function type(p){if(liveEl)liveEl.textContent=p}
       function hide(){clr();o.classList.remove("is-active");o.setAttribute("aria-hidden","true")}
       function show(){clr();var p=pick();if(ghostEl)ghostEl.textContent=p;if(liveEl)liveEl.textContent="";o.classList.remove("fx-on");o.classList.add("is-active");o.setAttribute("aria-hidden","false");void o.offsetWidth;if(FX>0){ft=setTimeout(function(){ft=null;o.classList.add("fx-on");type(p)},FX)}else{o.classList.add("fx-on");type(p)}t=setTimeout(hide,ST)}
-      hide();window.addEventListener("pageshow",hide);window.addEventListener("pagehide",hide);
+      hide();window.addEventListener("pageshow",hide);
       document.addEventListener("click",function(e){
         if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
         var a=e.target&&e.target.closest?e.target.closest("a[href]"):null;if(!a||a.hasAttribute("download"))return;
