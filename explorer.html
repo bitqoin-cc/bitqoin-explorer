@@ -3894,7 +3894,7 @@
       function pick(){var n=parseInt(rd("btq_p_next")||"0",10);if(isNaN(n)||n<0||n>=P.length)n=0;wr("btq_p_cur",n);wr("btq_p_ts",Date.now());wr("btq_p_next",(n+1)%P.length);return P[n]}
       function type(p){if(liveEl)liveEl.textContent=p}
       function hide(){clr();o.classList.remove("is-active");o.setAttribute("aria-hidden","true")}
-      function show(){clr();var p=pick();if(ghostEl)ghostEl.textContent=p;if(liveEl)liveEl.textContent="";o.classList.remove("fx-on");o.classList.add("is-active");o.setAttribute("aria-hidden","false");void o.offsetWidth;if(FX>0){ft=setTimeout(function(){ft=null;o.classList.add("fx-on");type(p)},FX)}else{o.classList.add("fx-on");type(p)}t=setTimeout(hide,ST)}
+      function show(wt){clr();o.classList.remove("fx-on");o.classList.add("is-active");o.setAttribute("aria-hidden","false");if(wt){var p=pick();if(ghostEl)ghostEl.textContent=p;if(liveEl)liveEl.textContent="";void o.offsetWidth;if(FX>0){ft=setTimeout(function(){ft=null;o.classList.add("fx-on");type(p)},FX)}else{o.classList.add("fx-on");type(p)}}else{if(ghostEl)ghostEl.textContent="";if(liveEl)liveEl.textContent="";void o.offsetWidth}t=setTimeout(hide,ST)}
       hide();window.addEventListener("pageshow",hide);
       document.addEventListener("click",function(e){
         if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
@@ -3904,7 +3904,7 @@
         var u;try{u=new URL(a.href,location.href)}catch(_){return}
         if((u.protocol!=="http:"&&u.protocol!=="https:")||!H[u.hostname.toLowerCase()])return;
         if(u.origin===location.origin&&u.pathname===location.pathname&&u.search===location.search&&u.hash)return;
-        show();
+        show(u.hostname.toLowerCase()==="wallet.bitqoin.cc");
       });
     })();
   </script>
