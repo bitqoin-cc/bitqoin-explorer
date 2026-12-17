@@ -3890,7 +3890,7 @@
       var SK="btq_last_phrase_idx",FX=0,CM=25,ST=4000,t=null,ft=null,tt=null;
       function clr(){if(t){clearTimeout(t);t=null}if(ft){clearTimeout(ft);ft=null}if(tt){clearTimeout(tt);tt=null}}
       function pick(){var l=-1;try{var r=localStorage.getItem(SK);if(r!==null)l=parseInt(r,10)}catch(_){}var i=Math.floor(Math.random()*P.length);if(P.length>1&&i===l)i=(i+1+Math.floor(Math.random()*(P.length-1)))%P.length;try{localStorage.setItem(SK,String(i))}catch(_){}return P[i]}
-      function type(p){if(!liveEl)return;var rm=window.matchMedia&&window.matchMedia("(prefers-reduced-motion:reduce)").matches;if(rm){liveEl.textContent=p;return}var i=0;function s(){if(i<p.length){i++;liveEl.textContent=p.slice(0,i);if(i<p.length)tt=setTimeout(s,CM);else tt=null}}s()}
+      function type(p){if(liveEl)liveEl.textContent=p}
       function hide(){clr();o.classList.remove("is-active");o.setAttribute("aria-hidden","true")}
       function show(){clr();var p=pick();if(ghostEl)ghostEl.textContent=p;if(liveEl)liveEl.textContent="";o.classList.remove("fx-on");o.classList.add("is-active");o.setAttribute("aria-hidden","false");void o.offsetWidth;if(FX>0){ft=setTimeout(function(){ft=null;o.classList.add("fx-on");type(p)},FX)}else{o.classList.add("fx-on");type(p)}t=setTimeout(hide,ST)}
       hide();window.addEventListener("pageshow",hide);window.addEventListener("pagehide",hide);
