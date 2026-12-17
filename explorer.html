@@ -2087,11 +2087,11 @@
     {"prefetch":[{"where":{"or":[{"href_matches":"https://bitqoin.cc/*"},{"href_matches":"https://wallet.bitqoin.cc/*"}]},"eagerness":"moderate"}]}
   </script>
   <style>
-    .btq-boot-mark{height:44px;width:auto;max-width:70vw;object-fit:contain;display:block;animation:btq-boot-pulse 1.8s ease-in-out infinite}
-    @keyframes btq-boot-pulse{0%,100%{opacity:.45;transform:scale(.97)}50%{opacity:1;transform:scale(1)}}
-    @media(prefers-reduced-motion:reduce){.btq-boot-mark{animation:none;opacity:.9}}
+    .btq-boot-mark{width:56px;height:56px;object-fit:contain;display:block;animation:btq-boot-pulse 1.4s ease-in-out infinite}
+    @keyframes btq-boot-pulse{0%,100%{opacity:1;transform:scale(.97);filter:drop-shadow(0 0 10px rgba(0,240,255,.22))}50%{opacity:1;transform:scale(1.03);filter:drop-shadow(0 0 18px rgba(0,240,255,.48))}}
+    @media(prefers-reduced-motion:reduce){.btq-boot-mark{animation:none;opacity:1}}
     #btq-app-transition{position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;background:#000;opacity:0;pointer-events:none;transition:opacity 120ms ease}
-    #btq-app-transition.is-active{opacity:1;pointer-events:auto}
+    #btq-app-transition.is-active{opacity:1;pointer-events:auto;transition:none}
   </style>
 </head>
 <body>
@@ -3876,7 +3876,7 @@
       var o=document.getElementById("btq-app-transition");if(!o)return;
       var H={"bitqoin.cc":1,"explorer.bitqoin.cc":1,"wallet.bitqoin.cc":1},t=null;
       function hide(){if(t){clearTimeout(t);t=null}o.classList.remove("is-active");o.setAttribute("aria-hidden","true")}
-      function show(){if(t)clearTimeout(t);o.classList.add("is-active");o.setAttribute("aria-hidden","false");t=setTimeout(hide,3500)}
+      function show(){if(t)clearTimeout(t);o.classList.add("is-active");o.setAttribute("aria-hidden","false");t=setTimeout(hide,4000)}
       hide();window.addEventListener("pageshow",hide);window.addEventListener("pagehide",hide);
       document.addEventListener("click",function(e){
         if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
