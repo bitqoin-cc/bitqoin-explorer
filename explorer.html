@@ -1143,7 +1143,7 @@
     }
 
     .mobile-tab { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; height: 100%; padding: 6px 4px; color: #b4bece; font-family: var(--font-sans); text-decoration: none; -webkit-tap-highlight-color: transparent; }
-    .mobile-tab-icon { width: 22px; height: 22px; display: block; stroke: currentColor; fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+    .mobile-tab-icon { width: 26px; height: 26px; display: block; stroke: currentColor; fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
     .mobile-tab-label { font-size: 10px; font-weight: 500; line-height: 1.1; letter-spacing: 0.02em; white-space: nowrap; }
     .mobile-tab.active .mobile-tab-icon { color: #00f0ff; filter: drop-shadow(0 0 8px rgba(0, 240, 255, 0.35)); }
     .mobile-tab.active .mobile-tab-label { color: #00f0ff; font-weight: 600; }
@@ -2091,11 +2091,8 @@
       line-height: 1.25;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      background: linear-gradient(to bottom, #ffffff 15%, #00f0ff 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
       color: #00f0ff;
-      filter: drop-shadow(0 0 4px rgba(0, 240, 255, 0.4));
+      text-shadow: 0 0 6px rgba(0, 240, 255, 0.25);
       white-space: nowrap;
     }
 
@@ -2103,15 +2100,16 @@
       content: "";
       position: absolute;
       inset: 0;
-      border: 1.5px solid #00f0ff;
       pointer-events: none;
-      clip-path: polygon(
-        0 0, 6px 0, 6px 1.5px, 1.5px 1.5px, 1.5px 6px, 0 6px, 0 0,
-        calc(100% - 6px) 0, 100% 0, 100% 6px, calc(100% - 1.5px) 6px, calc(100% - 1.5px) 1.5px, calc(100% - 6px) 1.5px, calc(100% - 6px) 0,
-        0 calc(100% - 6px), 1.5px calc(100% - 6px), 1.5px calc(100% - 1.5px), 6px calc(100% - 1.5px), 6px 100%, 0 100%, 0 calc(100% - 6px),
-        calc(100% - 6px) calc(100% - 1.5px), calc(100% - 1.5px) calc(100% - 1.5px), calc(100% - 1.5px) calc(100% - 6px), 100% calc(100% - 6px), 100% 100%, calc(100% - 6px) 100%, calc(100% - 6px) calc(100% - 1.5px)
-      );
-      filter: drop-shadow(0 0 2px rgba(0, 240, 255, 0.55));
+      background:
+        linear-gradient(#b4bece, #b4bece) top left / 6px 1.5px no-repeat,
+        linear-gradient(#b4bece, #b4bece) top left / 1.5px 6px no-repeat,
+        linear-gradient(#b4bece, #b4bece) top right / 6px 1.5px no-repeat,
+        linear-gradient(#b4bece, #b4bece) top right / 1.5px 6px no-repeat,
+        linear-gradient(#b4bece, #b4bece) bottom left / 6px 1.5px no-repeat,
+        linear-gradient(#b4bece, #b4bece) bottom left / 1.5px 6px no-repeat,
+        linear-gradient(#b4bece, #b4bece) bottom right / 6px 1.5px no-repeat,
+        linear-gradient(#b4bece, #b4bece) bottom right / 1.5px 6px no-repeat;
     }
   </style>
   <link rel="dns-prefetch" href="https://bitqoin.cc" />
