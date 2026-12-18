@@ -2076,6 +2076,43 @@
         gap: 5px;
       }
     }
+
+    /* HUD Product Badge (Option 5 brackets + Option 7 gradient glow) */
+    .btq-hud-badge {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-left: 10px;
+      padding: 2px 9px;
+      font-family: "Space Grotesk", "JetBrains Mono", sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      background: linear-gradient(to bottom, #ffffff 15%, #00f0ff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: #00f0ff;
+      filter: drop-shadow(0 0 4px rgba(0, 240, 255, 0.4));
+      white-space: nowrap;
+    }
+
+    .btq-hud-badge::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border: 1.5px solid #00f0ff;
+      pointer-events: none;
+      clip-path: polygon(
+        0 0, 6px 0, 6px 1.5px, 1.5px 1.5px, 1.5px 6px, 0 6px, 0 0,
+        calc(100% - 6px) 0, 100% 0, 100% 6px, calc(100% - 1.5px) 6px, calc(100% - 1.5px) 1.5px, calc(100% - 6px) 1.5px, calc(100% - 6px) 0,
+        0 calc(100% - 6px), 1.5px calc(100% - 6px), 1.5px calc(100% - 1.5px), 6px calc(100% - 1.5px), 6px 100%, 0 100%, 0 calc(100% - 6px),
+        calc(100% - 6px) calc(100% - 1.5px), calc(100% - 1.5px) calc(100% - 1.5px), calc(100% - 1.5px) calc(100% - 6px), 100% calc(100% - 6px), 100% 100%, calc(100% - 6px) 100%, calc(100% - 6px) calc(100% - 1.5px)
+      );
+      filter: drop-shadow(0 0 2px rgba(0, 240, 255, 0.55));
+    }
   </style>
   <link rel="dns-prefetch" href="https://bitqoin.cc" />
   <link rel="preconnect" href="https://bitqoin.cc" crossorigin />
@@ -2123,6 +2160,7 @@
         <a href="https://bitqoin.cc/" class="btq-brand-anchor" aria-label="Bitqoin Home">
           <img src="/logo.png" class="btq-anchor-logo" alt="Bitqoin" decoding="async" />
           <span class="btq-anchor-wordmark">Bit<svg class="btq-anchor-q" style="display:inline-block;width:0.94em;height:0.94em;vertical-align:-0.15em;margin:0 -0.02em 0 0.01em;overflow:visible;" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M 13.24 18.11 A 7.4 7.4 0 1 1 18.31 13.04" stroke="#FFFFFF" stroke-width="3.1" stroke-linecap="butt" /><line x1="12.4" y1="12.2" x2="20.6" y2="20.4" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="butt" /></svg>oin</span>
+          <span class="btq-hud-badge">EXPLORER</span>
         </a>
         <span id="brandHomeLink" hidden aria-hidden="true"></span>
       </div>
@@ -3888,21 +3926,17 @@
     </div>
 
     <nav class="mobile-tab-bar" aria-label="Primary Navigation">
-      <a class="mobile-tab" href="https://wallet.bitqoin.cc/">
-        <svg class="mobile-tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.75 4.5 5.75v6.2c0 4.65 3.15 8.85 7.5 10.3 4.35-1.45 7.5-5.65 7.5-10.3v-6.2L12 2.75Z" /><path d="M9.25 12.25 11.2 14.2l3.8-4.2" /></svg>
-        <span class="mobile-tab-label">Wallet</span>
+      <a class="mobile-tab" href="https://wallet.bitqoin.cc/" aria-label="Wallet">
+        <svg class="mobile-tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 9.5V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-2.5" /><rect x="15" y="9.5" width="6" height="5" rx="1.25" /><circle cx="17.75" cy="12" r="0.75" fill="currentColor" stroke="none" /></svg>
       </a>
       <a class="mobile-tab active" href="https://explorer.bitqoin.cc/" aria-current="page">
         <svg class="mobile-tab-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><line x1="16.65" y1="16.65" x2="21" y2="21" /></svg>
-        <span class="mobile-tab-label">Explorer</span>
       </a>
       <a class="mobile-tab" href="https://bitqoin.cc/#docs">
         <svg class="mobile-tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" /><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" /><line x1="8.5" y1="7" x2="15.5" y2="7" /><line x1="8.5" y1="11" x2="14" y2="11" /></svg>
-        <span class="mobile-tab-label">Docs</span>
       </a>
       <a class="mobile-tab" href="https://bitqoin.cc/#faq">
         <svg class="mobile-tab-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.25" /><path d="M9.4 9.25a2.65 2.65 0 0 1 5.15.9c0 1.65-2.55 2.1-2.55 3.6" /><circle cx="12" cy="16.85" r="0.6" fill="currentColor" stroke="none" /></svg>
-        <span class="mobile-tab-label">FAQ</span>
       </a>
     </nav>
   </footer>
