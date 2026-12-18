@@ -2103,6 +2103,16 @@
     #btq-app-transition.is-active .btq-aura-wrap{opacity:1}
     #btq-app-transition.fx-on .btq-type-box{opacity:1;visibility:visible}
     @media(max-width:767px){#btq-app-transition{bottom:calc(72px + env(safe-area-inset-bottom))}}
+    .exp-mobile-menu{display:none;position:relative;order:99}
+    .exp-menu-toggle{list-style:none;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border:none;background:transparent;color:#b4bece;cursor:pointer;-webkit-tap-highlight-color:transparent}
+    .exp-menu-toggle::-webkit-details-marker{display:none}
+    .exp-mobile-menu[open]>.exp-menu-toggle{color:#00f0ff}
+    .exp-menu-backdrop{position:fixed;inset:0;z-index:59;background:rgba(0,0,0,.55)}
+    .exp-menu-drawer{position:fixed;top:calc(64px + env(safe-area-inset-top));right:16px;z-index:60;min-width:180px;padding:8px;border-radius:12px;background:#0a0d12;border:1px solid rgba(255,255,255,.1);box-shadow:0 12px 32px rgba(0,0,0,.65);display:flex;flex-direction:column;gap:2px}
+    .exp-menu-item{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:8px;color:#e6edf7;font-size:14px;font-weight:500;text-decoration:none}
+    .exp-menu-item:active,.exp-menu-item:hover{background:rgba(255,255,255,.06);color:#00f0ff}
+    .exp-menu-divider{height:1px;margin:4px 8px;background:rgba(255,255,255,.08)}
+    @media(max-width:767px){.exp-mobile-menu{display:inline-flex;align-items:center}}
     @media(prefers-reduced-motion:reduce){.btq-boot-mark,.btq-aura,.btq-cursor{animation:none;opacity:1}}
   </style>
 </head>
@@ -2141,6 +2151,24 @@
       </div>
 
       <div class="header-right">
+        <details class="exp-mobile-menu">
+          <summary class="exp-menu-toggle" aria-label="Settings and Menu">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+              <path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </summary>
+          <div class="exp-menu-backdrop" aria-hidden="true" onclick="this.parentElement.removeAttribute('open')"></div>
+          <nav class="exp-menu-drawer" aria-label="Mobile Navigation">
+            <a class="exp-menu-item" href="https://bitqoin.cc/#token">BTQ</a>
+            <a class="exp-menu-item" href="https://bitqoin.cc/#onboarding">Claim</a>
+            <a class="exp-menu-item" href="https://bitqoin.cc/#news">News</a>
+            <a class="exp-menu-item" href="https://bitqoin.cc/#about">About</a>
+            <a class="exp-menu-item" href="https://bitqoin.cc/#contact">Contact</a>
+            <div class="exp-menu-divider" role="separator"></div>
+            <a class="exp-menu-item" href="https://github.com/bitqoin-cc" target="_blank" rel="noopener noreferrer"><span>GitHub</span><span aria-hidden="true">↗</span></a>
+          </nav>
+        </details>
         <a href="https://wallet.bitqoin.cc/" class="header-unlock-link" style="display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:5px 12px;border:1px solid rgba(255,255,255,0.11);border-radius:7px;color:#b4bece;font-size:13px;font-weight:500;text-decoration:none;white-space:nowrap;">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 9.5V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-2.5" /><rect x="15" y="9.5" width="6" height="5" rx="1.25" /><circle cx="17.75" cy="12" r="0.75" fill="currentColor" stroke="none" /></svg>
           <span>My Wallet</span>
