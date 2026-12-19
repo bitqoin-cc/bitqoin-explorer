@@ -2283,6 +2283,22 @@
 }
 
 
+  
+    /* Unified cyan-bordered mobile gear menu */
+    .exp-menu-drawer {
+      min-width: 240px !important;
+      border: 1px solid rgba(0, 240, 255, 0.55) !important;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.94), 0 0 18px rgba(0, 240, 255, 0.14) !important;
+    }
+    .exp-menu-section-label {
+      padding: 6px 14px 4px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(0, 240, 255, 0.78);
+    }
+
   </style>
   <link rel="dns-prefetch" href="https://bitqoin.cc" />
   <link rel="preconnect" href="https://bitqoin.cc" crossorigin />
@@ -2365,14 +2381,20 @@
             </svg>
           </summary>
           <div class="exp-menu-backdrop" aria-hidden="true" onclick="this.parentElement.removeAttribute('open')"></div>
-          <nav class="exp-menu-drawer" aria-label="Mobile Navigation">
-            <a class="exp-menu-item" href="https://bitqoin.cc/#token">BTQ</a>
-            <a class="exp-menu-item" href="https://bitqoin.cc/#onboarding">Claim</a>
+                    <nav class="exp-menu-drawer" aria-label="Mobile Navigation">
+            <div class="exp-menu-section-label">WALLET</div>
+            <a class="exp-menu-item" href="https://wallet.bitqoin.cc/new">New Wallet</a>
+            <a class="exp-menu-item" href="https://wallet.bitqoin.cc/open">Open Wallet</a>
+            <a class="exp-menu-item" href="https://wallet.bitqoin.cc/verify">Verify Transaction</a>
+            <div class="exp-menu-divider" role="separator"></div>
+            <div class="exp-menu-section-label">ECOSYSTEM</div>
+            <a class="exp-menu-item" href="https://bitqoin.cc/#token">BTQ Token</a>
+            <a class="exp-menu-item" href="https://bitqoin.cc/#docs">Docs</a>
             <a class="exp-menu-item" href="https://bitqoin.cc/#news">News</a>
             <a class="exp-menu-item" href="https://bitqoin.cc/#about">About</a>
             <a class="exp-menu-item" href="https://bitqoin.cc/#contact">Contact</a>
-            <div class="exp-menu-divider" role="separator"></div>
             <a class="exp-menu-item" href="https://github.com/bitqoin-cc" target="_blank" rel="noopener noreferrer"><span>GitHub</span><span aria-hidden="true">↗</span></a>
+            <a class="exp-menu-item" href="https://bitqoin.cc/#disclaimer">Legal Disclaimer</a>
           </nav>
         </details>
         <a href="https://wallet.bitqoin.cc/" class="header-unlock-link" style="display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:5px 12px;border:1px solid rgba(255,255,255,0.11);border-radius:7px;color:#b4bece;font-size:13px;font-weight:500;text-decoration:none;white-space:nowrap;">
@@ -4126,8 +4148,8 @@
       <a class="mobile-tab active" href="https://explorer.bitqoin.cc/" aria-current="page">
         <svg class="mobile-tab-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><line x1="16.65" y1="16.65" x2="21" y2="21" /></svg>
       </a>
-      <a class="mobile-tab" href="https://bitqoin.cc/#docs">
-        <svg class="mobile-tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" /><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" /><line x1="8.5" y1="7" x2="15.5" y2="7" /><line x1="8.5" y1="11" x2="14" y2="11" /></svg>
+      <a class="mobile-tab" href="https://bitqoin.cc/#onboarding" aria-label="Claim BTQ">
+        <svg class="mobile-tab-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.25" /><line x1="12" y1="8.25" x2="12" y2="15.75" /><line x1="8.25" y1="12" x2="15.75" y2="12" /></svg>
       </a>
       <a class="mobile-tab" href="https://bitqoin.cc/#faq">
         <svg class="mobile-tab-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.25" /><path d="M9.4 9.25a2.65 2.65 0 0 1 5.15.9c0 1.65-2.55 2.1-2.55 3.6" /><circle cx="12" cy="16.85" r="0.6" fill="currentColor" stroke="none" /></svg>
