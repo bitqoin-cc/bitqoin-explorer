@@ -2310,7 +2310,40 @@
 
   
 .btq-ft-btn { flex-direction: column; gap: 2px; }
-.btq-ft-label { font-size: 10px; line-height: 1.1; color: currentColor; }
+.btq-ft-dock { gap: 32px; }
+  .btq-ft-btn {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    min-width: 68px;
+    height: auto;
+    min-height: 44px;
+    padding: 0 6px;
+    gap: 5px;
+  }
+  .btq-ft-btn svg {
+    width: 28px;
+    height: 28px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    display: block;
+    flex-shrink: 0;
+  }
+  .btq-ft-btn::after { display: none; }
+  .btq-ft-label {
+    display: block;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    text-align: center;
+    color: currentColor;
+  }
 </style>
   <link rel="dns-prefetch" href="https://bitqoin.cc" />
   <link rel="preconnect" href="https://bitqoin.cc" crossorigin />
