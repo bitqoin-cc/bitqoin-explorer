@@ -2171,7 +2171,7 @@
   justify-content: center;
   width: 44px;
   height: 44px;
-  color: #b4bece;
+  color: #ffffff;
   text-decoration: none;
   cursor: pointer;
   transition: color 160ms ease, filter 160ms ease;
@@ -2200,7 +2200,7 @@
   border-radius: 3px;
   background: #0a0d12;
   border: 1px solid rgba(255, 255, 255, 0.12);
-  color: #b4bece;
+  color: #ffffff;
   font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 10px;
   font-weight: 500;
@@ -2308,7 +2308,10 @@
       color: rgba(0, 240, 255, 0.78);
     }
 
-  </style>
+  
+.btq-ft-btn { flex-direction: column; gap: 2px; }
+.btq-ft-label { font-size: 10px; line-height: 1.1; color: currentColor; }
+</style>
   <link rel="dns-prefetch" href="https://bitqoin.cc" />
   <link rel="preconnect" href="https://bitqoin.cc" crossorigin />
   <link rel="dns-prefetch" href="https://wallet.bitqoin.cc" />
@@ -4137,15 +4140,15 @@
 
       <div class="btq-ft-dock" role="toolbar" aria-label="Footer Information">
         <div class="btq-ft-slot btq-ft-slot--info">
-          <label class="btq-ft-btn" for="btq-ft-info" data-tip="Project Info" aria-label="Project Info"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.25" /><line x1="12" y1="11" x2="12" y2="16" /><circle cx="12" cy="8" r="0.65" fill="currentColor" stroke="none" /></svg></label>
+          <label class="btq-ft-btn" for="btq-ft-info" data-tip="Info" aria-label="Info" title="Info"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.25" /><line x1="12" y1="11" x2="12" y2="16" /><circle cx="12" cy="8" r="0.65" fill="currentColor" stroke="none" /></svg><span class="btq-ft-label">Info</span></label>
           <label class="btq-ft-close" for="btq-ft-none" aria-label="Close Info and Links"></label>
         </div>
         <div class="btq-ft-slot btq-ft-slot--token">
-          <label class="btq-ft-btn" for="btq-ft-token" data-tip="Asset ID" aria-label="Official Asset ID"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 15V11a7.5 7.5 0 0 1 15 0v3.2" /><path d="M7.6 18.4c.5-1.8.65-4 .65-7.4a3.75 3.75 0 0 1 7.5 0c0 2.9-.2 5.2-.9 7.2" /><path d="M12 11c0 3.6-.1 6.4-.7 8.8" /></svg></label>
+          <label class="btq-ft-btn" for="btq-ft-token" data-tip="Verify" aria-label="Verify" title="Verify"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 15V11a7.5 7.5 0 0 1 15 0v3.2" /><path d="M7.6 18.4c.5-1.8.65-4 .65-7.4a3.75 3.75 0 0 1 7.5 0c0 2.9-.2 5.2-.9 7.2" /><path d="M12 11c0 3.6-.1 6.4-.7 8.8" /></svg><span class="btq-ft-label">Verify</span></label>
           <label class="btq-ft-close" for="btq-ft-none" aria-label="Close Asset ID"></label>
         </div>
         <div class="btq-ft-slot btq-ft-slot--github">
-          <a class="btq-ft-btn btq-ft-link" href="https://github.com/bitqoin-cc" target="_blank" rel="noopener noreferrer" data-tip="GitHub ↗" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" /><path d="M9 18c-4.51 2-5-2-7-2" /></svg></a>
+          <a class="btq-ft-btn btq-ft-link" href="https://github.com/bitqoin-cc" target="_blank" rel="noopener noreferrer" data-tip="Github" aria-label="Github" title="Github"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" /><path d="M9 18c-4.51 2-5-2-7-2" /></svg><span class="btq-ft-label">Github</span></a>
         </div>
       </div>
     </div>
