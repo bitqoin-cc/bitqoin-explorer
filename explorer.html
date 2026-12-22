@@ -3152,9 +3152,16 @@
             amountDisplay: formatUnits(totalShor.toString(), BTQ_INFO.qrlDecimals, 4) + ' QRL'
           };
         } else {
+          const tokenTransfer = tx.transfer_token || root.transfer_token || explorer.transfer_token || null;
+          const tokenAddrsTo = tokenTransfer && Array.isArray(tokenTransfer.addrs_to)
+            ? tokenTransfer.addrs_to.map(normalizeAddress).filter(Boolean)
+            : [];
+          const tokenTo = tokenAddrsTo.length === 1
+            ? tokenAddrsTo[0]
+            : (tokenAddrsTo.length > 1 ? 'Multiple recipients (' + tokenAddrsTo.length + ')' : (normalizeAddress(tx.addr_to || tx.to) || '—'));
           nonBtqSummary = {
             kind: tx.transactionType || explorer.type || 'QRL Network Transaction',
-            to: normalizeAddress(tx.addr_to || tx.to) || '—',
+            to: tokenTo,
             amountDisplay: null
           };
         }
