@@ -161,10 +161,30 @@ export async function handler(event) {
         }
       }
 
+      const recipients = Array.isArray(t.recipients) ? t.recipients : [];
+      const toAddr = t.to_addr || (recipients[0] && recipients[0].to_addr) || '';
+      const addrsTo = recipients.map((r) => r && r.to_addr).filter(Boolean);
+      const amounts = recipients.map((r) => r && r.value).filter((v) => v !== undefined && v !== null);
+      let parsedPayload = null;
+      if (typeof t.payload_json === 'string' && t.payload_json.trim()) {
+        try { parsedPayload = JSON.parse(t.payload_json); } catch (_) {}
+      }
+      const tokenTxhash = (parsedPayload && parsedPayload.token_txhash) || (t.token && t.token.id) || '';
+      const resolvedToken = tokenData || (t.token && typeof t.token === 'object' ? t.token : null);
+      const transferToken = (t.tx_type === 'transfer_token' || addrsTo.length > 0 || tokenTxhash)
+        ? {
+            token_txhash: tokenTxhash,
+            addrs_to: addrsTo.length ? addrsTo : (toAddr ? [toAddr] : []),
+            amounts: amounts.length ? amounts : (t.value !== undefined && t.value !== null ? [String(t.value)] : []),
+          }
+        : undefined;
+
       payload = {
         found: true,
         transaction: {
           addr_from: t.from_addr || '',
+          to_addr: toAddr,
+          recipients,
           header: {
             block_number: String(t.height || ''),
             hash_header: t.block_hash || '',
@@ -175,7 +195,9 @@ export async function handler(event) {
             fee: String(Number(t.fee || 0) / 1e9),
             nonce: String(t.nonce ?? ''),
             transactionType: t.tx_type || 'transfer',
-            ...(tokenData ? { token: tokenData } : {}),
+            to_addr: toAddr,
+            ...(transferToken ? { transfer_token: transferToken } : {}),
+            ...(resolvedToken ? { token: resolvedToken } : {}),
           },
         },
       };
