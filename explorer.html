@@ -4303,11 +4303,24 @@
     });
 
     function routeFromHash() {
-      const hash = window.location.hash.toLowerCase();
-      if (hash === '#token') {
+      const params = new URLSearchParams(window.location.search);
+      const rawHash = (window.location.hash || '').replace(/^#/, '');
+      const hashLower = rawHash.toLowerCase();
+
+      const addrParam = (params.get('address') || params.get('q') || '').trim();
+      const hashAddrMatch = rawHash.match(/^address/(Q[0-9a-fA-F]{70,84})$/i);
+      const targetAddr = hashAddrMatch ? hashAddrMatch[1] : addrParam;
+
+      if (/^Q[0-9a-fA-F]{70,84}$/.test(targetAddr)) {
+        if (searchInput) searchInput.value = targetAddr;
+        loadAddressView(targetAddr);
+        return;
+      }
+
+      if (hashLower === '#token' || hashLower === 'token') {
         currentView = { name: 'token', param: null };
         renderTokenView();
-      } else if (hash === '#mainnet') {
+      } else if (hashLower === '#mainnet' || hashLower === 'mainnet') {
         currentView = { name: 'mainnet', param: null };
         renderMainnetView();
       } else {
