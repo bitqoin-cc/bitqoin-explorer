@@ -2380,6 +2380,118 @@
     .exp-menu-divider{height:1px;margin:4px 8px;background:rgba(255,255,255,.08)}
     @media(max-width:767px){.exp-mobile-menu{display:inline-flex;align-items:center}}
     @media(prefers-reduced-motion:reduce){.btq-boot-mark,.btq-aura,.btq-cursor{animation:none;opacity:1}}
+  /* Quantum Matrix Rail UI */
+  .qmr-telemetry-rail {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 14px;
+    padding: 12px 16px;
+    margin: 14px 0 18px;
+    background: rgba(10, 18, 28, 0.85);
+    border: 1px solid rgba(56, 224, 255, 0.24);
+    border-radius: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+  }
+  .qmr-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #cbd5e1;
+  }
+  .qmr-pill-label {
+    color: #67e8f9;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: 11px;
+  }
+  .qmr-divider {
+    width: 1px;
+    height: 14px;
+    background: rgba(148, 163, 184, 0.28);
+  }
+  .qmr-ots-panel {
+    margin: 16px 0 22px;
+    padding: 16px;
+    background: rgba(8, 15, 24, 0.9);
+    border: 1px solid rgba(56, 224, 255, 0.22);
+    border-radius: 12px;
+  }
+  .qmr-ots-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .qmr-ots-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: #e2e8f0;
+    letter-spacing: 0.04em;
+  }
+  .qmr-ots-disclaimer {
+    font-size: 12px;
+    color: #94a3b8;
+    margin-bottom: 12px;
+  }
+  .qmr-ots-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .qmr-sector-btn {
+    padding: 5px 10px;
+    border-radius: 6px;
+    border: 1px solid rgba(56, 224, 255, 0.25);
+    background: rgba(15, 23, 42, 0.8);
+    color: #bae6fd;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    cursor: pointer;
+  }
+  .qmr-sector-btn.is-active {
+    background: rgba(34, 211, 238, 0.2);
+    border-color: #22d3ee;
+    color: #ffffff;
+  }
+  .qmr-jump-input {
+    width: 84px;
+    padding: 5px 8px;
+    border-radius: 6px;
+    border: 1px solid rgba(56, 224, 255, 0.3);
+    background: #060c14;
+    color: #e2e8f0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+  }
+  .qmr-ots-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+    gap: 6px;
+  }
+  .qmr-ots-cell {
+    padding: 6px 4px;
+    text-align: center;
+    border-radius: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    border: 1px solid rgba(56, 224, 255, 0.18);
+  }
+  .qmr-ots-cell.is-unused {
+    background: rgba(14, 116, 144, 0.16);
+    color: #a5f3fc;
+  }
+  .qmr-ots-cell.is-used {
+    background: rgba(245, 158, 11, 0.2);
+    border-color: rgba(245, 158, 11, 0.55);
+    color: #fde68a;
+  }
   </style>
 </head>
 <body>
@@ -2791,18 +2903,20 @@
       const explorer = rawTx.explorer || tx.explorer || {};
 
       const hash = normalizeHex(
-        tx.transaction_hash || rawTx.transaction_hash || tx.txhash || rawTx.txhash || tx.hash || rawTx.hash
+        tx.tx_hash || rawTx.tx_hash || tx.transaction_hash || rawTx.transaction_hash || tx.txhash || rawTx.txhash || tx.hash || rawTx.hash
       );
       const blockNumber =
-        header.block_number != null ? Number(header.block_number)
-          : (rawTx.block_number != null ? Number(rawTx.block_number)
-            : (tx.block_number != null ? Number(tx.block_number)
-              : (tx.blockNumber != null ? Number(tx.blockNumber) : fallbackBlockNumber)));
+        tx.height != null ? Number(tx.height)
+          : (rawTx.height != null ? Number(rawTx.height)
+            : (header.block_number != null ? Number(header.block_number)
+              : (rawTx.block_number != null ? Number(rawTx.block_number)
+                : (tx.block_number != null ? Number(tx.block_number)
+                  : (tx.blockNumber != null ? Number(tx.blockNumber) : fallbackBlockNumber)))));
       const timestamp =
         header.timestamp_seconds || rawTx.timestamp_seconds || tx.timestamp_seconds ||
         rawTx.timestamp || tx.timestamp || fallbackTimestamp || null;
       const from = normalizeAddress(
-        explorer.from_hex || tx.addr_from || rawTx.addr_from || tx.from || rawTx.from || tx.master_addr
+        tx.from_addr || rawTx.from_addr || explorer.from_hex || tx.addr_from || rawTx.addr_from || tx.from || rawTx.from || tx.master_addr || rawTx.master_addr
       );
       const feeRaw = tx.fee != null ? tx.fee : (rawTx.fee != null ? rawTx.fee : null);
       const status = rawTx.confirmed === false || tx.confirmed === false ? 'Pending' : 'Confirmed';
@@ -2887,10 +3001,10 @@
           blockNumber: blockNumber,
           timestamp: timestamp,
           from: from || 'Unknown',
-          to: normalizeAddress(tx.addr_to || rawTx.addr_to || tx.to || rawTx.to) || 'Unknown',
+          to: normalizeAddress(tx.to_addr || rawTx.to_addr || tx.addr_to || rawTx.addr_to || tx.to || rawTx.to) || 'Unknown',
           amountRaw: explorer.totalTransferred != null
             ? explorer.totalTransferred
-            : (tx.amount != null ? tx.amount : (rawTx.amount != null ? rawTx.amount : '0')),
+            : (tx.value != null ? tx.value : (rawTx.value != null ? rawTx.value : (tx.amount != null ? tx.amount : (rawTx.amount != null ? rawTx.amount : '0')))),
           feeRaw: feeRaw,
           status: status,
           isGenesis: isBtqTokenId(hash)
@@ -2936,7 +3050,7 @@
         if (extracted.length > 0) {
           for (let j = 0; j < extracted.length; j++) {
             const row = extracted[j];
-            if (row.from === address || row.to === address || row.isGenesis) {
+            if (String(row.from || "").toLowerCase() === String(address || "").toLowerCase() || String(row.to || "").toLowerCase() === String(address || "").toLowerCase() || row.isGenesis) {
               btqTransfers.push(row);
             }
           }
@@ -3374,6 +3488,64 @@
             : '')
         : 'Stateful QRL post-quantum signature wallet';
 
+      const qmrTotal = wallet.otsTotal != null && Number.isFinite(wallet.otsTotal) ? wallet.otsTotal : 1024;
+      const qmrUsed = wallet.otsUsed != null && Number.isFinite(wallet.otsUsed) ? Math.max(0, Math.min(wallet.otsUsed, qmrTotal)) : 0;
+      const qmrRemaining = Math.max(0, qmrTotal - qmrUsed);
+      const qmrSectorSize = 128;
+      const qmrSectorCount = Math.max(1, Math.ceil(qmrTotal / qmrSectorSize));
+      const qmrActiveSector = Math.max(0, Math.min(qmrSectorCount - 1, Number(window.__qmrOtsSector || 0)));
+      const qmrStart = qmrActiveSector * qmrSectorSize;
+      const qmrEnd = Math.min(qmrTotal, qmrStart + qmrSectorSize);
+
+      const sectorButtonsHtml = Array.from({ length: Math.min(qmrSectorCount, 8) }, function (_, idx) {
+        const sStart = idx * qmrSectorSize;
+        const sEnd = Math.min(qmrTotal, sStart + qmrSectorSize) - 1;
+        const activeClass = idx === qmrActiveSector ? ' is-active' : '';
+        return '<button type="button" class="qmr-sector-btn' + activeClass + '" data-ots-sector="' + idx + '">Sector ' + idx + ': ' + sStart + '-' + sEnd + '</button>';
+      }).join('');
+
+      const otsCellsHtml = [];
+      for (let i = qmrStart; i < qmrEnd; i++) {
+        const isUsed = i < qmrUsed;
+        otsCellsHtml.push(
+          '<div class="qmr-ots-cell ' + (isUsed ? 'is-used' : 'is-unused') + '" title="OTS #' + i + ' (' + (isUsed ? 'Estimated Used' : 'Estimated Unused') + ')">' +
+            (isUsed ? '&#9679; ' : '&#9711; ') + i +
+          '</div>'
+        );
+      }
+
+      const qmrTelemetryHtml =
+        '<div class="qmr-telemetry-rail" role="region" aria-label="Cryptographic Metadata">' +
+          '<span class="qmr-pill"><span class="qmr-pill-label">Signature Scheme</span> XMSS</span>' +
+          '<span class="qmr-divider"></span>' +
+          '<span class="qmr-pill"><span class="qmr-pill-label">Tree Height</span> ' + escapeHtml(wallet.xmssHeight != null ? String(wallet.xmssHeight) : '10') + '</span>' +
+          '<span class="qmr-divider"></span>' +
+          '<span class="qmr-pill"><span class="qmr-pill-label">Hash Function</span> ' + escapeHtml(wallet.hashFunction || 'SHA2-256') + '</span>' +
+          '<span class="qmr-divider"></span>' +
+          '<span class="qmr-pill"><span class="qmr-pill-label">Nonce</span> ' + escapeHtml(String(qmrUsed)) + '</span>' +
+          '<span class="qmr-divider"></span>' +
+          '<span class="qmr-pill"><span class="qmr-pill-label">Total Signatures</span> ' + escapeHtml(qmrTotal.toLocaleString('en-US')) + '</span>' +
+          '<span class="qmr-divider"></span>' +
+          '<span class="qmr-pill"><span class="qmr-pill-label">Signatures Remaining</span> ' + escapeHtml(qmrRemaining.toLocaleString('en-US')) + '</span>' +
+        '</div>';
+
+      const qmrOtsPanelHtml =
+        '<section class="qmr-ots-panel" data-qmr-total="' + qmrTotal + '" data-qmr-sector-size="' + qmrSectorSize + '">' +
+          '<div class="qmr-ots-header">' +
+            '<div class="qmr-ots-title">OTS Key Tracker (Quantum Matrix Rail)</div>' +
+            '<div class="mono" style="font-size:12px;color:#67e8f9;">' + qmrUsed.toLocaleString('en-US') + ' / ' + qmrTotal.toLocaleString('en-US') + ' used</div>' +
+          '</div>' +
+          '<div class="qmr-ots-disclaimer">Estimated from used_ots_key_count / nonce because Quantascan does not return a per-index OTS bitfield.</div>' +
+          '<div class="qmr-ots-controls">' +
+            sectorButtonsHtml +
+            '<input type="number" min="0" max="' + Math.max(0, qmrTotal - 1) + '" value="' + qmrStart + '" class="qmr-jump-input" data-ots-jump-input aria-label="Jump to OTS index" />' +
+            '<button type="button" class="qmr-sector-btn" data-ots-jump-btn>Jump</button>' +
+          '</div>' +
+          '<div class="qmr-ots-grid">' + otsCellsHtml.join('') + '</div>' +
+        '</section>';
+
+      function renderQuantumMatrixRail() { return qmrTelemetryHtml + qmrOtsPanelHtml; }
+
       const filterMeta = wallet.nonBtqFilteredCount > 0
         ? 'Showing BTQ transfers only · ' + wallet.nonBtqFilteredCount + ' unrelated QRL/token ' + (wallet.nonBtqFilteredCount === 1 ? 'tx' : 'txs') + ' excluded'
         : 'Showing Bitqoin (BTQ) token transfers only · Unrelated tokens excluded';
@@ -3433,7 +3605,7 @@
               '<span class="section-meta">' + escapeHtml(filterMeta) + '</span>' +
             '</div>' +
           '</div>' +
-          txSectionHtml +
+          qmrTelemetryHtml + qmrOtsPanelHtml + txSectionHtml +
         '</section>';
     }
 
@@ -3950,6 +4122,20 @@
         renderTxContent(normalized);
       } catch (err) {
         if (reqId !== activeRequestId) return;
+        const hexQuery = String(txHash || '').replace(/^0x/i, '').toLowerCase();
+        if (err && err.code === 'NOT_FOUND' && /^[0-9a-f]{64}$/.test(hexQuery)) {
+          try {
+            const blockData = await fetchQrlApi('block', hexQuery);
+            if (reqId !== activeRequestId) return;
+            const blockNorm = normalizeBlockPayload(hexQuery, blockData);
+            if (blockNorm) {
+              renderBlockContent(blockNorm);
+              return;
+            }
+          } catch (_) {
+            if (reqId !== activeRequestId) return;
+          }
+        }
         appEl.innerHTML = renderErrorPanel({
           kicker: err.code === 'NOT_FOUND' ? 'Transaction Not Found (404)' : 'Transaction Lookup Failed',
           title: err.code === 'NOT_FOUND' ? 'Transaction not found on QRL Mainnet' : 'Unable to fetch transaction details',
@@ -4228,6 +4414,30 @@
         show(u.hostname.toLowerCase()==="wallet.bitqoin.cc");
       });
     })();
+
+    document.addEventListener('click', function (ev) {
+      /* QMR OTS Delegation */
+      const sectorBtn = ev.target.closest('[data-ots-sector]');
+      if (sectorBtn) {
+        window.__qmrOtsSector = Number(sectorBtn.getAttribute('data-ots-sector')) || 0;
+        if (typeof searchInput !== 'undefined' && searchInput && searchInput.value) {
+          searchForm && searchForm.dispatchEvent(new Event('submit', { cancelable: true }));
+        }
+        return;
+      }
+      const jumpBtn = ev.target.closest('[data-ots-jump-btn]');
+      if (jumpBtn) {
+        const panel = jumpBtn.closest('.qmr-ots-panel');
+        const input = panel && panel.querySelector('[data-ots-jump-input]');
+        const total = Number(panel && panel.getAttribute('data-qmr-total')) || 1024;
+        const sectorSize = Number(panel && panel.getAttribute('data-qmr-sector-size')) || 128;
+        const idx = Math.max(0, Math.min(total - 1, Number(input && input.value) || 0));
+        window.__qmrOtsSector = Math.floor(idx / sectorSize);
+        if (typeof searchInput !== 'undefined' && searchInput && searchInput.value) {
+          searchForm && searchForm.dispatchEvent(new Event('submit', { cancelable: true }));
+        }
+      }
+    });
   </script>
 </body>
 </html>
