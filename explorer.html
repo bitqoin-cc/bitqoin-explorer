@@ -3152,15 +3152,39 @@
             amountDisplay: formatUnits(totalShor.toString(), BTQ_INFO.qrlDecimals, 4) + ' QRL'
           };
         } else {
-          const tokenTransfer = tx.transfer_token || root.transfer_token || explorer.transfer_token || null;
-          const tokenAddrsTo = tokenTransfer && Array.isArray(tokenTransfer.addrs_to)
-            ? tokenTransfer.addrs_to.map(normalizeAddress).filter(Boolean)
+          const tokenTransfer =
+            tx.transfer_token || tx.transferToken ||
+            (tx.transaction && (tx.transaction.transfer_token || tx.transaction.transferToken)) ||
+            root.transfer_token || root.transferToken ||
+            (root.transaction && (root.transaction.transfer_token || root.transaction.transferToken)) ||
+            explorer.transfer_token || explorer.transferToken || null;
+
+          const rawAddrs = tokenTransfer
+            ? (tokenTransfer.addrs_to || tokenTransfer.addrsTo || tokenTransfer.outputs || tokenTransfer.recipients || [])
             : [];
-          const tokenTo = tokenAddrsTo.length === 1
-            ? tokenAddrsTo[0]
-            : (tokenAddrsTo.length > 1 ? 'Multiple recipients (' + tokenAddrsTo.length + ')' : (normalizeAddress(tx.addr_to || tx.to) || '—'));
+          const extractedAddrs = (Array.isArray(rawAddrs) ? rawAddrs : [])
+            .map(function (item) {
+              if (item && typeof item === "object") {
+                return normalizeAddress(item.address || item.addr || item.to || item.addr_to || item.to_addr);
+              }
+              return normalizeAddress(item);
+            })
+            .filter(Boolean);
+
+          const fallbackTo = normalizeAddress(
+            tx.to_addr || tx.toAddr || tx.addr_to || tx.addrTo || tx.to ||
+            (tokenTransfer && (tokenTransfer.to || tokenTransfer.addr_to || tokenTransfer.to_addr)) ||
+            (Array.isArray(explorer.outputs) && explorer.outputs.length
+              ? (explorer.outputs[0].address || explorer.outputs[0].addr || explorer.outputs[0].to)
+              : "")
+          );
+
+          const tokenTo = extractedAddrs.length === 1
+            ? extractedAddrs[0]
+            : (extractedAddrs.length > 1 ? "Multiple recipients (" + extractedAddrs.length + ")" : (fallbackTo || "—"));
+
           nonBtqSummary = {
-            kind: tx.transactionType || explorer.type || 'QRL Network Transaction',
+            kind: tx.transactionType || explorer.type || "QRL Network Transaction",
             to: tokenTo,
             amountDisplay: null
           };
