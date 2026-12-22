@@ -4308,7 +4308,7 @@
       const hashLower = rawHash.toLowerCase();
 
       const addrParam = (params.get('address') || params.get('q') || '').trim();
-      const hashAddrMatch = rawHash.match(/^address/(Q[0-9a-fA-F]{70,84})$/i);
+      const hashAddrMatch = rawHash.match(/^address\/(Q[0-9a-fA-F]{70,84})$/i);
       const targetAddr = hashAddrMatch ? hashAddrMatch[1] : addrParam;
 
       if (/^Q[0-9a-fA-F]{70,84}$/.test(targetAddr)) {
