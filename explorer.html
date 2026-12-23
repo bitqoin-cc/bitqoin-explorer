@@ -3576,7 +3576,7 @@
           '<div class="qmr-ots-grid">' + otsCellsHtml.join('') + '</div>' +
         '</section>';
 
-      function renderQuantumMatrixRail() { return qmrTelemetryHtml + qmrOtsPanelHtml; }
+      function renderQuantumMatrixRail() { return qmrOtsPanelHtml; }
 
       const filterMeta = wallet.nonBtqFilteredCount > 0
         ? 'Showing BTQ transfers only · ' + wallet.nonBtqFilteredCount + ' unrelated QRL/token ' + (wallet.nonBtqFilteredCount === 1 ? 'tx' : 'txs') + ' excluded'
@@ -3597,7 +3597,8 @@
           '<button type="button" class="copy-btn" data-copy="' + escapeHtml(wallet.address) + '" data-label="Copy Address">Copy Address</button>' +
         '</div>' +
 
-        '<section class="balance-card" aria-label="Bitqoin Balance">' +
+        
+          qmrTelemetryHtml +'<section class="balance-card" aria-label="Bitqoin Balance">' +
           '<p class="balance-label">Bitqoin (BTQ) Balance</p>' +
           '<p class="balance-amount">' + escapeHtml(wallet.btqBalanceFormatted) + ' BTQ</p>' +
           '<p class="gas-note">Network Gas (QRL): <span class="mono">' + escapeHtml(wallet.qrlGasFormatted) + ' QRL</span> (used for transaction fees only)</p>' +
