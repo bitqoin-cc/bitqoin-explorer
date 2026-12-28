@@ -19,7 +19,7 @@ const CACHE_POLICY = {
 
 const BASE_HEADERS = {
   'Content-Type': 'application/json; charset=utf-8',
-  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Origin': 'https://explorer.bitqoin.cc',
   'Access-Control-Allow-Methods': 'GET, OPTIONS',
   'Access-Control-Allow-Headers': 'Content-Type',
 };
