@@ -887,6 +887,10 @@
       margin: 0;
     }
 
+    .balance-unit {
+      color: var(--text-primary);
+    }
+
     .gas-note {
       margin: 12px 0 0;
       font-size: 14px;
@@ -3380,7 +3384,7 @@
         '<section class="panel" aria-labelledby="genesis-heading">' +
           '<div class="page-header" style="margin-bottom: 0;">' +
             '<div>' +
-              '<h1 class="page-title" id="genesis-heading">Explore Bitqoin (BTQ) on Quantum Resistant Ledger Mainnet</h1>' +
+              '<h1 class="page-title" id="genesis-heading">Explore BTQ on Quantum Resistant Ledger chain</h1>' +
               '<p class="page-subtitle">Search any BTQ address (<span class="mono">Q...</span>), transaction hash, or block number to inspect live BTQ balances and transfers.</p>' +
             '</div>' +
           '</div>' +
@@ -3600,7 +3604,7 @@
         
           qmrTelemetryHtml +'<section class="balance-card" aria-label="Bitqoin Balance">' +
           '<p class="balance-label">Bitqoin (BTQ) Balance</p>' +
-          '<p class="balance-amount">' + escapeHtml(wallet.btqBalanceFormatted) + ' BTQ</p>' +
+          '<p class="balance-amount">' + escapeHtml(wallet.btqBalanceFormatted) + ' <span class="balance-unit">BTQ</span></p>' +
           '<p class="gas-note">Network Gas (QRL): <span class="mono">' + escapeHtml(wallet.qrlGasFormatted) + ' QRL</span> (used for transaction fees only)</p>' +
         '</section>' +
 
@@ -3623,12 +3627,6 @@
               '<span class="metric-note">' + otsNote + '</span>' +
             '</div>' +
           '</div>' +
-        '</div>' +
-
-        '<div class="metadata-strip" aria-label="Bitqoin Token Metadata">' +
-          '<span class="metadata-item"><span>Fixed Supply:</span> <strong class="mono">' + BTQ_INFO.fixedSupply + ' BTQ</strong></span>' +
-          '<span class="metadata-item"><span>Genesis Block:</span> <button type="button" class="link-btn mono" data-open-block="' + BTQ_INFO.genesisBlock + '">#' + BTQ_INFO.genesisBlock + '</button></span>' +
-          '<span class="metadata-item"><span>Asset ID:</span> <strong class="mono">' + escapeHtml(shortHash(BTQ_INFO.tokenId, 12, 8)) + '</strong> <button type="button" class="copy-btn" data-copy="' + BTQ_INFO.tokenId + '" data-label="Copy">Copy</button></span>' +
         '</div>' +
 
         '<section class="panel section-spacing" aria-labelledby="addr-tx-heading">' +
