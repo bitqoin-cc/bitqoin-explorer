@@ -3414,11 +3414,6 @@
           '<details class="btq-drawer">' +
             '<summary class="btq-drawer-summary">Asset ID &amp; Quick Lookups</summary>' +
             '<div class="btq-drawer-body">' +
-              '<div class="btq-drawer-token-row">' +
-                '<span>Asset ID:</span>' +
-                '<span class="mono" style="color: var(--text-primary); word-break: break-all;">' + BTQ_INFO.tokenId + '</span>' +
-                '<button type="button" class="copy-btn" data-copy="' + BTQ_INFO.tokenId + '" data-label="Copy">Copy</button>' +
-              '</div>' +
               '<button type="button" class="quick-link" data-open-block="' + BTQ_INFO.genesisBlock + '">Genesis Block #' + BTQ_INFO.genesisBlock + '</button>' +
               '<button type="button" class="quick-link" data-open-tx="' + BTQ_INFO.tokenId + '">BTQ Genesis Tx ' + shortHash(BTQ_INFO.tokenId, 10, 6) + '</button>' +
               '<button type="button" class="quick-link" data-nav="token">BTQ Token Spec</button>' +
@@ -3593,16 +3588,7 @@
           '<button type="button" class="btn-ghost" data-action="retry-view">Refresh Address</button>' +
         '</div>' +
 
-        '<div class="address-banner">' +
-          '<div style="min-width: 0; flex: 1;">' +
-            '<p class="page-kicker">QRL Mainnet Address</p>' +
-            '<p class="address-full">' + escapeHtml(wallet.address) + '</p>' +
-          '</div>' +
-          '<button type="button" class="copy-btn" data-copy="' + escapeHtml(wallet.address) + '" data-label="Copy Address">Copy Address</button>' +
-        '</div>' +
-
-        
-          qmrTelemetryHtml +'<section class="balance-card" aria-label="Bitqoin Balance">' +
+        qmrTelemetryHtml + '<section class="balance-card" aria-label="Bitqoin Balance">' +
           '<p class="balance-label">Bitqoin (BTQ) Balance</p>' +
           '<p class="balance-amount">' + escapeHtml(wallet.btqBalanceFormatted) + ' <span class="balance-unit">BTQ</span></p>' +
           '<p class="gas-note">Network Gas (QRL): <span class="mono">' + escapeHtml(wallet.qrlGasFormatted) + ' QRL</span> (used for transaction fees only)</p>' +
