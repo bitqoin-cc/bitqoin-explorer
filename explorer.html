@@ -1132,12 +1132,12 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 4px env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+      padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
     }
 
     .mobile-tab-bar {
       width: 100%;
-      height: 100%;
+      height: 72px;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       align-items: center;
@@ -1146,11 +1146,29 @@
       padding: 0;
     }
 
-    .mobile-tab { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; height: 100%; padding: 6px 4px; color: #b4bece; font-family: var(--font-sans); text-decoration: none; -webkit-tap-highlight-color: transparent; }
-    .mobile-tab-icon { width: 26px; height: 26px; display: block; stroke: currentColor; fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
-    .mobile-tab-label { font-size: 10px; font-weight: 500; line-height: 1.1; letter-spacing: 0.02em; white-space: nowrap; }
-    .mobile-tab.active .mobile-tab-icon { color: #00f0ff; filter: drop-shadow(0 0 8px rgba(0, 240, 255, 0.35)); }
-    .mobile-tab.active .mobile-tab-label { color: #00f0ff; font-weight: 600; }
+    .mobile-tab {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 72px;
+      min-height: 72px;
+      padding: 0;
+      color: #b4bece;
+      text-decoration: none;
+      user-select: none;
+      outline: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: color 160ms ease, transform 140ms ease;
+    }
+    .mobile-tab:active { transform: scale(0.91); }
+    .mobile-tab-svg { width: 80px; height: 72px; max-width: 100%; display: block; transition: color 160ms ease, filter 160ms ease; }
+    @media (hover: hover) {
+      .mobile-tab:hover, .mobile-tab:hover .mobile-tab-svg { color: #00f0ff; }
+    }
+    .mobile-tab.active, .mobile-tab.active .mobile-tab-svg { color: #00f0ff; }
+    .mobile-tab.active .mobile-tab-svg { filter: drop-shadow(0 0 8px rgba(0, 240, 255, 0.35)); }
 
     .desktop-footer-inner {
       display: none;
@@ -4458,18 +4476,41 @@
 
     <nav class="mobile-tab-bar" aria-label="Primary Navigation">
       <a class="mobile-tab" href="https://wallet.bitqoin.cc/" aria-label="Wallet">
-        <svg class="mobile-tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 9.5V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-2.5" /><rect x="15" y="9.5" width="6" height="5" rx="1.25" /><circle cx="17.75" cy="12" r="0.75" fill="currentColor" stroke="none" /></svg>
+        <svg class="mobile-tab-svg" viewBox="0 0 80 72" aria-hidden="true"><svg x="27" y="14" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 9.5V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-2.5"/><rect x="15" y="9.5" width="6" height="5" rx="1.25"/><circle cx="17.75" cy="12" r="0.75" fill="currentColor" stroke="none"/></svg><path d="M30.61 48.54L32.02 54.15L33.17 48.54L34.46 48.54L32.73 56L31.49 56L30.07 50.55L28.62 56L27.37 56L25.65 48.54L26.94 48.54L28.10 54.14L29.52 48.54L30.61 48.54M39.68 56L38.41 56Q38.33 55.84 38.27 55.48Q37.67 56.10 36.81 56.10Q35.98 56.10 35.45 55.63Q34.92 55.15 34.92 54.45Q34.92 53.56 35.58 53.09Q36.24 52.61 37.46 52.61L38.23 52.61L38.23 52.25Q38.23 51.82 37.99 51.56Q37.75 51.30 37.25 51.30Q36.83 51.30 36.56 51.51Q36.29 51.72 36.29 52.05L35.04 52.05Q35.04 51.60 35.34 51.20Q35.64 50.80 36.17 50.58Q36.69 50.35 37.33 50.35Q38.30 50.35 38.88 50.84Q39.46 51.33 39.47 52.22L39.47 54.72Q39.47 55.47 39.68 55.91L39.68 56M37.04 55.10Q37.41 55.10 37.74 54.92Q38.06 54.74 38.23 54.44L38.23 53.40L37.56 53.40Q36.86 53.40 36.52 53.64Q36.17 53.88 36.17 54.32Q36.17 54.68 36.41 54.89Q36.64 55.10 37.04 55.10M42.10 48.13L42.10 56L40.86 56L40.86 48.13L42.10 48.13M44.79 48.13L44.79 56L43.54 56L43.54 48.13L44.79 48.13M48.59 56.10Q47.40 56.10 46.67 55.36Q45.93 54.61 45.93 53.37L45.93 53.22Q45.93 52.39 46.25 51.73Q46.57 51.08 47.15 50.71Q47.73 50.35 48.44 50.35Q49.57 50.35 50.19 51.07Q50.81 51.80 50.81 53.12L50.81 53.62L47.19 53.62Q47.24 54.31 47.64 54.71Q48.05 55.11 48.66 55.11Q49.51 55.11 50.05 54.42L50.72 55.06Q50.39 55.55 49.83 55.83Q49.28 56.10 48.59 56.10M48.44 51.35Q47.92 51.35 47.61 51.71Q47.29 52.07 47.21 52.71L49.58 52.71L49.58 52.62Q49.54 51.99 49.25 51.67Q48.95 51.35 48.44 51.35M52.09 49.10L53.34 49.10L53.34 50.45L54.32 50.45L54.32 51.38L53.34 51.38L53.34 54.47Q53.34 54.79 53.46 54.93Q53.59 55.07 53.91 55.07Q54.13 55.07 54.35 55.02L54.35 55.98Q53.92 56.10 53.53 56.10Q52.09 56.10 52.09 54.52L52.09 51.38L51.18 51.38L51.18 50.45L52.09 50.45" fill="currentColor" stroke="none"/></svg>
       </a>
-      <a class="mobile-tab active" href="https://explorer.bitqoin.cc/" aria-current="page">
-        <svg class="mobile-tab-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><line x1="16.65" y1="16.65" x2="21" y2="21" /></svg>
+      <a class="mobile-tab active" data-btq-default="1" href="https://explorer.bitqoin.cc/" aria-current="page" aria-label="Explorer">
+        <svg class="mobile-tab-svg" viewBox="0 0 80 72" aria-hidden="true"><svg x="27" y="14" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="16.65" y1="16.65" x2="21" y2="21"/></svg><path d="M25.44 51.64L25.44 52.67L22.38 52.67L22.38 54.96L25.96 54.96L25.96 56L21.08 56L21.08 48.54L25.92 48.54L25.92 49.58L22.38 49.58L22.38 51.64L25.44 51.64M27.85 50.45L28.89 52.28L29.94 50.45L31.33 50.45L29.63 53.19L31.38 56L30.01 56L28.90 54.10L27.80 56L26.42 56L28.17 53.19L26.48 50.45L27.85 50.45M37.03 53.21L37.03 53.28Q37.03 54.57 36.45 55.34Q35.87 56.10 34.88 56.10Q33.97 56.10 33.42 55.50L33.42 58.13L32.17 58.13L32.17 50.45L33.32 50.45L33.37 51.02Q33.92 50.35 34.87 50.35Q35.88 50.35 36.46 51.11Q37.03 51.86 37.03 53.21M35.79 53.18Q35.79 52.34 35.46 51.86Q35.13 51.37 34.52 51.37Q33.75 51.37 33.42 52L33.42 54.46Q33.76 55.11 34.53 55.11Q35.12 55.11 35.46 54.63Q35.79 54.15 35.79 53.18M39.41 48.13L39.41 56L38.17 56L38.17 48.13L39.41 48.13M40.54 53.24L40.54 53.18Q40.54 52.36 40.86 51.71Q41.18 51.05 41.77 50.70Q42.35 50.35 43.11 50.35Q44.23 50.35 44.93 51.07Q45.63 51.80 45.69 52.99L45.69 53.28Q45.69 54.10 45.38 54.75Q45.06 55.40 44.48 55.75Q43.89 56.10 43.12 56.10Q41.95 56.10 41.24 55.32Q40.54 54.54 40.54 53.24M41.78 53.28Q41.78 54.14 42.14 54.62Q42.49 55.11 43.12 55.11Q43.75 55.11 44.10 54.62Q44.45 54.12 44.45 53.18Q44.45 52.33 44.09 51.84Q43.73 51.35 43.11 51.35Q42.50 51.35 42.14 51.83Q41.78 52.32 41.78 53.28M49.66 50.42L49.65 51.59Q49.41 51.55 49.14 51.55Q48.29 51.55 47.99 52.21L47.99 56L46.74 56L46.74 50.45L47.93 50.45L47.96 51.07Q48.42 50.35 49.22 50.35Q49.48 50.35 49.66 50.42M52.82 56.10Q51.64 56.10 50.90 55.36Q50.16 54.61 50.16 53.37L50.16 53.22Q50.16 52.39 50.48 51.73Q50.81 51.08 51.38 50.71Q51.96 50.35 52.68 50.35Q53.81 50.35 54.43 51.07Q55.05 51.80 55.05 53.12L55.05 53.62L51.42 53.62Q51.48 54.31 51.88 54.71Q52.28 55.11 52.89 55.11Q53.75 55.11 54.29 54.42L54.96 55.06Q54.62 55.55 54.07 55.83Q53.51 56.10 52.82 56.10M52.67 51.35Q52.16 51.35 51.84 51.71Q51.53 52.07 51.44 52.71L53.81 52.71L53.81 52.62Q53.77 51.99 53.48 51.67Q53.19 51.35 52.67 51.35M58.92 50.42L58.92 51.59Q58.67 51.55 58.41 51.55Q57.55 51.55 57.25 52.21L57.25 56L56.01 56L56.01 50.45L57.20 50.45L57.23 51.07Q57.68 50.35 58.48 50.35Q58.75 50.35 58.92 50.42" fill="currentColor" stroke="none"/></svg>
       </a>
-      <a class="mobile-tab" href="https://bitqoin.cc/#onboarding" aria-label="Claim BTQ">
-        <svg class="mobile-tab-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.25" /><line x1="12" y1="8.25" x2="12" y2="15.75" /><line x1="8.25" y1="12" x2="15.75" y2="12" /></svg>
+      <a class="mobile-tab" href="https://bitqoin.cc/#onboarding" aria-label="Asset">
+        <svg class="mobile-tab-svg" viewBox="0 0 80 72" aria-hidden="true"><svg x="27" y="14" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.25"/><line x1="12" y1="8.25" x2="12" y2="15.75"/><line x1="8.25" y1="12" x2="15.75" y2="12"/></svg><path d="M32.17 56L31.56 54.26L28.66 54.26L28.06 56L26.71 56L29.53 48.54L30.69 48.54L33.52 56L32.17 56M30.11 50.12L29.03 53.22L31.19 53.22L30.11 50.12M37.35 54.49Q37.35 54.16 37.08 53.99Q36.81 53.81 36.17 53.68Q35.53 53.54 35.11 53.34Q34.18 52.89 34.18 52.03Q34.18 51.31 34.78 50.83Q35.39 50.35 36.32 50.35Q37.31 50.35 37.93 50.84Q38.54 51.33 38.54 52.12L37.29 52.12Q37.29 51.76 37.03 51.52Q36.76 51.28 36.32 51.28Q35.91 51.28 35.65 51.47Q35.39 51.66 35.39 51.98Q35.39 52.27 35.63 52.43Q35.87 52.59 36.61 52.75Q37.34 52.91 37.76 53.13Q38.17 53.35 38.38 53.67Q38.58 53.98 38.58 54.43Q38.58 55.17 37.96 55.64Q37.34 56.10 36.33 56.10Q35.65 56.10 35.12 55.86Q34.59 55.61 34.29 55.18Q33.99 54.75 33.99 54.25L35.20 54.25Q35.23 54.69 35.53 54.93Q35.84 55.17 36.35 55.17Q36.84 55.17 37.10 54.98Q37.35 54.80 37.35 54.49M42.77 54.49Q42.77 54.16 42.50 53.99Q42.23 53.81 41.59 53.68Q40.95 53.54 40.53 53.34Q39.59 52.89 39.59 52.03Q39.59 51.31 40.20 50.83Q40.80 50.35 41.74 50.35Q42.73 50.35 43.35 50.84Q43.96 51.33 43.96 52.12L42.71 52.12Q42.71 51.76 42.45 51.52Q42.18 51.28 41.74 51.28Q41.33 51.28 41.07 51.47Q40.81 51.66 40.81 51.98Q40.81 52.27 41.05 52.43Q41.29 52.59 42.03 52.75Q42.76 52.91 43.18 53.13Q43.59 53.35 43.80 53.67Q44 53.98 44 54.43Q44 55.17 43.38 55.64Q42.76 56.10 41.75 56.10Q41.07 56.10 40.54 55.86Q40.01 55.61 39.71 55.18Q39.41 54.75 39.41 54.25L40.62 54.25Q40.65 54.69 40.95 54.93Q41.26 55.17 41.77 55.17Q42.26 55.17 42.52 54.98Q42.77 54.80 42.77 54.49M47.53 56.10Q46.34 56.10 45.61 55.36Q44.87 54.61 44.87 53.37L44.87 53.22Q44.87 52.39 45.19 51.73Q45.51 51.08 46.09 50.71Q46.67 50.35 47.38 50.35Q48.52 50.35 49.13 51.07Q49.75 51.80 49.75 53.12L49.75 53.62L46.13 53.62Q46.18 54.31 46.59 54.71Q46.99 55.11 47.60 55.11Q48.45 55.11 48.99 54.42L49.66 55.06Q49.33 55.55 48.77 55.83Q48.22 56.10 47.53 56.10M47.38 51.35Q46.86 51.35 46.55 51.71Q46.23 52.07 46.15 52.71L48.52 52.71L48.52 52.62Q48.48 51.99 48.19 51.67Q47.90 51.35 47.38 51.35M51.03 49.10L52.28 49.10L52.28 50.45L53.26 50.45L53.26 51.38L52.28 51.38L52.28 54.47Q52.28 54.79 52.40 54.93Q52.53 55.07 52.85 55.07Q53.07 55.07 53.29 55.02L53.29 55.98Q52.86 56.10 52.47 56.10Q51.03 56.10 51.03 54.52L51.03 51.38L50.12 51.38L50.12 50.45L51.03 50.45" fill="currentColor" stroke="none"/></svg>
       </a>
-      <a class="mobile-tab" href="https://bitqoin.cc/#faq">
-        <svg class="mobile-tab-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.25" /><path d="M9.4 9.25a2.65 2.65 0 0 1 5.15.9c0 1.65-2.55 2.1-2.55 3.6" /><circle cx="12" cy="16.85" r="0.6" fill="currentColor" stroke="none" /></svg>
+      <a class="mobile-tab" href="https://bitqoin.cc/#faq" aria-label="Q&amp;A">
+        <svg class="mobile-tab-svg" viewBox="0 0 80 72" aria-hidden="true"><svg x="27" y="14" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.25"/><path d="M9.4 9.25a2.65 2.65 0 0 1 5.15.9c0 1.65-2.55 2.1-2.55 3.6"/><circle cx="12" cy="16.85" r="0.6" fill="currentColor" stroke="none"/></svg><path d="M36.01 52.05L36.01 52.46Q36.01 53.52 35.68 54.30Q35.34 55.08 34.74 55.53L36.02 56.53L35.18 57.29L33.59 56.04Q33.28 56.10 32.92 56.10Q32.01 56.10 31.30 55.66Q30.59 55.22 30.21 54.40Q29.82 53.57 29.82 52.50L29.82 52.08Q29.82 50.99 30.20 50.16Q30.59 49.32 31.29 48.88Q32 48.43 32.91 48.43Q33.83 48.43 34.53 48.87Q35.24 49.31 35.62 50.13Q36.01 50.96 36.01 52.05M34.71 52.46L34.71 52.07Q34.71 50.81 34.24 50.16Q33.77 49.51 32.91 49.51Q32.07 49.51 31.60 50.17Q31.12 50.83 31.11 52.03L31.11 52.46Q31.11 53.67 31.59 54.35Q32.06 55.04 32.92 55.04Q33.78 55.04 34.25 54.38Q34.71 53.72 34.71 52.46M37.01 53.99Q37.01 53.47 37.30 53.03Q37.58 52.60 38.41 52.01Q37.97 51.46 37.80 51.07Q37.63 50.69 37.63 50.33Q37.63 49.45 38.16 48.94Q38.70 48.43 39.60 48.43Q40.41 48.43 40.93 48.91Q41.45 49.39 41.45 50.10Q41.45 50.57 41.22 50.96Q40.98 51.35 40.44 51.74L39.94 52.11L41.38 53.81Q41.69 53.20 41.69 52.44L42.77 52.44Q42.77 53.82 42.13 54.70L43.22 56L41.78 56L41.36 55.50Q40.56 56.10 39.45 56.10Q38.34 56.10 37.68 55.52Q37.01 54.93 37.01 53.99M39.48 55.11Q40.12 55.11 40.66 54.69L39.03 52.76L38.87 52.88Q38.26 53.34 38.26 53.94Q38.26 54.46 38.59 54.78Q38.93 55.11 39.48 55.11M38.80 50.30Q38.80 50.73 39.33 51.38L39.89 50.99L40.05 50.86Q40.37 50.58 40.37 50.14Q40.37 49.85 40.15 49.64Q39.93 49.43 39.59 49.43Q39.23 49.43 39.01 49.68Q38.80 49.92 38.80 50.30M48.83 56L48.22 54.26L45.33 54.26L44.72 56L43.38 56L46.20 48.54L47.36 48.54L50.18 56L48.83 56M46.78 50.12L45.69 53.22L47.86 53.22" fill="currentColor" stroke="none"/></svg>
       </a>
     </nav>
+    <script id="btq-mobile-tab-sync">
+    (function(){
+      var bar=document.querySelector(".mobile-tab-bar");
+      if(!bar)return;
+      function setActive(target){
+        var all=bar.querySelectorAll(".mobile-tab");
+        for(var i=0;i<all.length;i++){
+          var isThis=all[i]===target;
+          all[i].classList.toggle("active",isThis);
+          if(isThis)all[i].setAttribute("aria-current","page");
+          else all[i].removeAttribute("aria-current");
+        }
+      }
+      bar.addEventListener("click",function(e){
+        var tab=e.target&&e.target.closest?e.target.closest("a.mobile-tab"):null;
+        if(tab)setActive(tab);
+      });
+      window.addEventListener("pageshow",function(){
+        var def=bar.querySelector('[data-btq-default="1"]');
+        if(def)setActive(def);
+      });
+    })();
+    </script>
   </footer>
   <div id="btq-app-transition" aria-hidden="true"><div class="btq-aura-wrap" aria-hidden="true"><div class="btq-aura"></div></div><img src="/logo.png" class="btq-boot-mark" alt="Bitqoin" decoding="sync" loading="eager" /><div class="btq-type-box" aria-hidden="true"><span class="btq-type-ghost"><span class="btq-type-ghost-text"></span><span class="btq-cursor"></span></span><span class="btq-type-live"><span class="btq-type-live-text"></span><span class="btq-cursor"></span></span></div></div>
   <script>
