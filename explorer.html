@@ -3994,9 +3994,28 @@
     /* ==========================================================================
        8. Async View Controllers (On-Demand Live Fetches, No Polling)
        ========================================================================== */
-    async function loadHomeView(forceRefresh) {
+    function getBasePath() {
+      return window.location.pathname || '/';
+    }
+
+    function syncUrl(targetUrl, options) {
+      const opts = options || {};
+      if (opts.skipHistory) return;
+      const currentUrl = window.location.pathname + window.location.search + window.location.hash;
+      if (targetUrl === currentUrl) return;
+      try {
+        if (opts.replace) {
+          history.replaceState(null, '', targetUrl);
+        } else {
+          history.pushState(null, '', targetUrl);
+        }
+      } catch (_) {}
+    }
+
+    async function loadHomeView(forceRefresh, options) {
       const reqId = ++activeRequestId;
       currentView = { name: 'home', param: null };
+      syncUrl(getBasePath(), options);
       searchNotice = '';
 
       if (latestHeight !== null && !forceRefresh) {
@@ -4029,9 +4048,10 @@
       }
     }
 
-    async function loadAddressView(address) {
+    async function loadAddressView(address, options) {
       const reqId = ++activeRequestId;
       currentView = { name: 'address', param: address };
+      syncUrl(getBasePath() + '?address=' + encodeURIComponent(address), options);
       searchNotice = '';
       setActiveNav('');
 
@@ -4070,9 +4090,10 @@
       }
     }
 
-    async function loadBlockView(blockNumber) {
+    async function loadBlockView(blockNumber, options) {
       const reqId = ++activeRequestId;
       currentView = { name: 'block', param: blockNumber };
+      syncUrl(getBasePath() + '?block=' + encodeURIComponent(String(blockNumber)), options);
       searchNotice = '';
       setActiveNav('');
 
@@ -4109,9 +4130,10 @@
       }
     }
 
-    async function loadTxView(txHash) {
+    async function loadTxView(txHash, options) {
       const reqId = ++activeRequestId;
       currentView = { name: 'tx', param: txHash };
+      syncUrl(getBasePath() + '?tx=' + encodeURIComponent(txHash), options);
       searchNotice = '';
       setActiveNav('');
 
@@ -4146,6 +4168,8 @@
             if (reqId !== activeRequestId) return;
             const blockNorm = normalizeBlockPayload(hexQuery, blockData);
             if (blockNorm) {
+              currentView = { name: 'block', param: hexQuery };
+              syncUrl(getBasePath() + '?block=' + encodeURIComponent(hexQuery), { replace: true });
               renderBlockContent(blockNorm);
               return;
             }
@@ -4165,10 +4189,10 @@
     }
 
     function retryCurrentView() {
-      if (currentView.name === 'address') loadAddressView(currentView.param);
-      else if (currentView.name === 'block') loadBlockView(currentView.param);
-      else if (currentView.name === 'tx') loadTxView(currentView.param);
-      else loadHomeView(true);
+      if (currentView.name === 'address') loadAddressView(currentView.param, { skipHistory: true });
+      else if (currentView.name === 'block') loadBlockView(currentView.param, { skipHistory: true });
+      else if (currentView.name === 'tx') loadTxView(currentView.param, { skipHistory: true });
+      else loadHomeView(true, { skipHistory: true });
     }
 
     /* ==========================================================================
@@ -4232,15 +4256,14 @@
       btn.addEventListener('click', function () {
         const target = btn.getAttribute('data-nav');
         if (target === 'home') {
-          history.replaceState(null, '', '/');
           searchInput.value = '';
           loadHomeView(false);
         } else if (target === 'token') {
-          history.replaceState(null, '', '#token');
+          syncUrl(getBasePath() + '#token');
           currentView = { name: 'token', param: null };
           renderTokenView();
         } else if (target === 'mainnet') {
-          history.replaceState(null, '', '#mainnet');
+          syncUrl(getBasePath() + '#mainnet');
           currentView = { name: 'mainnet', param: null };
           renderMainnetView();
         }
@@ -4281,9 +4304,11 @@
           searchInput.value = '';
           loadHomeView(false);
         } else if (navTarget === 'token') {
+          syncUrl(getBasePath() + '#token');
           currentView = { name: 'token', param: null };
           renderTokenView();
         } else if (navTarget === 'mainnet') {
+          syncUrl(getBasePath() + '#mainnet');
           currentView = { name: 'mainnet', param: null };
           renderMainnetView();
         }
@@ -4324,16 +4349,43 @@
       const rawHash = (window.location.hash || '').replace(/^#/, '');
       const hashLower = rawHash.toLowerCase();
 
-      const addrParam = (params.get('address') || params.get('q') || '').trim();
-      const hashAddrMatch = rawHash.match(/^address\/(Q[0-9a-fA-F]{70,84})$/i);
-      const targetAddr = hashAddrMatch ? hashAddrMatch[1] : addrParam;
-
-      if (/^Q[0-9a-fA-F]{70,84}$/.test(targetAddr)) {
-        if (searchInput) searchInput.value = targetAddr;
-        loadAddressView(targetAddr);
+      // 1. Transaction (?tx=<hash> or #tx/<hash>)
+      const txParam = (params.get('tx') || '').trim().replace(/^0x/i, '').toLowerCase();
+      const hashTxMatch = rawHash.match(/^tx\/(?:0x)?([0-9a-fA-F]{64})$/i);
+      const targetTx = hashTxMatch ? hashTxMatch[1].toLowerCase() : txParam;
+      if (/^[0-9a-f]{64}$/.test(targetTx)) {
+        if (searchInput) searchInput.value = targetTx;
+        loadTxView(targetTx, { skipHistory: true });
         return;
       }
 
+      // 2. Block (?block=<num-or-hash> or #block/<num-or-hash>)
+      const blockParam = (params.get('block') || '').trim();
+      const hashBlockMatch = rawHash.match(/^block\/([0-9a-fA-F]{1,64})$/i);
+      const targetBlock = hashBlockMatch ? hashBlockMatch[1] : blockParam;
+      if (/^\d{1,12}$/.test(targetBlock)) {
+        if (searchInput) searchInput.value = targetBlock;
+        loadBlockView(parseInt(targetBlock, 10), { skipHistory: true });
+        return;
+      }
+      if (/^[0-9a-fA-F]{64}$/.test(targetBlock)) {
+        const cleanBlockHash = targetBlock.toLowerCase();
+        if (searchInput) searchInput.value = cleanBlockHash;
+        loadBlockView(cleanBlockHash, { skipHistory: true });
+        return;
+      }
+
+      // 3. Address (?address=Q..., ?q=Q..., or #address/Q...)
+      const addrParam = (params.get('address') || params.get('q') || '').trim();
+      const hashAddrMatch = rawHash.match(/^address\/(Q[0-9a-fA-F]{70,84})$/i);
+      const targetAddr = hashAddrMatch ? hashAddrMatch[1] : addrParam;
+      if (/^Q[0-9a-fA-F]{70,84}$/.test(targetAddr)) {
+        if (searchInput) searchInput.value = targetAddr;
+        loadAddressView(targetAddr, { skipHistory: true });
+        return;
+      }
+
+      // 4. Static tabs & Home
       if (hashLower === '#token' || hashLower === 'token') {
         currentView = { name: 'token', param: null };
         renderTokenView();
@@ -4341,13 +4393,15 @@
         currentView = { name: 'mainnet', param: null };
         renderMainnetView();
       } else {
-        loadHomeView(false);
+        if (searchInput) searchInput.value = '';
+        loadHomeView(false, { skipHistory: true });
       }
     }
 
+    window.addEventListener('popstate', routeFromHash);
     window.addEventListener('hashchange', routeFromHash);
 
-    // Route from initial URL hash on load (no background polling timers)
+    // Route from initial URL query/hash on load (no background polling timers)
     routeFromHash();
   </script>
 
