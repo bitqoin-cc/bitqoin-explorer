@@ -17,12 +17,29 @@ const CACHE_POLICY = {
   tx: { ttlSec: 600, header: 'public, max-age=600, s-maxage=3600, stale-while-revalidate=600' },
 };
 
+const ALLOWED_ORIGINS = new Set([
+  'https://explorer.bitqoin.cc',
+  'https://bitqoin.cc',
+  'https://www.bitqoin.cc',
+  'http://localhost:8081',
+  'http://127.0.0.1:8081',
+]);
+
 const BASE_HEADERS = {
   'Content-Type': 'application/json; charset=utf-8',
   'Access-Control-Allow-Origin': 'https://explorer.bitqoin.cc',
   'Access-Control-Allow-Methods': 'GET, OPTIONS',
   'Access-Control-Allow-Headers': 'Content-Type',
+  'Vary': 'Origin',
 };
+
+function getCorsHeaders(request) {
+  const origin = request && request.headers ? (request.headers.get('Origin') || '') : '';
+  if (ALLOWED_ORIGINS.has(origin)) {
+    return { ...BASE_HEADERS, 'Access-Control-Allow-Origin': origin };
+  }
+  return BASE_HEADERS;
+}
 
 function jsonResponse(status, payload, extraHeaders = {}) {
   return new Response(JSON.stringify(payload), {
@@ -78,17 +95,20 @@ async function fetchQuantascan(path, apiKey) {
 
 export async function onRequest(context) {
   const { request, env } = context;
+  const corsHeaders = getCorsHeaders(request);
+  const reply = (status, payload, extraHeaders = {}) =>
+    jsonResponse(status, payload, { ...corsHeaders, ...extraHeaders });
 
   if (request.method === 'OPTIONS') {
-    return new Response(null, { status: 204, headers: BASE_HEADERS });
+    return new Response(null, { status: 204, headers: corsHeaders });
   }
   if (request.method !== 'GET') {
-    return jsonResponse(405, { error: 'Method not allowed. Use GET.' });
+    return reply(405, { error: 'Method not allowed. Use GET.' });
   }
 
   const apiKey = env.QUANTASCAN_API_KEY;
   if (!apiKey) {
-    return jsonResponse(500, { error: 'Server is missing QUANTASCAN_API_KEY.' });
+    return reply(500, { error: 'Server is missing QUANTASCAN_API_KEY.' });
   }
 
   const url = new URL(request.url);
@@ -96,14 +116,14 @@ export async function onRequest(context) {
   const q = String(url.searchParams.get('q') || '').trim();
 
   if (!Object.prototype.hasOwnProperty.call(CACHE_POLICY, type)) {
-    return jsonResponse(400, { error: 'Unsupported or missing "type".' });
+    return reply(400, { error: 'Unsupported or missing "type".' });
   }
 
   const cacheKey = type === 'blockheight' ? 'blockheight' : `${type}:${q}`;
   const policy = CACHE_POLICY[type];
   const cached = getCached(cacheKey);
   if (cached !== null) {
-    return jsonResponse(200, cached, { 'Cache-Control': policy.header, 'X-Cache': 'HIT' });
+    return reply(200, cached, { 'Cache-Control': policy.header, 'X-Cache': 'HIT' });
   }
 
   try {
@@ -111,7 +131,7 @@ export async function onRequest(context) {
 
     if (type === 'blockheight') {
       const res = await fetchQuantascan('/blocks/latest', apiKey);
-      if (!res.ok) return jsonResponse(res.status === 404 ? 404 : 502, { error: `Quantascan returned HTTP ${res.status}.` });
+      if (!res.ok) return reply(res.status === 404 ? 404 : 502, { error: `Quantascan returned HTTP ${res.status}.` });
       payload = {
         found: true,
         blockheight: res.data.height,
@@ -122,7 +142,7 @@ export async function onRequest(context) {
       const cleaned = q.replace(/^#/, '').replace(/^0x/i, '').toLowerCase();
       const isHash = /^[0-9a-f]{64}$/.test(cleaned);
       const isHeight = /^\d{1,12}$/.test(cleaned);
-      if (!isHash && !isHeight) return jsonResponse(400, { error: 'Malformed block number or hash.' });
+      if (!isHash && !isHeight) return reply(400, { error: 'Malformed block number or hash.' });
       const KNOWN_BLOCK_HASHES = {"8caaef5d7edc7bf08a9b87212c013611979ae1402e6182482709d55800000000":"4461209"};
       const upstreamPath = isHash
         ? `/blocks/hash/${encodeURIComponent(cleaned)}`
@@ -133,7 +153,7 @@ export async function onRequest(context) {
         usedFallbackHeight = KNOWN_BLOCK_HASHES[cleaned];
         res = await fetchQuantascan(`/blocks/${encodeURIComponent(usedFallbackHeight)}`, apiKey);
       }
-      if (!res.ok) return jsonResponse(res.status === 404 ? 404 : 502, { error: `Quantascan returned HTTP ${res.status}.` });
+      if (!res.ok) return reply(res.status === 404 ? 404 : 502, { error: `Quantascan returned HTTP ${res.status}.` });
       const b = res.data;
       if (usedFallbackHeight && res.data && typeof res.data === "object") { res.data.hash_header = res.data.hash_header || cleaned; res.data.block_hash = res.data.block_hash || cleaned; }
       const header = {
@@ -151,9 +171,9 @@ export async function onRequest(context) {
       };
     } else if (type === 'tx') {
       const txHash = q.replace(/^0x/i, '').toLowerCase();
-      if (!/^[0-9a-f]{64}$/.test(txHash)) return jsonResponse(400, { error: 'Malformed transaction hash.' });
+      if (!/^[0-9a-f]{64}$/.test(txHash)) return reply(400, { error: 'Malformed transaction hash.' });
       const res = await fetchQuantascan(`/transactions/${encodeURIComponent(txHash)}`, apiKey);
-      if (!res.ok) return jsonResponse(res.status === 404 ? 404 : 502, { error: `Quantascan returned HTTP ${res.status}.` });
+      if (!res.ok) return reply(res.status === 404 ? 404 : 502, { error: `Quantascan returned HTTP ${res.status}.` });
       const t = res.data;
 
       let tokenData = null;
@@ -209,19 +229,26 @@ export async function onRequest(context) {
             nonce: String(t.nonce ?? ''),
             transactionType: t.tx_type || 'transfer',
             to_addr: toAddr,
+            public_key: t.public_key || '',
+            ots_key: t.qrl_ots_index != null ? t.qrl_ots_index : null,
+            qrl_sig_size: t.qrl_sig_size != null ? t.qrl_sig_size : null,
+            confirmations: t.confirmations != null ? t.confirmations : null,
+            status: t.status != null ? t.status : null,
+            indexed_tip_height: t.indexed_tip_height != null ? t.indexed_tip_height : null,
+            master_addr: t.master_addr || '',
             ...(transferToken ? { transfer_token: transferToken } : {}),
             ...(resolvedToken ? { token: resolvedToken } : {}),
           },
         },
       };
     } else if (type === 'address') {
-      if (!/^Q[0-9a-fA-F]{70,84}$/.test(q)) return jsonResponse(400, { error: 'Malformed QRL address.' });
+      if (!/^Q[0-9a-fA-F]{70,84}$/.test(q)) return reply(400, { error: 'Malformed QRL address.' });
       const [addrRes, holdersRes] = await Promise.all([
         fetchQuantascan(`/addresses/${encodeURIComponent(q)}`, apiKey),
         fetchQuantascan(`/tokens/${BTQ_TOKEN_ID}/holders?limit=100`, apiKey),
       ]);
       if (!addrRes.ok && addrRes.status !== 404) {
-        return jsonResponse(502, { error: `Quantascan returned HTTP ${addrRes.status}.` });
+        return reply(502, { error: `Quantascan returned HTTP ${addrRes.status}.` });
       }
       const a = addrRes.ok
         ? addrRes.data
@@ -318,14 +345,14 @@ export async function onRequest(context) {
     }
 
     setCached(cacheKey, payload, policy.ttlSec);
-    return jsonResponse(200, payload, { 'Cache-Control': policy.header, 'X-Cache': 'MISS' });
+    return reply(200, payload, { 'Cache-Control': policy.header, 'X-Cache': 'MISS' });
   } catch (err) {
     if (err && err.name === 'AbortError') {
-      return jsonResponse(504, {
+      return reply(504, {
         error: 'Quantascan API timed out.',
       });
     }
-    return jsonResponse(502, {
+    return reply(502, {
       error: 'Unable to reach Quantascan API.',
     });
   }
